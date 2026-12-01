@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lernstraße: Redoxgleichung Schritt für Schritt</title>
+<style>
+:root{--dk:#0F3D3E;--teal:#128C8C;--amber:#E08A2E;--red:#C0392B;--green:#5B9A4A;--violet:#5E548E;--tint:#EEF5F4;--heft:#EAF4E4;--grey:#5A6B6E;--line:#D5E2E0}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Calibri,Arial,sans-serif;color:#1E2B2F;background:#F6F9F8;line-height:1.45;font-size:17px}
+header{background:var(--dk);color:#fff;padding:18px 22px 14px}
+header h1{margin:0;font-family:Cambria,Georgia,serif;font-size:1.45rem}
+header p{margin:4px 0 0;color:#cfe3e1;font-size:.95rem}
+main{max-width:980px;margin:0 auto;padding:18px 16px 60px}
+.pass{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 16px}
+.pass button{width:38px;height:38px;border-radius:50%;border:2px solid var(--line);background:#fff;font-weight:700;color:var(--dk);cursor:pointer}
+.pass button.done{background:var(--green);border-color:var(--green);color:#fff}
+.pass button.help{background:#fff;border-color:var(--green);color:var(--green)}
+.pass button.cur{outline:3px solid var(--amber);outline-offset:2px}
+.pass button:disabled{opacity:.45;cursor:not-allowed}
+.card{background:#fff;border-radius:14px;box-shadow:0 1px 3px rgba(0,0,0,.08);margin-bottom:16px;overflow:hidden}
+.card h2{margin:0;padding:12px 18px;background:var(--teal);color:#fff;font-family:Cambria,Georgia,serif;font-size:1.25rem}
+.card .body{padding:14px 18px}
+.steps{display:flex;gap:4px;margin:0 0 12px;flex-wrap:wrap}
+.steps span{font-size:.78rem;padding:3px 9px;border-radius:12px;background:var(--tint);color:var(--grey)}
+.steps span.on{background:var(--red);color:#fff;font-weight:700}
+.steps span.ok{background:var(--green);color:#fff}
+ol.tasks{margin:0 0 12px;padding-left:1.4em}
+ol.tasks li{margin:4px 0}
+.heft{background:var(--heft);border:2px solid var(--green);border-radius:10px;padding:12px 14px;margin:8px 0}
+.heft .lab{font-size:.78rem;font-weight:700;color:var(--green);letter-spacing:.05em;text-transform:uppercase;margin-bottom:6px}
+.heft p{margin:8px 0}
+input.gap{font:inherit;width:6.5em;padding:2px 6px;border:2px solid #9fb8b4;border-radius:6px;background:#fff}
+input.gap.w{width:9em}
+select.gap{font:inherit;padding:2px 4px;border:2px solid #9fb8b4;border-radius:6px;background:#fff}
+.gap.ok{border-color:var(--green);background:#eef8ea}
+.gap.bad{border-color:var(--red);background:#fdeeee;animation:shake .25s}
+@keyframes shake{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+button.b{font:inherit;font-weight:600;border:0;border-radius:8px;padding:8px 16px;cursor:pointer;background:var(--teal);color:#fff}
+button.b.alt{background:#fff;color:var(--teal);border:2px solid var(--teal)}
+button.b.warn{background:#fff;color:var(--red);border:2px solid var(--red)}
+button.b:disabled{opacity:.4;cursor:not-allowed}
+.msg{margin-top:10px;padding:8px 12px;border-radius:8px;display:none}
+.msg.show{display:block}
+.msg.tip{background:#fff6e8;border-left:4px solid var(--amber)}
+.msg.err{background:#fdeeee;border-left:4px solid var(--red)}
+.msg.good{background:#eef8ea;border-left:4px solid var(--green)}
+.ctrl{display:none;border-top:2px dashed #b7c4c2;margin-top:14px;padding-top:12px}
+.ctrl.show{display:block}
+.ctrl h3{margin:0 0 6px;font-size:1rem;color:var(--grey);text-transform:uppercase;letter-spacing:.05em}
+.ans{color:var(--red);font-weight:700}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:720px){.grid{grid-template-columns:1fr}}
+svg.mol{max-width:100%;height:auto;background:#fff;border-radius:8px;border:1px solid var(--line)}
+.fig{margin:6px 0}
+.fig figcaption{font-size:.85rem;color:var(--grey)}
+label.copy{display:flex;gap:8px;align-items:center;margin-top:10px;font-weight:600}
+.small{font-size:.88rem;color:var(--grey)}
+.done-list .heft{margin:10px 0}
+@media print{header,.pass,.btns,.noprint{display:none!important}body{background:#fff}.card{box-shadow:none;border:1px solid #ccc}}
+</style>
+</head>
+<body>
+<header><h1>Lernstraße: Redoxgleichung Schritt für Schritt</h1><p>Hausaufgabe DS 13 · Methanal + Silber-Ionen (alkalisch) → Methansäure + Silber</p></header>
+<main>
+  <div class="card noprint" id="intro"><div class="body">
+    <strong>So arbeitest du:</strong> Fülle in jeder Station die Lücken im grünen Hefteintrag aus und klicke auf <em>Prüfen</em>.
+    Bei einem Fehler bekommst du einen Tipp. Ist alles richtig, erscheint die <em>Kontrolle</em> mit dem fertigen Hefteintrag – übertrage ihn in dein Heft und hake das ab. Erst dann geht es weiter.
+    <div class="small">Du brauchst: Heft, Stift, PSE (EN-Werte) und das Arbeitsblatt aus der Stunde.</div>
+  </div></div>
+  <nav class="pass" id="pass" aria-label="Lernpass"></nav>
+  <section id="view"></section>
+</main>
+<script>
+const STATIONS = [{"nr":0,"title":"Start: Überschrift und Ausgangslage","color":"E08A2E","tasks":["Schreibe die Überschrift **Hausaufgabe DS 13: Redoxgleichung der Silberspiegel-Probe mit Methanal** in dein Heft.","Lies: Methanal reagiert mit Silber-Ionen in der alkalischen Tollens-Lösung zu Methansäure und Silber.","Ergänze die Formeln und das Milieu."],"heft":["Edukte: Methanal (<g:HCHO|CH2O|H2CO|HCOH>) und Silber-Ionen (<g:Ag+|Ag⁺|Ag^+>)","Produkte: Methansäure (<g:HCOOH|HCO2H|CH2O2>) und Silber (<g:Ag>)","Milieu: <s:alkalisch*|sauer|neutral> → Ladungsbilanz später mit <s:OH⁻*|H⁺>-Ionen"],"tip":"Methanal ist das kleinste Aldehyd – es hat nur ein C-Atom. Methansäure heißt auch Ameisensäure.","ctrl":["Methanal: {{HCHO}}","Silber-Ionen: {{Ag^+}}","Methansäure: {{HCOOH}}","Silber: Ag","alkalisch → {{OH^-}}-Ionen"],"wrong":"Schau ins Arbeitsblatt der Stunde, Feld A."},{"nr":1,"title":"Lewis-Formel des Methanals","step":1,"tasks":["Schreibe das C-Atom in die Mitte.","Verbinde zwei H-Atome mit je einer Einfachbindung mit dem C.","Verbinde das O-Atom mit einer Doppelbindung mit dem C.","Ergänze am O freie Elektronenpaare, bis O 8 Elektronen hat.","Zeichne die Formel in dein Heft und beantworte die Fragen."],"heft":["Das C-Atom hat <g:4|vier> Bindungsstriche.","Zwischen C und O liegt eine <s:Doppelbindung*|Einfachbindung|Dreifachbindung>.","Das O-Atom hat <g:2|zwei> freie Elektronenpaare."],"drawing":"methanal","drawingNote":"Lewis-Formel von Methanal (in dein Heft zeichnen)","tip":"O hat 6 Valenzelektronen: 2 stecken in der Doppelbindung, 4 bleiben als 2 freie Elektronenpaare.","ctrl":["C: 4 Bindungen ✓","O: Doppelbindung + 2 freie Elektronenpaare ✓"],"ctrlMol":{"mol":"methanal","kringel":[]},"wrong":"Zähle die Striche am C – die Doppelbindung zählt doppelt."},{"nr":2,"title":"Kringelmethode am Methanal","step":1,"tasks":["Schau dir jede Bindung am C an. EN-Werte: C 2,5 · H 2,1 · O 3,5.","Das Bindungselektronenpaar bekommt der elektronegativere Partner.","Ziehe in deinem Heft einen Kringel um das C-Atom mit seinen Elektronen.","Zähle die Elektronen im Kringel und berechne: OZ = 4 − Elektronen im Kringel."],"heft":["C–H: Die Elektronen gehören dem <s:C*|H|O>.   C=O: Die Elektronen gehören dem <s:O*|C|H>.","C im Methanal: <g:4|vier> e⁻ im Kringel  →  OZ = 4 − <g:4|vier> = <g:0|±0|+0|null>"],"tip":"Zwei C–H-Bindungen à 2 Elektronen. Die Doppelbindung zum O zählt für C gar nicht.","ctrl":["C–H → C (2,5 > 2,1)","C=O → O (3,5 > 2,5)","4 e⁻ → OZ = 4 − 4 = **0**"],"ctrlMol":{"mol":"methanal","kringel":["C","O"]},"wrong":"Hast du die Doppelbindung zum O mitgezählt? Die gehört ganz dem Sauerstoff."},{"nr":3,"title":"Kringelmethode an der Methansäure","step":1,"tasks":["Zeichne die Lewis-Formel der Methansäure: H–C(=O)–O–H mit je zwei freien Elektronenpaaren an jedem O.","Ziehe den Kringel um das C-Atom.","Zähle und berechne die OZ."],"heft":["Am C bleibt nur die Bindung zu <s:H*|O|C> im Kringel.","C in der Methansäure: <g:2|zwei> e⁻ im Kringel  →  OZ = 4 − <g:2|zwei> = <g:+II|II|+2|2>"],"drawing":"methansaeure","drawingNote":"Lewis-Formel von Methansäure (in dein Heft zeichnen)","tip":"Das C hat nur noch ein H-Atom. Beide Bindungen zu Sauerstoff-Atomen gehören dem O.","ctrl":["Nur C–H bleibt im Kringel:","2 e⁻ → OZ = 4 − 2 = **+II**"],"ctrlMol":{"mol":"methansaeure","kringel":["C","O1","O2"]},"wrong":"Nur die C–H-Bindung zählt. C–O und C=O gehören den Sauerstoff-Atomen."},{"nr":4,"title":"Wer wird oxidiert, wer reduziert?","step":1,"tasks":["Bestimme die OZ von Silber: Ein einatomiges Ion hat seine Ladung als OZ, ein Element hat 0.","Vergleiche jeweils: OZ vorher → OZ nachher.","OZ steigt = Oxidation (Elektronenabgabe). OZ sinkt = Reduktion (Elektronenaufnahme)."],"heft":["Kohlenstoff: OZ <g:0|±0|+0> → <g:+II|II|+2|2>  ⇒ OZ <s:steigt*|sinkt> um <g:2|zwei>  ⇒ <s:Oxidation*|Reduktion>","Silber: OZ <g:+I|I|+1|1> → <g:0|±0|+0>  ⇒ OZ <s:sinkt*|steigt> um <g:1|eins>  ⇒ <s:Reduktion*|Oxidation>"],"tip":"Die Werte für C stehen in Station 2 und 3.","ctrl":["C: 0 → +II · steigt um 2 ⇒ **Oxidation**","Ag: +I → 0 · sinkt um 1 ⇒ **Reduktion**"],"wrong":"Vergleiche mit Station 2 und 3: Dort stehen die Werte für C."},{"nr":5,"title":"Teilgleichungen mit Elektronen","step":2,"tasks":["Schreibe Oxidation und Reduktion als zwei getrennte Gleichungen.","Anzahl der Elektronen = Änderung der OZ (Station 4).","Oxidation: Elektronen stehen rechts. Reduktion: Elektronen stehen links."],"heft":["Ox:   {{HCHO}}  →  {{HCOOH}}  +  <g:2|zwei> e⁻","Red:  {{Ag^+}}  +  <g:1|eins|ein> e⁻  →  Ag"],"tip":"Die OZ von C steigt um 2, die OZ von Ag sinkt um 1.","ctrl":["Ox: {{HCHO}} → {{HCOOH}} + **2** e⁻","Red: {{Ag^+}} + **1** e⁻ → Ag"],"wrong":"Die OZ von C steigt um 2 → 2 Elektronen. Die OZ von Ag sinkt um 1 → 1 Elektron."},{"nr":6,"title":"Ladungen ausgleichen (Ladungsbilanz)","step":3,"tasks":["Zähle bei der Oxidation alle Ladungen links und rechts. Elektronen zählen mit: 2 e⁻ = −2!","Wir sind im Alkalischen → wir gleichen nur mit {{OH^-}}-Ionen aus.","Prüfe auch die Ladungsbilanz der Reduktion."],"heft":["Ladungsbilanz Ox: links <g:0|±0|+0> | rechts <g:-2|−2>  ⇒ ergänze <g:2|zwei> {{OH^-}} auf der <s:linken*|rechten> Seite","Ox:   {{HCHO}}  +  <g:2 OH-|2OH-|2 OH⁻|2OH⁻|2 OH^-|2OH^->  →  {{HCOOH}}  +  2 e⁻","Ladungsbilanz Red: links <g:0|±0|+0> | rechts <g:0|±0|+0>  ⇒ <s:schon ausgeglichen*|OH⁻ ergänzen|H⁺ ergänzen>"],"tip":"Links steht nur Methanal – das ist ungeladen.","ctrl":["Ox: links 0 | rechts −2 ⇒ 2 {{OH^-}} links","{{HCHO}} + **2 {{OH^-}}** → {{HCOOH}} + 2 e⁻","Red: +1 − 1 = 0 | 0 ⇒ ausgeglichen"],"wrong":"Elektronen vergessen? Zwei Elektronen sind zusammen −2."},{"nr":7,"title":"Atome ausgleichen (Atombilanz)","step":4,"tasks":["Zähle in der Oxidation die Atome links ({{HCHO}} + 2 {{OH^-}}) und rechts ({{HCOOH}}).","Bestimme, welche Atome auf welcher Seite fehlen.","Gleiche fehlende H- und O-Atome mit {{H2O}} aus – verändere nie die Formeln der Stoffe!"],"heft":["C: links <g:1|eins> | rechts <g:1|eins>     H: links <g:4|vier> | rechts <g:2|zwei>     O: links <g:3|drei> | rechts <g:2|zwei>","Es fehlen <g:2|zwei> H und <g:1|eins|ein> O auf der <s:rechten*|linken> Seite = 1 <g:H2O|H₂O>","Ox:   {{HCHO}} + 2 {{OH^-}}  →  {{HCOOH}} + <g:H2O|H₂O|1 H2O|1 H₂O> + 2 e⁻"],"tip":"H links: 2 im Methanal + 2 in den beiden OH⁻ = 4.","ctrl":["C 1 | 1 · H 4 | 2 · O 3 | 2","rechts fehlen 2 H + 1 O = {{H2O}}","{{HCHO}} + 2 {{OH^-}} → {{HCOOH}} + **{{H2O}}** + 2 e⁻"],"wrong":"Hast du die Atome in den OH⁻-Ionen mitgezählt?"},{"nr":8,"title":"Elektronenzahl angleichen","step":5,"tasks":["Wie viele Elektronen gibt die Oxidation ab, wie viele nimmt die Reduktion auf?","Bestimme das kleinste gemeinsame Vielfache (kgV).","Multipliziere die Reduktion – und zwar jedes Teilchen darin!"],"heft":["Ox gibt <g:2|zwei> e⁻ ab, Red nimmt <g:1|eins|ein> e⁻ auf  ⇒  kgV = <g:2|zwei>  ⇒  Red · <g:2|zwei>","Red:  <g:2|zwei> {{Ag^+}}  +  <g:2|zwei> e⁻  →  <g:2|zwei> Ag"],"ctrl":["2 | 1 ⇒ kgV = 2 ⇒ Red · 2","**2** {{Ag^+}} + **2** e⁻ → **2** Ag"],"wrong":"Nur die Elektronen verdoppelt? Auch Ag⁺ und Ag bekommen die 2."},{"nr":9,"title":"Addieren und kürzen","step":6,"tasks":["Schreibe die fertige Oxidation (Station 7) und die Reduktion · 2 (Station 8) untereinander.","Schreibe alle Edukte links und alle Produkte rechts in eine Gleichung.","Streiche, was links und rechts gleich vorkommt."],"heft":["Gekürzt werden <s:die Elektronen*|die OH⁻-Ionen|die Wassermoleküle>.","Redox:  {{HCHO}} + <g:2|zwei> {{Ag^+}} + <g:2|zwei> {{OH^-}}  →  {{HCOOH}} + <g:2|zwei> Ag + <g:H2O|H₂O|1 H2O|1 H₂O>"],"ctrl":["{{HCHO}} + 2 {{Ag^+}} + 2 {{OH^-}}","→ {{HCOOH}} + 2 Ag + {{H2O}}","Die 2 e⁻ sind gekürzt."],"wrong":"Stehen noch Elektronen in deiner Gleichung? Dann hast du nicht gekürzt."},{"nr":10,"title":"Probe: Atom- und Ladungsbilanz","step":7,"color":"E08A2E","tasks":["Zähle in deiner Redoxgleichung jede Atomsorte links und rechts.","Zähle die Ladungen links und rechts.","Beantworte die Frage."],"heft":["C: <g:1|eins> | <g:1|eins>     H: <g:4|vier> | <g:4|vier>     O: <g:3|drei> | <g:3|drei>     Ag: <g:2|zwei> | <g:2|zwei>","Ladung: links <g:0|±0|+0> | rechts <g:0|±0|+0>","Pro Methanal-Molekül werden <g:2|zwei> Silber-Ionen reduziert."],"ctrl":["C 1 | 1 · H 4 | 4 · O 3 | 3 · Ag 2 | 2","Ladung: +2 − 2 = 0 | 0 ✓","⇒ **2** Silber-Ionen"],"wrong":"Stimmt eine Zeile nicht, gehe zurück zu Station 7 oder 8."},{"nr":11,"title":"Ziel: Was fällt dir auf?","color":"5E548E","tasks":["Vergleiche mit der Tollens-Gleichung für Ethanal aus der Stunde.","Ergänze den Merksatz.","Profi (freiwillig): Methansäure kann weiter zu {{CO2}} oxidiert werden. Bestimme mit der Kringelmethode die OZ von C in {{CO2}}."],"heft":["Bei der Tollens-Probe werden pro Aldehyd-Molekül immer <g:2|zwei> Silber-Ionen reduziert, weil die OZ des C-Atoms der Aldehydgruppe immer um <g:2|zwei> steigt."],"profi":"Profi: OZ von C in {{CO2}}: <g:+IV|IV|+4|4>","ctrl":["2 Silber-Ionen","OZ steigt um 2","Profi: C in {{CO2}}: 0 e⁻ → **+IV**"],"wrong":"Vergleiche Station 4 mit dem Arbeitsblatt der Stunde (Schritt ①)."}];
+const SVG = {"methanal":"<svg class=\"mol\" role=\"img\" aria-label=\"Lewis-Formel\" xmlns=\"http://www.w3.org/2000/svg\" width=\"256\" height=\"179.99999999999997\" viewBox=\"0 0 256 179.99999999999997\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><line x1=\"47.199999999999996\" y1=\"65.60000000000001\" x2=\"88.79999999999998\" y2=\"65.60000000000001\" stroke=\"#1E2B2F\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><line x1=\"108\" y1=\"84.80000000000001\" x2=\"108\" y2=\"126.4\" stroke=\"#1E2B2F\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><line x1=\"127.19999999999999\" y1=\"60\" x2=\"168.79999999999998\" y2=\"60\" stroke=\"#1E2B2F\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><line x1=\"127.19999999999999\" y1=\"71.20000000000002\" x2=\"168.79999999999998\" y2=\"71.20000000000002\" stroke=\"#1E2B2F\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><line x1=\"176\" y1=\"41.6\" x2=\"200\" y2=\"41.6\" stroke=\"#1E2B2F\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><line x1=\"212\" y1=\"53.599999999999994\" x2=\"212\" y2=\"77.6\" stroke=\"#1E2B2F\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><text x=\"28\" y=\"78.60000000000001\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"38\" text-anchor=\"middle\" fill=\"#1E2B2F\">H</text><text x=\"108\" y=\"78.60000000000001\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"38\" text-anchor=\"middle\" fill=\"#1E2B2F\">C</text><text x=\"108\" y=\"158.6\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"38\" text-anchor=\"middle\" fill=\"#1E2B2F\">H</text><text x=\"188\" y=\"78.60000000000001\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"38\" text-anchor=\"middle\" fill=\"#1E2B2F\">O</text></svg>","methanal_k":"<svg class=\"mol\" role=\"img\" aria-label=\"Lewis-Formel\" xmlns=\"http://www.w3.org/2000/svg\" width=\"256\" height=\"179.99999999999997\" viewBox=\"0 0 256 179.99999999999997\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><line x1=\"47.199999999999996\" y1=\"65.60000000000001\" x2=\"88.79999999999998\" y2=\"65.60000000000001\" stroke=\"#1E2B2F\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><line x1=\"108\" y1=\"84.80000000000001\" x2=\"108\" y2=\"126.4\" stroke=\"#1E2B2F\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><line x1=\"127.19999999999999\" y1=\"60\" x2=\"168.79999999999998\" y2=\"60\" stroke=\"#1E2B2F\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><line x1=\"127.19999999999999\" y1=\"71.20000000000002\" x2=\"168.79999999999998\" y2=\"71.20000000000002\" stroke=\"#1E2B2F\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><line x1=\"176\" y1=\"41.6\" x2=\"200\" y2=\"41.6\" stroke=\"#1E2B2F\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><line x1=\"212\" y1=\"53.599999999999994\" x2=\"212\" y2=\"77.6\" stroke=\"#1E2B2F\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><text x=\"28\" y=\"78.60000000000001\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"38\" text-anchor=\"middle\" fill=\"#1E2B2F\">H</text><text x=\"108\" y=\"78.60000000000001\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"38\" text-anchor=\"middle\" fill=\"#1E2B2F\">C</text><text x=\"108\" y=\"158.6\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"38\" text-anchor=\"middle\" fill=\"#1E2B2F\">H</text><text x=\"188\" y=\"78.60000000000001\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"38\" text-anchor=\"middle\" fill=\"#1E2B2F\">O</text><ellipse cx=\"89.60000000000001\" cy=\"85.60000000000001\" rx=\"36.800000000000004\" ry=\"45.599999999999994\" fill=\"none\" stroke=\"#C0392B\" stroke-width=\"3\" stroke-dasharray=\"9 6\"/><text x=\"51.99999999999999\" y=\"152\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"24\" text-anchor=\"middle\" fill=\"#C0392B\">4 e⁻</text><ellipse cx=\"174.4\" cy=\"61.6\" rx=\"48\" ry=\"37.599999999999994\" fill=\"none\" stroke=\"#C0392B\" stroke-width=\"3\" stroke-dasharray=\"9 6\"/><text x=\"204.00000000000003\" y=\"123.20000000000002\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"24\" text-anchor=\"middle\" fill=\"#C0392B\">8 e⁻</text></svg>","methansaeure":"<svg class=\"mol\" role=\"img\" aria-label=\"Lewis-Formel\" xmlns=\"http://www.w3.org/2000/svg\" width=\"288\" height=\"209.60000000000002\" viewBox=\"0 0 288 209.60000000000002\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><line x1=\"43.2\" y1=\"124\" x2=\"84.80000000000001\" y2=\"124\" stroke=\"#1E2B2F\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><line x1=\"98.4\" y1=\"104.80000000000001\" x2=\"98.4\" y2=\"63.2\" stroke=\"#1E2B2F\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><line x1=\"109.60000000000001\" y1=\"104.80000000000001\" x2=\"109.60000000000001\" y2=\"63.2\" stroke=\"#1E2B2F\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><line x1=\"123.2\" y1=\"124\" x2=\"164.8\" y2=\"124\" stroke=\"#1E2B2F\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><line x1=\"203.2\" y1=\"124\" x2=\"244.79999999999995\" y2=\"124\" stroke=\"#1E2B2F\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><line x1=\"80\" y1=\"32\" x2=\"80\" y2=\"56.00000000000001\" stroke=\"#1E2B2F\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><line x1=\"128\" y1=\"32\" x2=\"128\" y2=\"56.00000000000001\" stroke=\"#1E2B2F\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><line x1=\"172\" y1=\"100\" x2=\"195.99999999999997\" y2=\"100\" stroke=\"#1E2B2F\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><line x1=\"172\" y1=\"148\" x2=\"195.99999999999997\" y2=\"148\" stroke=\"#1E2B2F\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><text x=\"24\" y=\"137\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"38\" text-anchor=\"middle\" fill=\"#1E2B2F\">H</text><text x=\"104\" y=\"137\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"38\" text-anchor=\"middle\" fill=\"#1E2B2F\">C</text><text x=\"104\" y=\"57\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"38\" text-anchor=\"middle\" fill=\"#1E2B2F\">O</text><text x=\"184\" y=\"137\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"38\" text-anchor=\"middle\" fill=\"#1E2B2F\">O</text><text x=\"264\" y=\"137\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"38\" text-anchor=\"middle\" fill=\"#1E2B2F\">H</text></svg>","methansaeure_k":"<svg class=\"mol\" role=\"img\" aria-label=\"Lewis-Formel\" xmlns=\"http://www.w3.org/2000/svg\" width=\"288\" height=\"209.60000000000002\" viewBox=\"0 0 288 209.60000000000002\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><line x1=\"43.2\" y1=\"124\" x2=\"84.80000000000001\" y2=\"124\" stroke=\"#1E2B2F\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><line x1=\"98.4\" y1=\"104.80000000000001\" x2=\"98.4\" y2=\"63.2\" stroke=\"#1E2B2F\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><line x1=\"109.60000000000001\" y1=\"104.80000000000001\" x2=\"109.60000000000001\" y2=\"63.2\" stroke=\"#1E2B2F\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><line x1=\"123.2\" y1=\"124\" x2=\"164.8\" y2=\"124\" stroke=\"#1E2B2F\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><line x1=\"203.2\" y1=\"124\" x2=\"244.79999999999995\" y2=\"124\" stroke=\"#1E2B2F\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><line x1=\"80\" y1=\"32\" x2=\"80\" y2=\"56.00000000000001\" stroke=\"#1E2B2F\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><line x1=\"128\" y1=\"32\" x2=\"128\" y2=\"56.00000000000001\" stroke=\"#1E2B2F\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><line x1=\"172\" y1=\"100\" x2=\"195.99999999999997\" y2=\"100\" stroke=\"#1E2B2F\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><line x1=\"172\" y1=\"148\" x2=\"195.99999999999997\" y2=\"148\" stroke=\"#1E2B2F\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><text x=\"24\" y=\"137\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"38\" text-anchor=\"middle\" fill=\"#1E2B2F\">H</text><text x=\"104\" y=\"137\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"38\" text-anchor=\"middle\" fill=\"#1E2B2F\">C</text><text x=\"104\" y=\"57\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"38\" text-anchor=\"middle\" fill=\"#1E2B2F\">O</text><text x=\"184\" y=\"137\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"38\" text-anchor=\"middle\" fill=\"#1E2B2F\">O</text><text x=\"264\" y=\"137\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"38\" text-anchor=\"middle\" fill=\"#1E2B2F\">H</text><ellipse cx=\"81.19999999999999\" cy=\"124\" rx=\"38.8\" ry=\"19.2\" fill=\"none\" stroke=\"#C0392B\" stroke-width=\"3\" stroke-dasharray=\"9 6\"/><text x=\"72\" y=\"172\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"24\" text-anchor=\"middle\" fill=\"#C0392B\">2 e⁻</text><ellipse cx=\"104\" cy=\"68\" rx=\"40\" ry=\"36\" fill=\"none\" stroke=\"#C0392B\" stroke-width=\"3\" stroke-dasharray=\"9 6\"/><text x=\"164\" y=\"44.00000000000001\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"24\" text-anchor=\"middle\" fill=\"#C0392B\">8 e⁻</text><ellipse cx=\"184\" cy=\"124\" rx=\"62.400000000000006\" ry=\"33.6\" fill=\"none\" stroke=\"#C0392B\" stroke-width=\"3\" stroke-dasharray=\"9 6\"/><text x=\"207.99999999999997\" y=\"181.6\" font-family=\"Arial\" font-weight=\"bold\" font-size=\"24\" text-anchor=\"middle\" fill=\"#C0392B\">8 e⁻</text></svg>"};
+const STEPS = ["OZ bestimmen","Teilgleichungen","Ladungsbilanz","Atombilanz","e⁻ angleichen","Addieren & kürzen"];
+
+/* ---------- SCORM 1.2 ---------- */
+const LMS = (() => {
+  function find(w){ let n=0; while(w && !w.API && w.parent && w.parent!==w && n<10){ w=w.parent; n++; } return w && w.API ? w.API : null; }
+  let api = find(window) || (window.opener ? find(window.opener) : null);
+  let ok = false;
+  if (api) { try { const r = api.LMSInitialize(""); ok = r === "true" || r === true; } catch(e) { ok = false; } }
+  if (api && !ok) { try { ok = String(api.LMSGetLastError()) === "101"; } catch(e){} }
+  const KEY = "ef_ds13_lernstrasse";
+  return {
+    active: !!api,
+    get(k){ if(api){ try { return api.LMSGetValue(k); } catch(e){ return ""; } } return ""; },
+    set(k,v){ if(api){ try { api.LMSSetValue(k, String(v)); } catch(e){} } },
+    commit(){ if(api){ try { api.LMSCommit(""); } catch(e){} } },
+    finish(){ if(api){ try { api.LMSFinish(""); } catch(e){} api=null; } },
+    load(){ const s = api ? this.get("cmi.suspend_data") : (localStorage.getItem(KEY)||""); try { return s ? JSON.parse(s) : null; } catch(e){ return null; } },
+    save(o){ const s = JSON.stringify(o); if(api){ this.set("cmi.suspend_data", s); this.commit(); } else { try{ localStorage.setItem(KEY, s); }catch(e){} } },
+  };
+})();
+
+/* ---------- Zustand ---------- */
+let S = LMS.load() || { cur: 0, st: {} };
+const stState = (nr) => (S.st[nr] = S.st[nr] || { solved: 0, help: 0, tries: 0, copied: 0 });
+function persist(){
+  LMS.save(S);
+  if (LMS.active) {
+    LMS.set("cmi.core.lesson_location", S.cur);
+    const all = STATIONS.every(s => stState(s.nr).solved && stState(s.nr).copied);
+    const first = STATIONS.filter(s => stState(s.nr).solved && !stState(s.nr).help).length;
+    LMS.set("cmi.core.score.min", 0); LMS.set("cmi.core.score.max", 100);
+    LMS.set("cmi.core.score.raw", Math.round(100 * first / STATIONS.length));
+    LMS.set("cmi.core.lesson_status", all ? "completed" : "incomplete");
+    LMS.commit();
+  }
+}
+window.addEventListener("pagehide", () => { persist(); LMS.finish(); });
+window.addEventListener("beforeunload", () => { persist(); LMS.finish(); });
+
+/* ---------- Markup ---------- */
+const esc = (t) => String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+function formula(s){
+  let out="", mode=null, buf="";
+  const flush=()=>{ if(buf){ out += mode==="sub" ? "<sub>"+esc(buf)+"</sub>" : mode==="sup" ? "<sup>"+esc(buf)+"</sup>" : esc(buf); } buf=""; };
+  for(let i=0;i<s.length;i++){
+    const ch=s[i], prev=s[i-1];
+    if(ch==="^"){ flush(); mode="sup"; let j=i+1; while(j<s.length && /[0-9+\-]/.test(s[j])){ buf += s[j]==="-" ? "−" : s[j]; j++; } flush(); mode=null; i=j-1; continue; }
+    if(/[0-9]/.test(ch) && ((prev && /[A-Za-z)\]]/.test(prev)) || mode==="sub")){ if(mode!=="sub"){ flush(); mode="sub"; } buf+=ch; continue; }
+    if(mode==="sub"){ flush(); mode=null; }
+    buf+=ch;
+  }
+  flush(); return out;
+}
+function rich(t){
+  let out="", last=0; const re=/(\*\*.+?\*\*)|(\{\{.+?\}\})/g; let m;
+  while((m=re.exec(t))){ out += esc(t.slice(last,m.index)); out += m[1] ? "<strong>"+rich(m[0].slice(2,-2))+"</strong>" : formula(m[0].slice(2,-2)); last=m.index+m[0].length; }
+  return out + esc(t.slice(last));
+}
+// Antwort hübsch: H2O -> H₂O, Ag+ -> Ag⁺, 2 OH- -> 2 OH⁻
+function prettyAns(a){
+  const m = a.match(/^(\d+\s*)?([A-Z][A-Za-z0-9()]*)([+\-])?$/);
+  if(m && (/[0-9]/.test(m[2]) || m[3] || /^[A-Z][a-z]?[A-Z]/.test(m[2]))) return (m[1]||"") + formula(m[2] + (m[3] ? "^"+m[3] : ""));
+  return esc(a);
+}
+const norm = (v) => String(v).toLowerCase()
+  .replace(/[₀₁₂₃₄₅₆₇₈₉]/g, d => "0123456789"["₀₁₂₃₄₅₆₇₈₉".indexOf(d)])
+  .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g, d => "0123456789"["⁰¹²³⁴⁵⁶⁷⁸⁹".indexOf(d)])
+  .replace(/[⁺]/g,"+").replace(/[⁻−–]/g,"-").replace(/\^/g,"").replace(/±/g,"").replace(/\s+/g,"");
+// Hefteintrag-Zeile mit Lücken -> HTML; mode: "input" | "filled"
+let gapId = 0;
+function heftLine(line, mode, prefix){
+  let out="", last=0; const re=/<(g|s):([^>]*)>/g; let m;
+  while((m=re.exec(line))){
+    out += rich(line.slice(last, m.index));
+    const parts = m[2].split("|");
+    if(m[1]==="g"){
+      const canon = parts[0];
+      if(mode==="filled") out += '<span class="ans">'+prettyAns(canon)+'</span>';
+      else { const id = prefix+"_"+(gapId++); out += '<input class="gap'+(canon.length>4?' w':'')+'" id="'+id+'" data-ans="'+esc(JSON.stringify(parts.map(norm)))+'" aria-label="Lücke" autocomplete="off" autocapitalize="off" spellcheck="false">'; }
+    } else {
+      const opts = parts.map(p => ({ t: p.replace(/\*$/,""), ok: /\*$/.test(p) }));
+      const right = opts.find(o => o.ok).t;
+      if(mode==="filled") out += '<span class="ans">'+esc(right)+'</span>';
+      else {
+        const id = prefix+"_"+(gapId++);
+        const shuffled = opts.map(o=>o.t).sort((a,b)=> (a.length*7 + a.charCodeAt(0)) % 5 - (b.length*7 + b.charCodeAt(0)) % 5);
+        out += '<select class="gap" id="'+id+'" data-sel="'+esc(norm(right))+'" aria-label="Auswahl"><option value="">– wählen –</option>'+shuffled.map(o=>'<option>'+esc(o)+'</option>').join("")+'</select>';
+      }
+    }
+    last = m.index + m[0].length;
+  }
+  return out + rich(line.slice(last));
+}
+function checkGap(el){
+  const v = norm(el.value);
+  if(el.tagName==="SELECT") return v !== "" && v === el.dataset.sel;
+  return JSON.parse(el.dataset.ans).includes(v);
+}
+
+/* ---------- Ansicht ---------- */
+const firstOpen = () => { for(const s of STATIONS){ if(!(stState(s.nr).solved && stState(s.nr).copied)) return s.nr; } return STATIONS.length; };
+function renderPass(){
+  const open = firstOpen();
+  document.getElementById("pass").innerHTML = STATIONS.map(s => {
+    const st = stState(s.nr);
+    const cls = (st.solved && st.copied ? (st.help ? "help" : "done") : "") + (S.cur===s.nr ? " cur" : "");
+    return '<button class="'+cls+'" '+(s.nr>open?'disabled':'')+' onclick="go('+s.nr+')" aria-label="Station '+s.nr+'">'+s.nr+'</button>';
+  }).join("") + '<button class="'+(S.cur===99?'cur':'')+'" '+(open<STATIONS.length?'disabled':'')+' onclick="go(99)" aria-label="Ziel" title="Ziel">🏁</button>';
+}
+function go(nr){ S.cur = nr; persist(); render(); window.scrollTo({top:0,behavior:"smooth"}); }
+function stepsHtml(step){ if(!step) return ""; return '<div class="steps">'+STEPS.map((t,i)=>'<span class="'+(i+1<step?'ok':i+1===step?'on':'')+'">'+(i+1)+' '+t+'</span>').join("")+'</div>'; }
+function ctrlHtml(s){
+  let h = '<div class="grid"><div><h3>Dein Hefteintrag</h3><div class="heft"><div class="lab">✎ Hefteintrag – in dein Heft übertragen</div>';
+  if(s.nr===0) h += '<p><strong>Hausaufgabe DS 13: Redoxgleichung der Silberspiegel-Probe mit Methanal</strong></p>';
+  h += s.heft.map(l=>'<p>'+heftLine(l,"filled")+'</p>').join("");
+  if(s.drawing) h += '<figure class="fig">'+SVG[s.drawing]+'<figcaption>'+esc(s.drawingNote)+'</figcaption></figure>';
+  h += '</div></div><div><h3>Kontrolle</h3>' + s.ctrl.map(c=>'<p>'+rich(c)+'</p>').join("");
+  if(s.ctrlMol && s.ctrlMol.kringel.length) h += '<figure class="fig">'+SVG[s.ctrlMol.mol+"_k"]+'<figcaption>Kringelmethode</figcaption></figure>';
+  if(s.wrong) h += '<p class="small"><em>Typischer Fehler:</em> '+rich(s.wrong)+'</p>';
+  return h + '</div></div>';
+}
+function render(){
+  renderPass();
+  const v = document.getElementById("view");
+  if(S.cur===99 || S.cur>=STATIONS.length) return renderEnd(v);
+  const s = STATIONS[S.cur], st = stState(s.nr);
+  gapId = 0;
+  const solved = !!st.solved;
+  v.innerHTML = '<div class="card"><h2 style="background:#'+(s.color||"128C8C")+'">Station '+s.nr+': '+esc(s.title)+'</h2><div class="body">'+
+    stepsHtml(s.step)+
+    '<ol class="tasks" type="a">'+s.tasks.map(t=>'<li>'+rich(t)+'</li>').join("")+'</ol>'+
+    '<div class="heft" id="heftbox"><div class="lab">✎ Hefteintrag – Lücken ausfüllen</div>'+
+      (solved ? s.heft.map(l=>'<p>'+heftLine(l,"filled")+'</p>').join("") : s.heft.map(l=>'<p>'+heftLine(l,"input","g")+'</p>').join(""))+
+      (s.profi ? '<p class="small">'+(solved && st.profi ? heftLine(s.profi,"filled") : heftLine(s.profi,"input","p"))+' <em>(freiwillig)</em></p>' : '')+
+    '</div>'+
+    '<div class="btns">'+
+      (solved ? '' : '<button class="b" id="bCheck">Prüfen</button><button class="b alt" id="bTip" style="display:none">Tipp</button><button class="b warn" id="bSol" style="display:none">Lösung zeigen</button>')+
+      (s.profi && !(solved && st.profi) ? '<button class="b alt" id="bProfi">Profi prüfen</button>' : '')+
+    '</div>'+
+    '<div class="msg tip" id="mTip">💡 '+rich(s.tip||s.wrong||"Lies die Aufgaben a) bis c) noch einmal genau.")+'</div>'+
+    '<div class="msg err" id="mErr"></div>'+
+    '<div class="msg good '+(solved?'show':'')+'" id="mGood">'+(st.help?'Lösung angezeigt – lies sie genau und übertrage den Hefteintrag.':'Super, alles richtig!')+'</div>'+
+    '<div class="ctrl '+(solved?'show':'')+'" id="ctrl">'+ctrlHtml(s)+
+      '<label class="copy"><input type="checkbox" id="cCopy" '+(st.copied?'checked':'')+'> Ich habe den Hefteintrag in mein Heft übertragen.</label>'+
+      '<div class="btns"><button class="b" id="bNext" '+(st.copied?'':'disabled')+'>'+(s.nr<STATIONS.length-1?'Weiter zu Station '+(s.nr+1):'Zum Ziel 🏁')+'</button></div>'+
+    '</div></div></div>';
+  const $ = (id) => document.getElementById(id);
+  if(!solved){
+    $("bCheck").onclick = () => {
+      const gaps = [...v.querySelectorAll('#heftbox .gap[id^="g_"]')];
+      let wrong = 0, empty = 0;
+      gaps.forEach(g => { g.classList.remove("ok","bad"); if(!String(g.value).trim()){ empty++; g.classList.add("bad"); return; } if(checkGap(g)) g.classList.add("ok"); else { wrong++; g.classList.add("bad"); } });
+      if(empty && !wrong){ $("mErr").textContent = "Fülle zuerst alle Lücken aus."; $("mErr").classList.add("show"); return; }
+      st.tries++;
+      if(wrong + empty === 0){ st.solved = 1; persist(); render(); return; }
+      $("mErr").textContent = (wrong+empty) + (wrong+empty===1 ? " Lücke stimmt" : " Lücken stimmen") + " noch nicht (rot markiert). Korrigiere sie.";
+      $("mErr").classList.add("show");
+      $("bTip").style.display = ""; $("mTip").classList.add("show");
+      if(st.tries >= 2) $("bSol").style.display = "";
+      persist();
+    };
+    $("bTip").onclick = () => $("mTip").classList.toggle("show");
+    $("bSol").onclick = () => { st.solved = 1; st.help = 1; persist(); render(); };
+  }
+  if($("bProfi")) $("bProfi").onclick = () => {
+    const gaps = [...v.querySelectorAll('#heftbox .gap[id^="p_"]')];
+    const ok = gaps.every(g => { const r = checkGap(g); g.classList.remove("ok","bad"); g.classList.add(r?"ok":"bad"); return r; });
+    if(ok){ st.profi = 1; persist(); }
+  };
+  const c = $("cCopy");
+  if(c) c.onchange = () => { st.copied = c.checked ? 1 : 0; $("bNext").disabled = !c.checked; persist(); renderPass(); };
+  if($("bNext")) $("bNext").onclick = () => go(s.nr < STATIONS.length-1 ? s.nr+1 : 99);
+  v.querySelectorAll("input.gap").forEach(inp => inp.addEventListener("keydown", e => { if(e.key==="Enter" && $("bCheck")) $("bCheck").click(); }));
+}
+function renderEnd(v){
+  const first = STATIONS.filter(s => stState(s.nr).solved && !stState(s.nr).help).length;
+  v.innerHTML = '<div class="card"><h2 style="background:#5E548E">🏁 Geschafft!</h2><div class="body">'+
+    '<p><strong>'+first+' von '+STATIONS.length+'</strong> Stationen hast du ohne Lösungshilfe geschafft.</p>'+
+    '<p>Vergleiche dein Heft mit allen Hefteinträgen unten. Bring dein Heft in die nächste Stunde mit – wir besprechen die Probe.</p>'+
+    '<div class="btns noprint"><button class="b alt" onclick="window.print()">Alle Hefteinträge drucken</button><button class="b alt" onclick="go(0)">Zurück zu Station 0</button></div>'+
+    '<div class="done-list">'+STATIONS.map(s=>'<div class="heft"><div class="lab">Station '+s.nr+': '+esc(s.title)+'</div>'+(s.nr===0?'<p><strong>Hausaufgabe DS 13: Redoxgleichung der Silberspiegel-Probe mit Methanal</strong></p>':'')+s.heft.map(l=>'<p>'+heftLine(l,"filled")+'</p>').join("")+(s.drawing?'<figure class="fig">'+SVG[s.drawing]+'</figure>':'')+'</div>').join("")+'</div>'+
+    '</div></div>';
+  persist();
+}
+
+/* ---------- Selbsttest (nur mit ?selftest=1) ---------- */
+function selftest(){
+  const res = [];
+  for(const s of STATIONS){
+    S.cur = s.nr; render();
+    const gaps = [...document.querySelectorAll('#heftbox .gap[id^="g_"]')];
+    let i = 0, okAll = true;
+    for(const line of s.heft){ const re=/<(g|s):([^>]*)>/g; let m; while((m=re.exec(line))){ const g=gaps[i++]; if(!g){ okAll=false; continue; } const parts=m[2].split("|"); g.value = m[1]==="g" ? parts[0] : parts.find(p=>/\*$/.test(p)).replace(/\*$/,""); if(!checkGap(g)) okAll=false; } }
+    // Gegenprobe: falsche Eingabe muss abgelehnt werden
+    if(gaps[0]){ const keep=gaps[0].value; gaps[0].value = "falsch"; if(checkGap(gaps[0])) okAll=false; gaps[0].value=keep; }
+    document.getElementById("bCheck").click();
+    const st = stState(s.nr);
+    res.push(s.nr+":"+(okAll && st.solved ? "ok" : "FEHLER"));
+    document.getElementById("cCopy").click();
+  }
+  document.title = "SELFTEST " + res.join(" ");
+}
+const q = new URLSearchParams(location.search);
+if(q.has("selftest")){ S = { cur: 0, st: {} }; selftest(); if(q.has("station")) { S.cur = +q.get("station"); render(); } }
+else { if(q.has("station")) S.cur = +q.get("station"); if (LMS.active && LMS.get("cmi.core.lesson_status")==="not attempted") { LMS.set("cmi.core.lesson_status","incomplete"); LMS.commit(); } render(); }
+</script>
+</body>
+</html>
