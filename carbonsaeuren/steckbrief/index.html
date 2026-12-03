@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Steckbriefe · Carbonsäuren</title>
+</head>
+<body>
+<style>
+/* Layout: EF-Lernstraße look – petrol header, per-group coloured cards, paper pads for Apple Pencil */
+:root{
+  --dk:#0F3D3E; --teal:#128C8C; --amber:#E08A2E; --red:#C0392B; --green:#5B9A4A; --violet:#5E548E;
+  --tint:#EEF5F4; --heft:#EAF4E4; --grey:#5A6B6E; --line:#D5E2E0; --bg:#F6F9F8; --ink:#1E2B2F; --card:#ffffff;
+  --tipbg:#fff6e8;
+  --ff-head: Cambria, Georgia, "Times New Roman", serif;
+  --ff-body: "Segoe UI", system-ui, -apple-system, Calibri, Arial, sans-serif;
+  --gc:#128C8C; /* group colour, set per panel */
+  color-scheme: light;
+}
+*{box-sizing:border-box}
+html,body{background:var(--bg)}
+body{margin:0;font-family:var(--ff-body);color:var(--ink);line-height:1.45;font-size:17px;padding-bottom:24px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:70;background:var(--dk)}
+
+header.top{background:var(--dk);color:#fff}
+header.top .in{max-width:980px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-right,0px)) 12px max(16px,env(safe-area-inset-left,0px))}
+header.top .kicker{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:#9fc9c6;margin:0 0 2px}
+header.top h1{margin:0;font-family:var(--ff-head);font-size:1.45rem;line-height:1.2;text-wrap:balance}
+header.top p{margin:4px 0 0;color:#cfe3e1;font-size:.95rem}
+
+/* sticky bar: group tabs + pen tools */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:60;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.tabs{max-width:980px;margin:0 auto;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:8px max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px))}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:1 0 auto;min-width:118px;font:inherit;border:2px solid var(--line);border-bottom:0;border-radius:10px 10px 0 0;background:var(--tint);color:var(--grey);padding:6px 10px 7px;cursor:pointer;text-align:center;line-height:1.15;position:relative}
+.tab b{display:block;font-family:var(--ff-head);font-size:1rem;color:var(--ink)}
+.tab small{font-size:.75rem}
+.tab .cnt{position:absolute;top:4px;right:6px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;font-size:.68rem;font-weight:700;color:#fff;background:var(--c);display:none;align-items:center;justify-content:center}
+.tab.has .cnt{display:flex}
+.tab.on{background:var(--c);border-color:var(--c);color:#fff}
+.tab.on b{color:#fff}
+.tab:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+
+.tools{max-width:980px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:7px max(16px,env(safe-area-inset-right,0px)) 8px max(16px,env(safe-area-inset-left,0px));border-top:3px solid var(--gc)}
+.tgrp{display:flex;align-items:center;gap:4px}
+.tlab{font-size:.72rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--grey);margin-right:2px}
+.tbtn{font:inherit;font-size:.88rem;height:34px;min-width:34px;padding:0 9px;border-radius:8px;border:2px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:5px}
+.tbtn.on{border-color:var(--dk);background:var(--tint);font-weight:700}
+.tbtn:focus-visible{outline:3px solid var(--amber);outline-offset:1px}
+.sw{width:18px;height:18px;border-radius:50%;display:inline-block;border:2px solid rgba(0,0,0,.12)}
+.tbtn.pen.on{box-shadow:inset 0 0 0 2px #fff}
+.status{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:.8rem;color:var(--grey);white-space:nowrap}
+.status i{width:8px;height:8px;border-radius:50%;background:#b7c4c2;display:inline-block}
+.status.ok i{background:var(--green)} .status.busy i{background:var(--amber)} .status.err i{background:var(--red)}
+
+main{max-width:980px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-right,0px)) 40px max(16px,env(safe-area-inset-left,0px))}
+.intro{background:#fff;border-radius:14px;box-shadow:0 1px 3px rgba(0,0,0,.08);padding:14px 18px;margin-bottom:16px}
+.intro .lab{font-size:.78rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--teal);margin-bottom:4px}
+.intro .q{font-family:var(--ff-head);font-size:1.15rem;margin:0 0 8px}
+.intro ul{margin:0;padding-left:1.2em;color:var(--grey);font-size:.92rem}
+.intro li{margin:2px 0}
+.mode{margin-top:8px;font-size:.85rem;color:var(--grey)}
+.mode b{color:var(--ink)}
+
+.panel[hidden]{display:none}
+.phead{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:4px 0 12px}
+.phead h2{margin:0;font-family:var(--ff-head);font-size:1.6rem;color:var(--gc)}
+.phead span{color:var(--grey)}
+
+.card{background:#fff;border-radius:14px;box-shadow:0 1px 3px rgba(0,0,0,.08);margin-bottom:16px;overflow:hidden}
+.card h3{margin:0;padding:10px 18px;background:var(--gc);color:#fff;font-family:var(--ff-head);font-size:1.15rem;display:flex;align-items:center;gap:10px}
+.card h3 .n{width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.22);display:inline-flex;align-items:center;justify-content:center;font-family:var(--ff-body);font-size:.85rem;font-weight:700}
+.card .body{padding:14px 18px;display:grid;gap:14px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.cols3{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px}
+@media(max-width:720px){.cols,.cols3{grid-template-columns:1fr}}
+.cols>*,.cols3>*{min-width:0}
+
+.fld{min-width:0}
+.flab{display:flex;align-items:flex-end;gap:8px;font-size:.9rem;font-weight:600;color:var(--ink);margin-bottom:5px}
+.flab .hint{font-weight:400;color:var(--grey);font-size:.8rem}
+.flab .clr{margin-left:auto;font:inherit;font-size:.75rem;font-weight:600;color:var(--grey);background:none;border:1px solid var(--line);border-radius:6px;padding:2px 8px;cursor:pointer}
+.flab .clr:hover{color:var(--red);border-color:var(--red)}
+.pre{padding:7px 12px;border-radius:8px;background:var(--tint);border:2px solid var(--line);font-weight:700;color:var(--gc)}
+
+.pad{position:relative;width:100%;border:2px solid var(--line);border-radius:8px;background:#fff;overflow:hidden}
+.pad:focus-within,.pad.act{border-color:var(--gc)}
+.pad .cvw{position:relative;width:100%}
+.pad canvas{position:absolute;inset:0;display:block;width:100%;height:100%;touch-action:pan-x pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:crosshair}
+body.finger .pad canvas{touch-action:none}
+body.erase .pad canvas{cursor:cell}
+.pad textarea{display:none;width:100%;border:0;border-top:1px dashed var(--line);font:inherit;font-size:.95rem;padding:7px 10px;resize:vertical;min-height:44px;background:#fbfdfc;color:var(--ink)}
+.pad textarea:focus{outline:none;background:#fff}
+.pad.hastext textarea, body.typing .pad textarea{display:block}
+
+.cbs{display:flex;gap:18px;flex-wrap:wrap}
+.cbs label{display:flex;align-items:center;gap:7px;font-size:.95rem;cursor:pointer}
+.cbs input{width:20px;height:20px;accent-color:var(--gc)}
+
+/* Lösungshinweis = Lernstraße "tip" */
+details.tip{background:var(--tipbg);border-left:4px solid var(--amber);border-radius:10px;margin:4px 0 16px}
+details.tip summary{cursor:pointer;padding:12px 16px;font-weight:700;list-style:none;display:flex;align-items:center;gap:8px}
+details.tip summary::-webkit-details-marker{display:none}
+details.tip summary::after{content:"▾";margin-left:auto;transition:transform .2s}
+details.tip[open] summary::after{transform:rotate(180deg)}
+details.tip .tb{padding:0 16px 14px;display:grid;gap:8px}
+details.tip p{margin:0;font-size:.9rem;color:var(--grey)}
+a.lnk{display:block;background:#fff;border:1px solid #f0dcc0;border-radius:10px;padding:10px 14px;color:var(--ink);text-decoration:none}
+a.lnk:hover,a.lnk:focus-visible{border-color:var(--amber);outline:none}
+a.lnk strong{display:block}
+a.lnk span{font-size:.85rem;color:var(--grey)}
+
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 16px}
+button.b{font:inherit;font-weight:600;border:0;border-radius:8px;padding:9px 16px;cursor:pointer;background:var(--teal);color:#fff}
+button.b.alt{background:#fff;color:var(--teal);border:2px solid var(--teal)}
+button.b:disabled{opacity:.45;cursor:not-allowed}
+.small{font-size:.85rem;color:var(--grey)}
+.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--dk);color:#fff;padding:9px 16px;border-radius:10px;font-size:.9rem;opacity:0;pointer-events:none;transition:opacity .25s;z-index:80;max-width:calc(100% - 32px)}
+.toast.show{opacity:1}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+</style>
+
+<header class="top"><div class="in">
+  <p class="kicker">Chemie EF · Carbonsäuren · Gruppenarbeit</p>
+  <h1>Steckbrief einer Carbonsäure</h1>
+  <p>Jede Gruppe bearbeitet ihre Säure – mit dem Apple Pencil direkt in die Felder schreiben und zeichnen.</p>
+</div></header>
+
+<div class="bar">
+  <nav class="tabs" id="tabs" aria-label="Gruppen"></nav>
+  <div class="tools" id="tools">
+    <div class="tgrp" role="group" aria-label="Stift">
+      <span class="tlab">Stift</span>
+      <button class="tbtn pen on" data-col="0" title="Schwarz" aria-label="Stift schwarz"><span class="sw" style="background:#1E2B2F"></span></button>
+      <button class="tbtn pen" data-col="1" title="Blau" aria-label="Stift blau"><span class="sw" style="background:#1f5fbf"></span></button>
+      <button class="tbtn pen" data-col="2" title="Rot – z. B. übertragenes Proton markieren" aria-label="Stift rot"><span class="sw" style="background:#C0392B"></span></button>
+      <button class="tbtn pen" data-col="3" title="Grün" aria-label="Stift grün"><span class="sw" style="background:#3f8a33"></span></button>
+      <button class="tbtn pen" data-col="4" title="Textmarker gelb" aria-label="Textmarker"><span class="sw" style="background:#ffe14d"></span></button>
+    </div>
+    <div class="tgrp" role="group" aria-label="Strichstärke">
+      <button class="tbtn wd on" data-w="3" aria-label="fein">fein</button>
+      <button class="tbtn wd" data-w="6" aria-label="dick">dick</button>
+    </div>
+    <div class="tgrp">
+      <button class="tbtn" id="btnErase" aria-pressed="false">Radierer</button>
+      <button class="tbtn" id="btnUndo">↶ Zurück</button>
+    </div>
+    <div class="tgrp">
+      <button class="tbtn" id="btnFinger" aria-pressed="false" title="Ohne Apple Pencil mit dem Finger schreiben (Scrollen dann neben den Feldern)">Finger schreibt</button>
+      <button class="tbtn" id="btnType" aria-pressed="false" title="Zusätzlich Textfelder zum Tippen einblenden">Tastatur</button>
+    </div>
+    <div class="status" id="status"><i></i><span id="smsg">Lädt …</span></div>
+  </div>
+</div>
+
+<main>
+  <section class="intro">
+    <div class="lab">Leitfrage</div>
+    <p class="q">Warum wird Wein sauer – und was macht Carbonsäuren zu Säuren?</p>
+    <ul>
+      <li>Wählt euren Gruppen-Tab und bearbeitet alle Punkte. Nutzt geeignete Fachquellen und gebt sie unter 9 an.</li>
+      <li>Schreibt mit dem <b>Apple Pencil</b> direkt in die Felder – mit dem Finger scrollt ihr. Ohne Stift: „Finger schreibt“ oder „Tastatur“ einschalten.</li>
+      <li>Rot eignet sich zum Markieren (funktionelle Gruppe, übertragenes Proton).</li>
+    </ul>
+    <div class="mode" id="modeNote"></div>
+  </section>
+  <div id="panels"></div>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+"use strict";
+/* ================= configuration ================= */
+const ACIDS=[
+  {id:'ameisensaeure',name:'Ameisensäure',sys:'Methansäure',c:'#C0392B'},
+  {id:'essigsaeure',  name:'Essigsäure',  sys:'Ethansäure', c:'#C46F12'},
+  {id:'propionsaeure',name:'Propionsäure',sys:'Propansäure',c:'#4A8A3A'},
+  {id:'buttersaeure', name:'Buttersäure', sys:'Butansäure', c:'#5E548E'}
+];
+const COLORS=['#1E2B2F','#1f5fbf','#C0392B','#3f8a33','#ffe14d'];
+// h = height in logical units (pad width is always 1000 units); g = paper: 'l' lines, 'k' Karo
+const SECTIONS=[
+ {n:1,t:'Name und Formel',rows:[
+   {cols:[{pre:'Name',val:a=>a.sys},{pre:'Trivialname',val:a=>a.name}]},
+   {f:'summenformel',l:'Summenformel',h:110,g:'k'},
+   {f:'strukturformel',l:'Strukturformel',h:380,g:'k',hint:'Valenzstrichformel zeichnen'}]},
+ {n:2,t:'Molekülbau',rows:[
+   {f:'fg',l:'Funktionelle Gruppe markieren und benennen',h:300,g:'k'},
+   {f:'besonderheiten',l:'Weitere Besonderheiten des Molekülbaus',h:240,g:'l'}]},
+ {n:3,t:'Vorkommen',rows:[
+   {f:'vorkommen',l:'Konkrete Beispiele aus Natur oder Alltag',h:240,g:'l'}]},
+ {n:4,t:'Eigenschaften',rows:[{grid:[
+   {f:'aggregat',l:'Aggregatzustand bei Raumtemperatur',h:190,g:'l'},
+   {f:'farbe',l:'Farbe',h:190,g:'l'},
+   {f:'geruch',l:'Geruch',h:190,g:'l'},
+   {f:'wasser',l:'Wasserlöslichkeit',h:190,g:'l'},
+   {f:'schmelz',l:'Schmelztemperatur',h:190,g:'l'},
+   {f:'siede',l:'Siedetemperatur',h:190,g:'l'}]}]},
+ {n:5,t:'Struktur und Eigenschaften',rows:[
+   {f:'erklaerung',l:'Erklärt eine Eigenschaft mithilfe des Molekülbaus',hint:'polare und unpolare Bereiche, zwischenmolekulare Wechselwirkungen',h:300,g:'l'},
+   {f:'skizze',l:'Skizze: polare / unpolare Bereiche und wichtige Wechselwirkungen',h:400,g:'k'}]},
+ {n:6,t:'Verhalten als Säure',rows:[
+   {f:'reaktion',l:'Reaktionsgleichung mit Wasser',hint:'übertragenes Proton markieren, entstehende Teilchen benennen',h:360,g:'k'}]},
+ {n:7,t:'Verwendung',rows:[
+   {f:'verw1',l:'1. Anwendung und ihr Nutzen',h:170,g:'l'},
+   {f:'verw2',l:'2. Anwendung und ihr Nutzen',h:170,g:'l'}]},
+ {n:8,t:'Sicherheit',rows:[
+   {checks:[{k:'rein',l:'Gilt für den reinen Stoff'},{k:'loesung',l:'Gilt für eine Lösung'}]},
+   {f:'konzentration',l:'Konzentration der Lösung',h:100,g:'l'},
+   {f:'hinweise',l:'Gefahren- und Sicherheitshinweise',hint:'H- und P-Sätze, Gefahrenpiktogramme',h:260,g:'l'}]},
+ {n:9,t:'Quellen',rows:[
+   {f:'quellen',l:'Fachbücher, Webseiten und andere Quellen (vollständige Angaben)',h:200,g:'l',hint:'Tipp: Webadressen lieber tippen (Tastatur)'}]}
+];
+const LINKS=[
+ {h:'https://hopfllg.github.io/chemie-ef/carbonsaeuren/Loesungsblaetter_Steckbriefe_Carbonsaeuren.pdf',t:'Lösungsblätter: Steckbriefe aller vier Carbonsäuren (PDF)',s:'Methansäure · Ethansäure · Propansäure · Butansäure'},
+ {h:'https://hopfllg.github.io/chemie-ef/carbonsaeuren/Loesungsblatt_Ameisensaeure.png',t:'Ausführliches Lösungsblatt: Ameisensäure',s:'mit Strukturformel, Wasserstoffbrücken und Reaktionsgleichung'},
+ {h:'https://hopfllg.github.io/chemie-ef/carbonsaeuren/Steckbrief_Carbonsaeuren.pdf',t:'Leeres Arbeitsblatt (PDF)',s:'zum Ausdrucken'}
+];
+
+/* ================= state ================= */
+const tool={col:0,w:3,erase:false,finger:false,typing:false};
+const pads={};            // key "acid/field" -> pad object
+const texts={};           // acid -> {field: text, chk_x: bool}
+const undoStack=[];       // {key, type:'add'|'remove', strokes:[...]}
+let backend=null;         // {kind:'db'|'local', ...}
+let activeAcid=ACIDS[0].id;
+let penSeen=false;
+const ro=new ResizeObserver(es=>es.forEach(e=>{const P=e.target._pad;if(P)sizePad(P)}));
+
+function $(s,r){return (r||document).querySelector(s)}
+function mk(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove('show'),2600)}
+function status(cls,m){const s=$('#status');s.className='status '+(cls||'');$('#smsg').textContent=m}
+
+/* ================= build UI ================= */
+const tabsEl=$('#tabs'),panelsEl=$('#panels');
+ACIDS.forEach((a,i)=>{
+  texts[a.id]={};
+  const t=mk('button','tab'+(i?'':' on'));t.type='button';t.dataset.acid=a.id;t.style.setProperty('--c',a.c);
+  t.setAttribute('aria-pressed',i?'false':'true');
+  t.append(mk('span','cnt',''),mk('b',null,a.name),mk('small',null,a.sys));
+  t.addEventListener('click',()=>showAcid(a.id));
+  tabsEl.append(t);
+  panelsEl.append(buildPanel(a,i));
+});
+document.documentElement.style.setProperty('--gc',ACIDS[0].c);
+
+function buildPanel(a,i){
+  const p=mk('section','panel');p.id='p-'+a.id;p.hidden=i>0;p.style.setProperty('--gc',a.c);
+  const h=mk('div','phead');h.append(mk('h2',null,a.name),mk('span',null,a.sys+' · Gruppe '+(i+1)));p.append(h);
+  SECTIONS.forEach(sec=>{
+    const c=mk('div','card');const h3=mk('h3');h3.append(mk('span','n',String(sec.n)),document.createTextNode(sec.t));c.append(h3);
+    const b=mk('div','body');
+    sec.rows.forEach(r=>{
+      if(r.cols){const g=mk('div','cols');r.cols.forEach(x=>{const f=mk('div','fld');f.append(mk('div','flab',x.pre),mk('div','pre',x.val(a)));g.append(f)});b.append(g)}
+      else if(r.grid){const g=mk('div','cols3');r.grid.forEach(x=>g.append(buildField(a,x)));b.append(g)}
+      else if(r.checks){const g=mk('div','cbs');r.checks.forEach(x=>{const l=mk('label');const cb=mk('input');cb.type='checkbox';cb.id='cb-'+a.id+'-'+x.k;cb.dataset.acid=a.id;cb.dataset.k='chk_'+x.k;
+        cb.addEventListener('change',()=>setText(a.id,cb.dataset.k,cb.checked));l.append(cb,document.createTextNode(x.l));g.append(l)});b.append(g)}
+      else b.append(buildField(a,r));
+    });
+    c.append(b);p.append(c);
+  });
+  const act=mk('div','actions');
+  const ex=mk('button','b','Steckbrief als Bild speichern');ex.type='button';ex.addEventListener('click',()=>exportPNG(a));
+  act.append(ex);p.append(act);
+  const d=mk('details','tip');const s=mk('summary');s.textContent='💡 Lösungshinweis – erst öffnen, wenn ihr nicht weiterkommt';d.append(s);
+  const tb=mk('div','tb');tb.append(mk('p',null,'Vergleicht eure Ergebnisse erst nach der Bearbeitung mit den Lösungsblättern. Ergänzt fehlende Punkte in einer anderen Farbe.'));
+  LINKS.forEach(L=>{const x=mk('a','lnk');x.href=L.h;x.target='_blank';x.rel='noopener';x.append(mk('strong',null,L.t),mk('span',null,L.s));tb.append(x)});
+  d.append(tb);p.append(d);
+  return p;
+}
+
+function buildField(a,def){
+  const key=a.id+'/'+def.f;
+  const f=mk('div','fld');
+  const lab=mk('div','flab');lab.append(document.createTextNode(def.l));
+  if(def.hint)lab.append(mk('span','hint',def.hint));
+  const clr=mk('button','clr','Leeren');clr.type='button';lab.append(clr);
+  const pad=mk('div','pad');
+  const cv=mk('canvas');cv.setAttribute('aria-label','Schreibfeld: '+def.l);
+  const ta=mk('textarea');ta.id='t-'+a.id+'-'+def.f;ta.placeholder='Tippen …';ta.rows=2;
+  const cvw=mk('div','cvw');cvw.append(cv);pad.append(cvw,ta);f.append(lab,pad);
+  const P={key,acid:a.id,field:def.f,def,el:pad,cvw,cv,ta,h:def.h,g:def.g,strokes:[],tomb:new Set(),clr:0,dirty:false,writing:false,live:null};
+  pads[key]=P;
+  cvw.style.aspectRatio=(1000/def.h).toFixed(4);
+  ta.addEventListener('input',()=>{pad.classList.toggle('hastext',!!ta.value);setText(a.id,def.f,ta.value)});
+  clr.addEventListener('click',()=>clearPad(P));
+  attachDrawing(P);
+  return f;
+}
+
+/* ================= tabs ================= */
+function showAcid(id){
+  activeAcid=id;
+  const a=ACIDS.find(x=>x.id===id);
+  document.documentElement.style.setProperty('--gc',a.c);
+  tabsEl.querySelectorAll('.tab').forEach(t=>{const on=t.dataset.acid===id;t.classList.toggle('on',on);t.setAttribute('aria-pressed',on?'true':'false')});
+  panelsEl.querySelectorAll('.panel').forEach(p=>p.hidden=p.id!=='p-'+id);
+  try{localStorage.setItem('ef-cs-tab',id)}catch(e){}
+  requestAnimationFrame(()=>Object.values(pads).forEach(P=>{if(P.acid===id)sizePad(P)}));
+}
+function updateBadge(acid){
+  let n=0;
+  Object.values(pads).forEach(P=>{if(P.acid===acid&&(P.strokes.length||(texts[acid][P.field]||'').trim()))n++});
+  const t=tabsEl.querySelector('[data-acid="'+acid+'"]');
+  t.classList.toggle('has',n>0);t.querySelector('.cnt').textContent=n||'';
+}
+
+/* ================= toolbar ================= */
+const tools=$('#tools');
+tools.querySelectorAll('.pen').forEach(b=>b.addEventListener('click',()=>{tool.col=+b.dataset.col;setErase(false);tools.querySelectorAll('.pen').forEach(x=>x.classList.toggle('on',x===b))}));
+tools.querySelectorAll('.wd').forEach(b=>b.addEventListener('click',()=>{tool.w=+b.dataset.w;setErase(false);tools.querySelectorAll('.wd').forEach(x=>x.classList.toggle('on',x===b))}));
+function setErase(on){tool.erase=on;const b=$('#btnErase');b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);document.body.classList.toggle('erase',on)}
+$('#btnErase').addEventListener('click',()=>setErase(!tool.erase));
+$('#btnFinger').addEventListener('click',e=>{tool.finger=!tool.finger;e.currentTarget.classList.toggle('on',tool.finger);e.currentTarget.setAttribute('aria-pressed',tool.finger);document.body.classList.toggle('finger',tool.finger);
+  toast(tool.finger?'Finger schreibt – zum Scrollen neben die Felder tippen':'Finger scrollt wieder – Apple Pencil schreibt')});
+$('#btnType').addEventListener('click',e=>{tool.typing=!tool.typing;e.currentTarget.classList.toggle('on',tool.typing);e.currentTarget.setAttribute('aria-pressed',tool.typing);document.body.classList.toggle('typing',tool.typing)});
+$('#btnUndo').addEventListener('click',undo);
+
+/* ================= canvas drawing ================= */
+function sizePad(P){
+  const r=P.cv.getBoundingClientRect();if(!r.width)return;
+  const dpr=Math.min(window.devicePixelRatio||1,3);
+  const W=Math.round(r.width*dpr),H=Math.round(r.height*dpr);
+  if(P.cv.width!==W||P.cv.height!==H){P.cv.width=W;P.cv.height=H}
+  P.scale=W/1000;redraw(P);
+}
+function paper(ctx,P,s){
+  const W=1000*s,H=P.h*s;ctx.save();ctx.lineWidth=Math.max(1,s*1.2);
+  if(P.g==='k'){ctx.strokeStyle='#e4ecea';const st=25*s;ctx.beginPath();
+    for(let x=st;x<W;x+=st){ctx.moveTo(Math.round(x)+.5,0);ctx.lineTo(Math.round(x)+.5,H)}
+    for(let y=st;y<H;y+=st){ctx.moveTo(0,Math.round(y)+.5);ctx.lineTo(W,Math.round(y)+.5)}ctx.stroke()}
+  else{ctx.strokeStyle='#d9e5e3';const st=50*s;ctx.beginPath();
+    for(let y=st*1.5;y<H-4;y+=st){ctx.moveTo(14*s,Math.round(y)+.5);ctx.lineTo(W-14*s,Math.round(y)+.5)}ctx.stroke()}
+  ctx.restore();
+}
+function drawStroke(ctx,st,s){
+  const p=st.p;if(!p||p.length<2)return;
+  ctx.save();
+  const hl=st.c===4;
+  ctx.strokeStyle=COLORS[st.c]||COLORS[0];ctx.fillStyle=ctx.strokeStyle;
+  ctx.globalAlpha=hl?.38:1;ctx.lineCap=hl?'butt':'round';ctx.lineJoin='round';
+  ctx.lineWidth=(hl?st.w*4.5:st.w)*s;
+  if(p.length===2){ctx.beginPath();ctx.arc(p[0]*s,p[1]*s,ctx.lineWidth/2,0,Math.PI*2);ctx.fill();ctx.restore();return}
+  ctx.beginPath();ctx.moveTo(p[0]*s,p[1]*s);
+  for(let i=2;i<p.length-2;i+=2){const mx=(p[i]+p[i+2])/2,my=(p[i+1]+p[i+3])/2;ctx.quadraticCurveTo(p[i]*s,p[i+1]*s,mx*s,my*s)}
+  ctx.lineTo(p[p.length-2]*s,p[p.length-1]*s);ctx.stroke();ctx.restore();
+}
+function redraw(P){
+  const ctx=P.cv.getContext('2d'),s=P.scale||1;
+  ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,P.cv.width,P.cv.height);
+  paper(ctx,P,s);
+  P.strokes.forEach(st=>drawStroke(ctx,st,s));
+  if(P.live)drawStroke(ctx,P.live,s);
+}
+function attachDrawing(P){
+  const cv=P.cv;cv._pad=P;ro.observe(cv);
+  // iOS: stop Apple Pencil from scrolling the page, let fingers scroll
+  cv.addEventListener('touchstart',e=>{const t=e.touches[0];if(t&&(t.touchType==='stylus'||tool.finger))e.preventDefault()},{passive:false});
+  cv.addEventListener('touchmove',e=>{const t=e.touches[0];if(t&&(t.touchType==='stylus'||tool.finger))e.preventDefault()},{passive:false});
+  let active=null;
+  const pos=e=>{const r=cv.getBoundingClientRect();const k=1000/r.width;return [Math.round((e.clientX-r.left)*k),Math.round((e.clientY-r.top)*k)]};
+  const allowed=e=>e.pointerType==='pen'||e.pointerType==='mouse'||(e.pointerType==='touch'&&tool.finger);
+  cv.addEventListener('pointerdown',e=>{
+    if(e.pointerType==='pen')penSeen=true;
+    if(!allowed(e)||e.button>0)return;
+    e.preventDefault();cv.setPointerCapture(e.pointerId);active=e.pointerId;P.el.classList.add('act');
+    const [x,y]=pos(e);
+    if(tool.erase){P.erasedNow=[];eraseAt(P,x,y);return}
+    P.live={i:uid(),t:Date.now(),c:tool.col,w:tool.w,p:[x,y]};incremental(P);
+  });
+  const move=e=>{
+    if(e.pointerId!==active)return;e.preventDefault();
+    const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];
+    for(const ev of evs){const [x,y]=pos(ev);
+      if(tool.erase){eraseAt(P,x,y);continue}
+      const p=P.live.p,lx=p[p.length-2],ly=p[p.length-1];
+      if((x-lx)*(x-lx)+(y-ly)*(y-ly)>=4)p.push(x,y);}
+    if(!tool.erase)incremental(P);
+  };
+  cv.addEventListener('pointermove',move);
+  const end=e=>{
+    if(e.pointerId!==active)return;active=null;P.el.classList.remove('act');
+    if(tool.erase){if(P.erasedNow&&P.erasedNow.length){undoStack.push({key:P.key,type:'remove',strokes:P.erasedNow});changed(P)}P.erasedNow=null;return}
+    const st=P.live;P.live=null;
+    if(st){delete st._d}
+    if(st&&st.p.length>=2){
+      st.p=st.p.map(v=>Math.max(-20,Math.min(v,Math.max(1020,P.h+20))));
+      P.strokes.push(st);undoStack.push({key:P.key,type:'add',strokes:[st]});if(undoStack.length>200)undoStack.shift();changed(P)}
+    redraw(P);
+  };
+  cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+}
+function incremental(P){
+  const st=P.live;if(!st)return;if(st.c===4){redraw(P);return}
+  const p=st.p,n=p.length;if(n<4)return;const s=P.scale||1,ctx=P.cv.getContext('2d');
+  ctx.save();ctx.strokeStyle=COLORS[st.c];ctx.lineWidth=st.w*s;ctx.lineCap='round';ctx.lineJoin='round';
+  const from=st._d||2;ctx.beginPath();ctx.moveTo(p[from-2]*s,p[from-1]*s);for(let i=from;i<n;i+=2)ctx.lineTo(p[i]*s,p[i+1]*s);ctx.stroke();ctx.restore();st._d=n}
+function eraseAt(P,x,y){
+  const R=14;let hit=false;
+  P.strokes=P.strokes.filter(st=>{const p=st.p;for(let i=0;i<p.length;i+=2){const dx=p[i]-x,dy=p[i+1]-y;if(dx*dx+dy*dy<=R*R+(st.w*st.w)){P.tomb.add(st.i);P.erasedNow.push(st);hit=true;return false}}return true});
+  if(hit)redraw(P);
+}
+function clearPad(P){
+  const had=P.strokes.slice();const hadText=P.ta.value;
+  if(!had.length&&!hadText)return;
+  P.strokes=[];P.clr=Date.now();had.forEach(s=>P.tomb.add(s.i));redraw(P);
+  if(had.length){undoStack.push({key:P.key,type:'remove',strokes:had});changed(P)}
+  if(hadText){P.ta.value='';P.el.classList.remove('hastext');setText(P.acid,P.field,'')}
+  toast('Feld geleert – „↶ Zurück“ holt die Zeichnung zurück');
+}
+function undo(){
+  const u=undoStack.pop();if(!u){toast('Nichts zum Zurücknehmen');return}
+  const P=pads[u.key];if(!P)return;
+  if(u.type==='add'){u.strokes.forEach(s=>P.tomb.add(s.i));const ids=new Set(u.strokes.map(s=>s.i));P.strokes=P.strokes.filter(s=>!ids.has(s.i))}
+  else{const now=Date.now();u.strokes.forEach(s=>P.strokes.push({...s,i:uid(),t:now}))}
+  redraw(P);changed(P);
+  if(P.acid!==activeAcid)showAcid(P.acid);
+  P.el.scrollIntoView({block:'nearest',behavior:'smooth'});
+}
+
+/* ================= persistence ================= */
+function pruneTomb(P){
+  // tombstones only matter for strokes newer than the last clear
+  const keep=new Set();P.tomb.forEach(id=>keep.add(id));return [...keep].slice(-600);
+}
+function serialize(P){return {s:P.strokes.map(st=>({i:st.i,t:st.t,c:st.c,w:st.w,p:st.p})),x:pruneTomb(P),clr:P.clr}}
+function changed(P){updateBadge(P.acid);P.dirty=true;scheduleWrite(P)}
+function scheduleWrite(P){clearTimeout(P.tm);status('busy','Speichert …');P.tm=setTimeout(()=>writePad(P),500)}
+async function writePad(P){
+  if(!backend)return;
+  if(P.writing){P.dirty=true;return}
+  if(backend.ready&&!backend.ready[P.acid]){P.dirty=true;return}
+  P.writing=true;P.dirty=false;
+  const data=serialize(P);
+  const size=JSON.stringify(data).length;
+  if(size>240000){toast('Dieses Feld ist sehr voll – bitte etwas wegradieren oder Feld leeren.');}
+  try{await backend.savePad(P,data);status('ok',backend.okMsg)}
+  catch(e){status('err','Speichern fehlgeschlagen – bitte Verbindung prüfen');P.dirty=true;
+    if(e&&e.code==='unavailable'){setTimeout(()=>scheduleWrite(P),1500+Math.random()*1000)}}
+  finally{P.writing=false;if(P.dirty)scheduleWrite(P)}
+}
+function mergeRemote(P,R){
+  // union of strokes minus tombstones and anything older than the latest clear
+  R=R||{};const rs=Array.isArray(R.s)?R.s:[],rx=Array.isArray(R.x)?R.x:[];
+  rx.forEach(id=>P.tomb.add(String(id)));
+  const clr=Math.max(P.clr||0,+R.clr||0);P.clr=clr;
+  const map=new Map();
+  rs.forEach(s=>{if(s&&typeof s.i==='string'&&Array.isArray(s.p))map.set(s.i,{i:s.i,t:+s.t||0,c:(+s.c|0)%COLORS.length,w:Math.min(12,Math.max(1,+s.w||3)),p:s.p.map(v=>+v||0)})});
+  P.strokes.forEach(s=>{if(!map.has(s.i))map.set(s.i,s)});
+  const merged=[...map.values()].filter(s=>!P.tomb.has(s.i)&&s.t>clr).sort((a,b)=>a.t-b.t);
+  P.strokes=merged;
+  const rids=new Set(rs.map(r=>r&&r.i));
+  const needWrite=merged.length!==rs.length||P.tomb.size>rx.length||clr>(+R.clr||0)||merged.some(s=>!rids.has(s.i));
+  redraw(P);updateBadge(P.acid);
+  if(needWrite){P.dirty=true;scheduleWrite(P)}
+}
+const textTimers={};
+function setText(acid,k,v){texts[acid][k]=v;updateBadge(acid);status('busy','Speichert …');
+  clearTimeout(textTimers[acid+k]);textTimers[acid+k]=setTimeout(async()=>{
+    try{await backend.saveText(acid,k,v);status('ok',backend.okMsg)}catch(e){status('err','Speichern fehlgeschlagen')}},600)}
+function applyTexts(acid,data){
+  data=data||{};
+  Object.keys(data).forEach(k=>{
+    const v=data[k];texts[acid][k]=v;
+    if(k.startsWith('chk_')){const cb=document.getElementById('cb-'+acid+'-'+k.slice(4));if(cb&&document.activeElement!==cb)cb.checked=!!v;return}
+    const P=pads[acid+'/'+k];if(!P)return;
+    if(document.activeElement!==P.ta&&P.ta.value!==String(v||'')){P.ta.value=String(v||'')}
+    P.el.classList.toggle('hastext',!!P.ta.value);
+  });
+  updateBadge(acid);
+}
+
+/* ---- backend 1: shared database (claude.ai) ---- */
+async function dbBackend(){
+  if(!window.claude||!window.claude.use)return null;
+  let db=null;try{db=await window.claude.use('db')}catch(e){db=null}
+  if(!db)return null;
+  const textExists={},ready={},readyText={},waiters={};
+  const B={kind:'db',ready,okMsg:'Gespeichert · live für alle Gruppen',
+    savePad:(P,data)=>db.doc('steckbriefe/'+P.acid+'/felder/'+P.field).set(data),
+    saveText:async(acid,k,v)=>{if(!readyText[acid])await new Promise(r=>(waiters[acid]=waiters[acid]||[]).push(r));const ref=db.doc('steckbriefe/'+acid);
+      if(textExists[acid]){await ref.update({[k]:v})}else{await ref.set({...texts[acid],[k]:v});textExists[acid]=true}}};
+  let pending=ACIDS.length*2;
+  const loaded=()=>{if(--pending===0)status('ok','Verbunden · Änderungen erscheinen live')};
+  const slow=setTimeout(()=>{if(pending>0)status('err','Daten noch nicht erreichbar – Verbindung prüfen')},10000);
+  ACIDS.forEach(a=>{
+    let first1=true,first2=true;
+    db.doc('steckbriefe/'+a.id).onSnapshot(s=>{textExists[a.id]=s.exists;applyTexts(a.id,s.exists?s.data():{});if(first1&&!s.metadata.fromCache){first1=false;readyText[a.id]=true;(waiters[a.id]||[]).forEach(r=>r());waiters[a.id]=[];loaded()}},
+      e=>{clearTimeout(slow);status('err','Verbindung unterbrochen – Seite neu laden')});
+    db.collection('steckbriefe/'+a.id+'/felder').onSnapshot(q=>{
+      q.docChanges().forEach(ch=>{if(ch.type==='removed')return;const P=pads[a.id+'/'+ch.doc.id];if(P)mergeRemote(P,ch.doc.data())});
+      if(first2&&!q.metadata.fromCache){first2=false;ready[a.id]=true;Object.values(pads).forEach(P=>{if(P.acid===a.id&&P.dirty)scheduleWrite(P)});loaded()}
+    },e=>{clearTimeout(slow);status('err','Verbindung unterbrochen – Seite neu laden')});
+  });
+  return B;
+}
+/* ---- backend 2: this device (GitHub Pages / offline) ---- */
+function localBackend(){
+  const K='ef-carbonsaeuren-v1/';
+  const get=k=>{try{return JSON.parse(localStorage.getItem(K+k)||'null')}catch(e){return null}};
+  const put=(k,v)=>{try{localStorage.setItem(K+k,JSON.stringify(v))}catch(e){throw {code:'quota'}}};
+  ACIDS.forEach(a=>{applyTexts(a.id,get('t/'+a.id));});
+  Object.values(pads).forEach(P=>{const d=get('p/'+P.key);if(d)mergeRemote(P,d);P.dirty=false;clearTimeout(P.tm)});
+  status('ok','Auf diesem Gerät gespeichert');
+  return {kind:'local',okMsg:'Auf diesem Gerät gespeichert',
+    savePad:async(P,data)=>put('p/'+P.key,data),
+    saveText:async(acid,k,v)=>{put('t/'+acid,texts[acid])}};
+}
+
+/* ================= export as PNG ================= */
+async function exportPNG(a){
+  const W=1240,M=56,inner=W-2*M;
+  const blocks=[];
+  // measure helper
+  const mc=document.createElement('canvas').getContext('2d');
+  const body='17px "Segoe UI", system-ui, -apple-system, Arial, sans-serif';
+  function wrap(text,font,maxW){mc.font=font;const out=[];String(text).split('\n').forEach(par=>{let line='';par.split(' ').forEach(w=>{const t=line?line+' '+w:w;if(mc.measureText(t).width>maxW&&line){out.push(line);line=w}else line=t});out.push(line)});return out}
+  let y=0;const ops=[];
+  ops.push(c=>{c.fillStyle='#0F3D3E';c.fillRect(0,0,W,118);c.fillStyle='#9fc9c6';c.font='600 15px "Segoe UI",system-ui,sans-serif';c.fillText('CHEMIE EF · CARBONSÄUREN · STECKBRIEF',M,44);
+    c.fillStyle='#fff';c.font='bold 34px Cambria, Georgia, serif';c.fillText(a.name+' ('+a.sys+')',M,88)});
+  y=118+28;
+  SECTIONS.forEach(sec=>{
+    const yy=y;ops.push(c=>{c.fillStyle=a.c;c.fillRect(M,yy,inner,40);c.fillStyle='#fff';c.font='bold 21px Cambria, Georgia, serif';c.fillText(sec.n+'  '+sec.t,M+14,yy+27)});
+    y+=52;
+    const fields=[];
+    sec.rows.forEach(r=>{
+      if(r.cols)r.cols.forEach(x=>fields.push({pre:x.pre,val:x.val(a)}));
+      else if(r.grid)r.grid.forEach(x=>fields.push(x));
+      else if(r.checks)fields.push({checks:r.checks});
+      else fields.push(r);
+    });
+    fields.forEach(fd=>{
+      if(fd.pre){const yy2=y;ops.push(c=>{c.fillStyle='#5A6B6E';c.font='600 16px "Segoe UI",system-ui,sans-serif';c.fillText(fd.pre+':',M,yy2+18);c.fillStyle='#1E2B2F';c.font='bold 18px "Segoe UI",system-ui,sans-serif';c.fillText(fd.val,M+170,yy2+18)});y+=30;return}
+      if(fd.checks){const yy2=y;ops.push(c=>{c.font=body;c.fillStyle='#1E2B2F';let x=M;fd.checks.forEach(ch=>{const on=!!texts[a.id]['chk_'+ch.k];c.strokeStyle='#5A6B6E';c.lineWidth=2;c.strokeRect(x,yy2+3,18,18);if(on){c.fillStyle=a.c;c.fillRect(x+4,yy2+7,10,10);c.fillStyle='#1E2B2F'}c.fillText(ch.l,x+26,yy2+18);x+=c.measureText(ch.l).width+70})});y+=34;return}
+      const P=pads[a.id+'/'+fd.f];const txt=(texts[a.id][fd.f]||'').trim();
+      const yy2=y;ops.push(c=>{c.fillStyle='#5A6B6E';c.font='600 16px "Segoe UI",system-ui,sans-serif';c.fillText(fd.l,M,yy2+16)});y+=26;
+      if(txt){const lines=wrap(txt,body,inner-20);const yy3=y;ops.push(c=>{c.fillStyle='#1E2B2F';c.font=body;lines.forEach((l,i)=>c.fillText(l,M+10,yy3+20+i*24))});y+=lines.length*24+10}
+      if(P&&P.strokes.length){
+        // crop to used height
+        let maxY=0;P.strokes.forEach(s=>{for(let i=1;i<s.p.length;i+=2)maxY=Math.max(maxY,s.p[i])});
+        const hh=Math.min(P.h,maxY+30),sc=inner/1000,yy3=y;
+        ops.push(c=>{c.save();c.strokeStyle='#D5E2E0';c.lineWidth=2;c.strokeRect(M,yy3,inner,hh*sc);c.beginPath();c.rect(M,yy3,inner,hh*sc);c.clip();c.translate(M,yy3);P.strokes.forEach(s=>drawStroke(c,s,sc));c.restore()});
+        y+=hh*sc+12;
+      }else if(!txt){const yy3=y;ops.push(c=>{c.fillStyle='#9aa8aa';c.font='italic 16px "Segoe UI",system-ui,sans-serif';c.fillText('– nicht bearbeitet –',M+10,yy3+14)});y+=26}
+      y+=8;
+    });
+    y+=14;
+  });
+  const H=Math.ceil(y+30);
+  const cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');
+  c.fillStyle='#fff';c.fillRect(0,0,W,H);c.textBaseline='alphabetic';ops.forEach(f=>f(c));
+  const blob=await new Promise(r=>cv.toBlob(r,'image/png'));
+  const name='Steckbrief_'+a.name.replace('ä','ae')+'.png';
+  // 1) claude.ai downloads capability
+  if(window.claude&&window.claude.use){try{const d=await window.claude.use('downloads');if(d){await d.save({filename:name,data:blob});toast('Bild gespeichert');return}}catch(e){if(e&&e.code==='declined')return}}
+  // 2) iPad share sheet (AirDrop, Dateien, Teams …)
+  try{const file=new File([blob],name,{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:name});return}}catch(e){if(e&&e.name==='AbortError')return}
+  // 3) plain download
+  const url=URL.createObjectURL(blob);const l=document.createElement('a');l.href=url;l.download=name;document.body.append(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);
+}
+
+/* ================= start ================= */
+try{const t=localStorage.getItem('ef-cs-tab');if(t&&ACIDS.some(a=>a.id===t))showAcid(t)}catch(e){}
+(async()=>{
+  backend=await dbBackend();
+  if(backend){$('#modeNote').innerHTML='<b>Live-Modus:</b> Alles wird automatisch gespeichert und erscheint sofort bei allen Gruppen.'}
+  else{backend=localBackend();$('#modeNote').innerHTML='<b>Hinweis:</b> Eure Einträge werden auf diesem iPad gespeichert. Am Ende „Steckbrief als Bild speichern“ tippen und das Bild abgeben (z. B. per AirDrop oder Teams).'}
+})();
+})();
+</script>
+
+</body>
+</html>
