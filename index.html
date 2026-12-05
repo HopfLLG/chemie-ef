@@ -5,22 +5,81 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chemie EF – Material</title>
 <style>
-  body { margin:0; background:#f3ecdf; color:#3d2e22; font:17px/1.5 Calibri, "Segoe UI", system-ui, -apple-system, Arial, sans-serif; }
+  :root { --ink:#3d2e22; --muted:#7a6a5c; --card:#fffdf8; --bg:#f3ecdf; --accent:#c4893a; --line:#e6dccb; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:17px/1.5 Calibri, "Segoe UI", system-ui, -apple-system, Arial, sans-serif; }
   main { max-width:760px; margin:0 auto; padding:32px 20px 48px; }
-  h1 { font-family:Cambria, Georgia, serif; font-size:30px; margin:0 0 16px; }
+  .kicker { font-size:13px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); margin:0 0 6px; }
+  h1 { font-family:Cambria, Georgia, serif; font-size:30px; line-height:1.2; margin:0 0 8px; }
+  h2 { font-family:Cambria, Georgia, serif; font-size:21px; margin:32px 0 12px; }
+  p.lead { color:var(--muted); margin:0 0 8px; }
+  nav.toc { display:flex; flex-wrap:wrap; gap:6px 14px; margin:14px 0 4px; font-size:15px; }
+  nav.toc a { color:var(--ink); text-decoration:underline; text-decoration-color:var(--accent); text-underline-offset:3px; }
   ul { list-style:none; padding:0; margin:0; display:grid; gap:10px; }
-  a { display:block; background:#fffdf8; border:1px solid #e6dccb; border-radius:12px; padding:14px 16px; color:#3d2e22; text-decoration:none; }
-  a:hover, a:focus-visible { border-color:#c4893a; outline:none; }
-  a span { display:block; color:#7a6a5c; font-size:15px; }
+  a.item { display:block; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px; color:var(--ink); text-decoration:none; }
+  a.item:hover, a.item:focus-visible { border-color:var(--accent); outline:none; }
+  a.item strong { display:block; font-size:18px; }
+  a.item span { color:var(--muted); font-size:15px; }
+  a.item.lehrer { background:transparent; border-style:dashed; }
+  .tag { display:inline-block; font-size:12px; font-weight:700; color:var(--accent); border:1px solid var(--accent); border-radius:999px; padding:0 8px; margin-left:6px; vertical-align:2px; }
+  footer { margin-top:36px; font-size:14px; color:var(--muted); }
 </style>
 </head>
 <body>
 <main>
+  <p class="kicker">Chemie EF · CH-GK3</p>
   <h1>Chemie EF – Material</h1>
+  <p class="lead">Lernseiten, Übungen und Arbeitsblätter, nach Themen geordnet. Fortschritte werden nur in deinem Browser gespeichert.</p>
+  <nav class="toc" aria-label="Themen">
+    <a href="#saeuren">Säuren</a><a href="#zmk">Wechselwirkungen</a><a href="#fachbegriffe">Fachbegriffe</a><a href="#nachweise">Nachweisreaktionen</a><a href="#mischbarkeit">Mischbarkeit</a><a href="#oxidation">Oxidation</a><a href="#kompetenzen">Kompetenzliste</a><a href="#redox">Redoxgleichungen</a>
+  </nav>
+
+  <h2 id="saeuren">Säuren</h2>
   <ul>
-    <li><a href="carbonsaeuren/"><strong>Carbonsäuren · Versuche und Steckbriefe</strong><span>Versuchsblatt, Steckbrief-Gruppenarbeit mit Apple Pencil, Lösungen</span></a></li>
-    <li><a href="ds13/"><strong>DS 13 · Redoxgleichungen Schritt für Schritt</strong><span>Arbeitsblatt, Lernstraße (online und als PDF)</span></a></li>
+    <li><a class="item" href="carbonsaeuren/"><strong>Carbonsäuren · Versuche und Steckbriefe</strong><span>Versuchsblatt, Steckbrief-Gruppenarbeit mit Apple Pencil, Lösungen</span></a></li>
   </ul>
+
+  <h2 id="zmk">Zwischenmolekulare Wechselwirkungen</h2>
+  <ul>
+    <li><a class="item" href="zmk/Wechselwirkungen.html"><strong>Bindungen &amp; Wechselwirkungen</strong><span>Von der Elektronegativität über polare Bindungen zu den Kräften zwischen Molekülen – warum Ethanol bei 78 °C siedet, Propan schon bei −42 °C</span></a></li>
+    <li><a class="item lehrer" href="zmk/Bindungen-Wechselwirkungen-Lehreruebersicht.html"><strong>Lehrerübersicht · Bindungen &amp; Wechselwirkungen</strong><span>Für die Lehrkraft: Fortschrittscodes aus „Mein Fortschritt“ einlesen, Kursübersicht nach Excel kopieren</span></a></li>
+  </ul>
+
+  <h2 id="fachbegriffe">Fachbegriffe Oxidationsreihe</h2>
+  <ul>
+    <li><a class="item" href="alkanole/EF-Fachbegriffe-Duell_Oxidation-Alkanole.html"><strong>Fachbegriffe-Duell · Oxidation der Alkanole</strong><span>Zwei spielen gegeneinander: Wer kennt die Fachbegriffe aus dem Kartenspiel?</span></a></li>
+    <li><a class="item" href="alkanole/EF-Fachbegriffe-Duell-Profi_Oxidation-Alkanole.html"><strong>Fachbegriffe-Duell · Profi <span class="tag">schwieriger</span></strong><span>Die falschen Antworten sind zum Verwechseln ähnlich – genau lesen!</span></a></li>
+    <li><a class="item" href="alkanole/EF_CH_Alkohol_C4H10O_Vorschau.html"><strong>Unbekannter Alkohol C₄H₁₀O <span class="tag">schwieriger</span></strong><span>Isomere, Kupferoxid und Fehling-Probe: Welcher Alkohol ist es? Mit Arbeitsblatt als PDF</span></a></li>
+  </ul>
+
+  <h2 id="nachweise">Nachweisreaktionen</h2>
+  <ul>
+    <li><a class="item" href="alkanole/EF-Fehling-Tollens.html"><strong>Fehling- und Tollens-Probe</strong><span>Digitales Arbeitsblatt zum Video · Auswertung Schritt für Schritt · zwei virtuelle Labore</span></a></li>
+    <li><a class="item" href="alkanole/EF-Tollens-Lernseite.html"><strong>Die Tollens-Probe – Schritt für Schritt</strong><span>Reagenzgläser verspiegeln · virtuelles Labor · Redoxgleichung in 6 Schritten · Transfer</span></a></li>
+  </ul>
+
+  <h2 id="mischbarkeit">Mischbarkeit der Alkanole / Alkohole</h2>
+  <ul>
+    <li><a class="item" href="alkanole/EF-Mischbarkeit-Alkanole-FORTGESCHRITTEN.html"><strong>Mischbarkeit der Alkanole – fortgeschritten</strong><span>Wohin verteilt sich das Alkanol – in Wasser oder in Heptan?</span></a></li>
+  </ul>
+
+  <h2 id="oxidation">Oxidation der Alkanole</h2>
+  <ul>
+    <li><a class="item" href="alkanole/EF-Alkanole-Oxidation.html"><strong>Alkanole, Oxidationszahlen und das Kupferblech-Experiment</strong><span>Oxidationszahlen bestimmen und den Versuch mit dem Kupferblech deuten</span></a></li>
+    <li><a class="item" href="alkanole/EF-Oxidationsreihe-Uebungslabor.html"><strong>Übungslabor Oxidationsreihe</strong><span>Neun Stationen zu allen Kompetenzen der Klausur – mit eigenen Fällen und anderen Stoffen</span></a></li>
+  </ul>
+
+  <h2 id="kompetenzen">Kompetenzliste</h2>
+  <ul>
+    <li><a class="item" href="alkanole/EF-Kompetenzcheck-Oxidationsreihe.html"><strong>Kompetenzcheck: Oxidationsreihe der Alkohole</strong><span>Schätze dich ein, prüfe dich mit Testfragen – Links führen direkt zur passenden Station im Übungslabor</span></a></li>
+  </ul>
+
+  <h2 id="redox">Redoxgleichungen</h2>
+  <ul>
+    <li><a class="item" href="ds13/"><strong>DS 13 · Redoxgleichungen Schritt für Schritt</strong><span>Arbeitsblatt, Lernstraße (online und als PDF)</span></a></li>
+  </ul>
+
+  <footer>Unterrichtsvorhaben: Vom Alkohol zum Aromastoff</footer>
 </main>
 </body>
 </html>

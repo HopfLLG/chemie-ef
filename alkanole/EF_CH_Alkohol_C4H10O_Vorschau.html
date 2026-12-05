@@ -1,0 +1,1414 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>html{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Unbekannter Alkohol C₄H₁₀O</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: one lab-notebook column; each Auftrag is a numbered station; copper = Kupferprobe, blue = Fehling, brick = positive Fehling */
+:root{
+  --paper:#eef3f6; --surface:#ffffff; --surface2:#f6f9fb; --ink:#16212a; --muted:#56656f; --line:#d3dde4;
+  --copper:#b15a24; --copper-soft:#f6e3d6; --fehling:#1d5ca8; --fehling-soft:#dde9f7; --brick:#a3341c;
+  --oxide:#2b2623; --ok:#2a7a4b; --ok-soft:#dcf0e3; --bad:#b3261e; --bad-soft:#f8e0de; --mark:#ffe08a;
+  --font-display:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;
+  --font-body:"Atkinson Hyperlegible",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --r:10px;
+  --hdr:#1f497d; --font-ef:Optima,"Optima nova",Candara,"Segoe UI",ui-sans-serif,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#0f151a; --surface:#172028; --surface2:#1c2731; --ink:#e4ecf1; --muted:#9aaab5; --line:#2c3a45;
+  --copper:#e48d55; --copper-soft:#3a2518; --fehling:#73a8ec; --fehling-soft:#17304f; --brick:#e76a4e;
+  --oxide:#0b0a09; --ok:#5fc78f; --ok-soft:#163626; --bad:#f2786d; --bad-soft:#41191a; --mark:#6b5513; --hdr:#9dbbe6; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#0f151a; --surface:#172028; --surface2:#1c2731; --ink:#e4ecf1; --muted:#9aaab5; --line:#2c3a45;
+  --copper:#e48d55; --copper-soft:#3a2518; --fehling:#73a8ec; --fehling-soft:#17304f; --brick:#e76a4e;
+  --oxide:#0b0a09; --ok:#5fc78f; --ok-soft:#163626; --bad:#f2786d; --bad-soft:#41191a; --mark:#6b5513; --hdr:#9dbbe6; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+.wrap{max-width:900px;margin:0 auto}
+h1,h2,h3{font-family:var(--font-display);text-wrap:balance;line-height:1.15;margin:0}
+h1{font-size:clamp(2rem,6vw,3.3rem);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(1.4rem,3.6vw,1.9rem);font-weight:700}
+h3{font-size:1.15rem;font-weight:700}
+p{margin:0}
+sub,sup{line-height:0}
+.f{font-family:var(--font-mono);font-size:.95em;white-space:nowrap}
+.muted{color:var(--muted)}
+button,select,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--fehling);outline-offset:2px}
+
+/* header */
+header.hero{padding-block:40px 24px;display:grid;gap:18px}
+.eyebrow{font-family:var(--font-mono);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--copper)}
+/* EF-Kopfzeile wie auf den Arbeitsblättern */
+.efhead{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;border-bottom:1.5px solid var(--hdr);padding-bottom:10px}
+.efkurs{font-family:var(--font-ef);font-size:1.05rem;color:var(--hdr);white-space:nowrap;align-self:flex-end;padding-bottom:.45em}
+.efkurs sub{font-size:.7em;line-height:0;vertical-align:sub}
+.eftitle{font-family:var(--font-ef);font-weight:400;color:var(--hdr);font-size:clamp(1.7rem,5vw,2.5rem);letter-spacing:0;flex:1 1 14em;min-width:0}
+.eflogo{width:56px;height:auto;margin-left:auto;flex:none}
+.mission{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;display:flex;gap:14px;align-items:flex-start}
+.mission svg{flex:none}
+nav.steps{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);padding-block:10px;border-bottom:1px solid var(--line);
+  display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin}
+nav.steps a{flex:none;text-decoration:none;color:var(--muted);font-family:var(--font-mono);font-size:.8rem;padding:6px 10px;border-radius:999px;border:1px solid var(--line);background:var(--surface)}
+nav.steps a.done{color:var(--ok);border-color:var(--ok)}
+nav.steps a:hover{color:var(--ink)}
+
+/* stations */
+section.st{padding-block:44px 8px;scroll-margin-top:64px;display:grid;gap:18px}
+.st-head{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;align-items:baseline}
+.st-num{font-family:var(--font-display);font-weight:800;font-size:2.6rem;color:var(--copper);line-height:1;grid-row:span 2}
+.st-head .task{color:var(--muted);grid-column:2}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.stack{display:grid;gap:12px}
+
+/* Hefteintrag */
+.heft{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:22px 22px 18px;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px);background-size:100% 28px;background-position:0 52px;position:relative}
+.heft h3{font-size:1.3rem;margin-bottom:8px}
+.heft .def{background:var(--surface);border-left:3px solid var(--copper);padding:8px 12px;margin-block:10px}
+.heft ul{margin:6px 0 0;padding-left:20px;background:var(--surface)}
+.heft li{margin-block:4px}
+.tag{display:inline-block;font-family:var(--font-mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;padding:2px 8px;border-radius:999px;background:var(--copper-soft);color:var(--copper)}
+
+/* buttons */
+.btn{border:1px solid var(--ink);background:var(--ink);color:var(--surface);padding:9px 16px;border-radius:8px;cursor:pointer;font-weight:700}
+.btn:hover{opacity:.9}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--ink)}
+.btn.small{padding:5px 11px;font-size:.88rem}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.fb{border-radius:8px;padding:10px 14px;font-size:.95rem}
+.fb:empty{display:none}
+.fb.ok{background:var(--ok-soft);color:var(--ok)}
+.fb.bad{background:var(--bad-soft);color:var(--bad)}
+.fb.info{background:var(--fehling-soft);color:var(--fehling)}
+.hint{font-size:.92rem;color:var(--muted)}
+details.help{border:1px dashed var(--line);border-radius:8px;padding:8px 12px}
+details.help summary{cursor:pointer;color:var(--fehling);font-weight:700}
+
+/* quiz chips */
+.choice{border:1px solid var(--line);background:var(--surface2);padding:7px 12px;border-radius:8px;cursor:pointer}
+.choice.right{border-color:var(--ok);background:var(--ok-soft);color:var(--ok)}
+.choice.wrong{border-color:var(--bad);background:var(--bad-soft);color:var(--bad)}
+
+/* structure cards */
+.mols{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:12px}
+.mol{background:var(--surface);border:2px solid var(--line);border-radius:var(--r);padding:10px;cursor:pointer;display:grid;gap:6px;justify-items:center;text-align:center;position:relative}
+
+.mol.sel{border-color:var(--fehling);background:var(--fehling-soft)}
+.mol.good{border-color:var(--ok)}
+.mol.badc{border-color:var(--bad)}
+.mol .lbl{font-family:var(--font-mono);font-size:.75rem;color:var(--muted);position:absolute;top:6px;left:9px}
+.mol .cap{font-size:.86rem;min-height:1.3em}
+svg.struct{height:auto;max-width:100%}
+svg.struct text{font-family:var(--font-mono);font-size:15px;fill:var(--ink);font-weight:600}
+svg.struct line{stroke:var(--ink);stroke-width:1.6}
+svg.struct .O{fill:var(--bad)}
+svg.struct circle.lp{fill:var(--bad)}
+.badge{font-family:var(--font-mono);font-size:.72rem;padding:2px 8px;border-radius:999px;border:1px solid currentColor}
+.b-prim{color:var(--ok)} .b-sek{color:var(--fehling)} .b-tert{color:var(--copper)}
+
+/* drag and drop */
+.pool{display:flex;flex-wrap:wrap;gap:8px;min-height:52px;padding:10px;border:1px dashed var(--line);border-radius:var(--r);background:var(--surface2)}
+.chip{touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;background:var(--surface);border:1px solid var(--muted);border-radius:8px;padding:7px 12px;font-size:.93rem;display:inline-flex;align-items:center;gap:8px}
+.chip.picked{outline:3px solid var(--fehling);outline-offset:1px}
+.chip.ghost{position:fixed;z-index:50;pointer-events:none;box-shadow:0 8px 24px rgba(0,0,0,.25);transform:rotate(-2deg)}
+.chip.dragging{opacity:.35}
+.chip.ok{border-color:var(--ok);background:var(--ok-soft)}
+.chip.no{border-color:var(--bad);background:var(--bad-soft)}
+.slot{min-height:46px;min-width:130px;border:2px dashed var(--line);border-radius:9px;display:flex;align-items:center;justify-content:center;padding:4px;color:var(--muted);font-size:.82rem;text-align:center;background:var(--surface)}
+.slot.over,.slot.armed{border-color:var(--fehling);background:var(--fehling-soft)}
+.slot.ok{border-color:var(--ok);border-style:solid}
+.slot.no{border-color:var(--bad);border-style:solid}
+
+/* flow chart */
+.flow{display:grid;gap:10px;justify-items:center;overflow-x:auto;padding:6px 2px}
+.flow .start{font-family:var(--font-mono);font-size:.85rem;background:var(--ink);color:var(--surface);padding:6px 14px;border-radius:999px}
+.arrow{width:2px;height:22px;background:var(--muted);position:relative}
+.arrow::after{content:"";position:absolute;bottom:-1px;left:-5px;border:6px solid transparent;border-top-color:var(--muted);border-bottom:0}
+.branches{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:100%;min-width:min(100%,520px)}
+.branch{display:grid;gap:8px;justify-items:center;align-content:start;border-top:2px solid var(--muted);padding-top:10px}
+.elabel{font-size:.8rem;font-family:var(--font-mono);padding:3px 8px;border-radius:6px;text-align:center}
+.elabel.pos{background:var(--ok-soft);color:var(--ok)}
+.elabel.neg{background:var(--bad-soft);color:var(--bad)}
+.result{border:1px solid var(--line);border-radius:9px;padding:8px;display:grid;gap:6px;justify-items:center;background:var(--surface2)}
+
+/* experiment box */
+.labbench{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:14px}
+@media (max-width:700px){.labbench{grid-template-columns:1fr}}
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;align-content:start}
+.item{touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:6px;display:grid;justify-items:center;gap:2px;font-size:.76rem;text-align:center;line-height:1.2}
+.item svg{width:46px;height:46px}
+.item.picked{outline:3px solid var(--fehling)}
+.item.ok{border-color:var(--ok);background:var(--ok-soft)}
+.item.no{border-color:var(--bad);background:var(--bad-soft)}
+.box{border:3px solid var(--copper);border-radius:14px;min-height:240px;padding:12px;background:var(--copper-soft);display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px;align-content:start;position:relative}
+.box.over{background:var(--fehling-soft);border-color:var(--fehling)}
+.box .boxlabel{grid-column:1/-1;font-family:var(--font-display);font-weight:700;color:var(--copper)}
+.box{min-height:170px}
+.box.fehl{border-color:var(--fehling);background:var(--fehling-soft)}
+.box.fehl .boxlabel{color:var(--fehling)}
+.box.over,.box.armed{outline:3px dashed var(--ink);outline-offset:3px}
+
+/* experiment path */
+.paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+.path{border:2px solid var(--line);background:var(--surface);border-radius:var(--r);padding:16px;text-align:left;cursor:pointer;display:grid;gap:6px}
+.path.on{border-color:var(--copper);background:var(--copper-soft)}
+.path b{font-family:var(--font-display);font-size:1.15rem}
+ol.proc{margin:0;padding-left:22px;display:grid;gap:6px}
+.safety{display:flex;gap:10px;flex-wrap:wrap}
+.safety span{font-size:.82rem;border:1px solid var(--bad);color:var(--bad);border-radius:6px;padding:3px 8px}
+
+/* virtual lab */
+.vlab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media (max-width:700px){.vlab{grid-template-columns:1fr}}
+.scene{background:var(--surface2);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.scene svg{width:100%;height:auto;display:block}
+.probes{display:flex;gap:8px;flex-wrap:wrap}
+.probe{border:2px solid var(--line);background:var(--surface);border-radius:8px;padding:6px 12px;cursor:pointer;font-family:var(--font-mono)}
+.probe.on{border-color:var(--fehling);background:var(--fehling-soft)}
+.steplist{display:grid;gap:8px}
+.stepbtn{display:flex;gap:10px;align-items:center;text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:8px 12px;cursor:pointer}
+.stepbtn .n{font-family:var(--font-mono);font-size:.8rem;color:var(--muted)}
+.stepbtn.done{border-color:var(--ok)}
+.stepbtn.done .n{color:var(--ok)}
+.log{font-size:.93rem;border-left:3px solid var(--fehling);padding:6px 12px;background:var(--surface);min-height:2.4em}
+@keyframes rise{0%{opacity:0;transform:translateY(8px)}30%{opacity:.8}100%{opacity:0;transform:translateY(-38px)}}
+.smoke{animation:rise 2.4s ease-out infinite}
+.smoke.d2{animation-delay:.8s}.smoke.d3{animation-delay:1.6s}
+@keyframes flick{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.08)}}
+.flame{transform-origin:50% 100%;transform-box:fill-box;animation:flick .5s ease-in-out infinite}
+.mesh-shape{transition:fill .9s ease}
+.liq{transition:fill 1s ease}
+
+/* observation picker */
+.obsgroup{display:grid;gap:8px}
+.obs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px}
+.ocard{border:2px solid var(--line);border-radius:var(--r);background:var(--surface);padding:8px;cursor:pointer;display:grid;gap:4px;justify-items:center;text-align:center;font-size:.88rem}
+.ocard svg{width:100%;max-width:140px;height:auto}
+.ocard.on{border-color:var(--fehling);background:var(--fehling-soft)}
+.ocard.ok{border-color:var(--ok)}
+.ocard.no{border-color:var(--bad)}
+
+/* reaction builder */
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 14px;cursor:pointer;font-size:.92rem}
+.tab.on{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.eq{display:flex;flex-wrap:wrap;align-items:center;gap:12px 14px;overflow-x:auto;padding:10px 2px}
+.eq .op{font-family:var(--font-mono);font-size:1.3rem;color:var(--muted)}
+.molbox{display:grid;gap:4px;justify-items:center}
+.molbox .who{font-size:.75rem;font-family:var(--font-mono);color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.cgrid{display:grid;grid-auto-rows:minmax(30px,auto);align-items:center;justify-items:center;font-family:var(--font-mono);font-size:1.05rem;font-weight:600}
+.cgrid .bond{color:var(--ink);font-weight:400}
+.cgrid .Cstar{color:var(--copper);font-size:1.25rem}
+.atom{border:0;background:transparent;padding:1px 5px;border-radius:5px;cursor:pointer;font:inherit;color:inherit}
+.atom:hover{background:var(--mark)}
+.atom.gone{text-decoration:line-through;text-decoration-thickness:3px;text-decoration-color:var(--bad);background:var(--bad-soft);color:var(--bad)}
+.atom.Oa{color:var(--bad)}
+.cgrid select,.eq select{font-family:var(--font-mono);font-size:.95rem;padding:3px 4px;border:2px solid var(--fehling);border-radius:6px;background:var(--surface)}
+select.ok{border-color:var(--ok)!important;background:var(--ok-soft)!important}
+select.no{border-color:var(--bad)!important;background:var(--bad-soft)!important}
+.inorg{font-family:var(--font-mono);font-weight:600}
+
+/* Kringel tool */
+.ozwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:700px){.ozwrap{grid-template-columns:1fr}}
+svg.oz{width:100%;max-width:340px;height:auto;display:block;margin:auto}
+svg.oz text{font-family:var(--font-mono);font-weight:600;fill:var(--ink)}
+svg.oz .bondhit{cursor:pointer;fill:transparent}
+
+svg.oz .eC{fill:var(--copper)}
+svg.oz .eP{fill:var(--muted)}
+svg.oz .eN{fill:var(--ink)}
+svg.oz .ring{fill:none;stroke:var(--copper);stroke-width:2;stroke-dasharray:5 4}
+svg.oz .pring{fill:none;stroke:var(--muted);stroke-width:1.4;stroke-dasharray:3 4}
+.calc{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-family:var(--font-mono)}
+.calc input{width:3.4em;text-align:center;padding:4px;border:2px solid var(--line);border-radius:6px;background:var(--surface)}
+.calc input.ok{border-color:var(--ok);background:var(--ok-soft)}
+.calc input.no{border-color:var(--bad);background:var(--bad-soft)}
+.en{display:flex;gap:8px;flex-wrap:wrap;font-family:var(--font-mono);font-size:.85rem}
+.en span{border:1px solid var(--line);border-radius:6px;padding:2px 8px;background:var(--surface2)}
+table.ozt{border-collapse:collapse;width:100%;font-size:.93rem}
+table.ozt td,table.ozt th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left}
+.scroll{overflow-x:auto}
+
+/* Lückentext */
+.cloze{line-height:2.3}
+.cloze select{font-family:var(--font-body);font-size:.95rem;padding:2px 4px;border:2px solid var(--fehling);border-radius:6px;background:var(--surface)}
+textarea{width:100%;min-height:110px;border:1px solid var(--line);border-radius:8px;padding:10px;background:var(--surface2);resize:vertical}
+
+/* summary */
+.check{display:grid;gap:8px}
+.ci{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding-block:8px}
+@media (max-width:520px){.ci{grid-template-columns:1fr}}
+.rate{display:flex;gap:4px}
+.rate button{border:1px solid var(--line);background:var(--surface);border-radius:6px;padding:4px 9px;font-size:.8rem;cursor:pointer}
+.rate button.on[data-v="2"]{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.rate button.on[data-v="1"]{background:var(--mark);border-color:var(--copper)}
+.rate button.on[data-v="0"]{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.keyfacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px}
+.kf{border-top:4px solid var(--copper);background:var(--surface);border-radius:0 0 var(--r) var(--r);padding:14px;display:grid;gap:6px}
+.kf.blue{border-color:var(--fehling)} .kf.green{border-color:var(--ok)} .kf.red{border-color:var(--brick)}
+footer{margin-top:48px;color:var(--muted);font-size:.85rem}
+@media (prefers-reduced-motion:reduce){.smoke,.flame{animation:none}.mesh-shape,.liq{transition:none}}
+/* Reaktions-Baukasten */
+.rxsteps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media (max-width:960px){.rxsteps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.rxsteps{grid-template-columns:1fr}}
+.eftitle sub{font-size:.6em;line-height:0;vertical-align:-.25em}
+.rxsteps>div{display:flex;gap:10px;align-items:flex-start;font-size:.92rem;background:var(--surface2);border-radius:9px;padding:8px 10px}
+.rxsteps span{flex:none;width:24px;height:24px;border-radius:50%;background:var(--copper);color:var(--surface);display:grid;place-items:center;font-family:var(--font-mono);font-size:.8rem;font-weight:600}
+.rxhost{position:relative}
+.eq2{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:10px;padding-block:6px}
+.eq2 .op{font-family:var(--font-mono);font-size:1.4rem;color:var(--muted)}
+.eq2 select{font-family:var(--font-mono);font-size:.95rem;padding:4px 6px;border:2px solid var(--fehling);border-radius:7px;background:var(--surface)}
+.rxcard{background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;gap:6px;justify-items:center;flex:1 1 220px;max-width:300px;min-width:0}
+.eq2 .arrow2{font-size:2rem;color:var(--ink)}
+.side{display:grid;gap:8px;justify-items:start}
+.side .sp{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.side .inorg{font-family:var(--font-mono);font-weight:600;font-size:1.05rem}
+.rxcard .who{font-family:var(--font-mono);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);justify-self:start}
+.rxcard .molslot{width:100%;display:grid;place-items:center}
+.rxcard.prod{border:2px dashed var(--line);background:var(--surface)}
+.rxcard.prod.shown{border:2px solid var(--fehling);animation:rxin .45s ease}
+@keyframes rxin{from{opacity:.3;transform:translateX(-14px)}to{opacity:1;transform:none}}
+.pph{min-height:150px;display:grid;place-items:center;text-align:center;color:var(--muted);font-size:.9rem;padding:10px}
+svg.rxmol{width:100%;max-width:320px;height:auto;display:block;overflow:visible}
+svg.rxmol text{font-family:var(--font-mono);font-size:20px;font-weight:600;fill:var(--ink)}
+svg.rxmol text.grp{font-size:17px}
+svg.rxmol line{stroke:var(--ink);stroke-width:1.8}
+svg.rxmol .cstar{fill:var(--copper);font-size:23px;font-weight:700}
+svg.rxmol text.o{fill:var(--bad)}
+svg.rxmol .sub{cursor:pointer;outline:none}
+svg.rxmol .hit{fill:var(--surface);stroke:var(--fehling);stroke-width:1.5;stroke-dasharray:4 3}
+svg.rxmol .sub:focus-visible .hit,svg.rxmol .sub.open .hit{fill:var(--mark);stroke-dasharray:none;stroke-width:2}
+svg.rxmol .sub.chg .hit{fill:var(--bad-soft);stroke:var(--bad);stroke-dasharray:none}
+svg.rxmol .sub.chg text,svg.rxmol .sub.chg line{opacity:.45}
+svg.rxmol .fixed{cursor:not-allowed}
+svg.rxmol .newbg{fill:var(--fehling-soft);stroke:var(--fehling);stroke-width:1.5}
+svg.rxmol .new line{stroke:var(--fehling)}
+svg.rxmol .gone{fill:none;stroke:var(--muted);stroke-width:1.5;stroke-dasharray:3 3}
+.valence{font-size:.9rem;text-align:center;font-weight:700}
+.valence.ok{color:var(--ok)} .valence.bad{color:var(--bad)}
+.pop{position:absolute;z-index:30;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.2);padding:10px;width:min(300px,calc(100% - 8px));display:grid;gap:8px;font-size:.92rem}
+.pop .opts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.pop .opt{border:1px solid var(--line);background:var(--surface2);border-radius:8px;padding:6px 4px;cursor:pointer;display:grid;gap:2px;justify-items:center;color:var(--ink)}
+.pop .opt b{font-family:var(--font-mono);font-size:1.2rem}
+.pop .opt small{font-size:.7rem;color:var(--muted);text-align:center;line-height:1.2}
+.pop .opt.cur{border:2px solid var(--copper)}
+.pop .opt:hover,.pop .opt:focus-visible{border-color:var(--fehling);background:var(--fehling-soft)}
+@media (prefers-reduced-motion:reduce){.rxcard.prod.shown{animation:none}}
+/* iPad & Touch */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+button,select,a,.chip,.item,.ocard,.mol,.path,.probe,.stepbtn,.tab,.choice,svg .sub,svg .bondhit{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.chip,.item,svg.rxmol,svg.oz,.ocard,.mol{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.chip{white-space:normal;line-height:1.3}
+@media (hover:hover){
+  .mol:hover{border-color:var(--muted)}
+  svg.oz .bondhit:hover{fill:var(--mark);opacity:.5}
+  svg.rxmol .sub:hover .hit{fill:var(--mark);stroke-dasharray:none;stroke-width:2}
+}
+@media (pointer:coarse){
+  body{font-size:18px}
+  nav.steps{gap:8px}
+  nav.steps a{padding:10px 14px;font-size:.85rem}
+  .tab{padding:10px 16px;min-height:44px}
+  .choice{padding:10px 14px;min-height:44px}
+  .btn{min-height:46px;padding:10px 20px}
+  .btn.small{min-height:42px}
+  .rate button{min-height:42px;padding:6px 12px;font-size:.88rem}
+  .chip{padding:11px 14px;min-height:46px}
+  .slot{min-height:56px}
+  .pool{min-height:68px}
+  select{min-height:44px}
+  .calc input{min-height:44px;width:3.8em;font-size:1.05rem}
+  .item{padding:8px 6px}
+  .item svg{width:52px;height:52px}
+  .shelf{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}
+  .pop .opt{min-height:60px}
+  .probe{padding:11px 18px}
+  .stepbtn{min-height:50px}
+  #ozBonds .choice{padding:9px 13px!important;font-size:.92rem!important}
+  details.help summary{padding-block:8px}
+  .ocard{padding:10px}
+}
+/* iPad hochkant: Gleichungen als zwei saubere Zeilen */
+@media (min-width:600px) and (max-width:960px){
+  .eq2{justify-content:center}
+  .rxcard{flex:1 1 260px;max-width:330px}
+}
+/* Stammbaum Isomeriearten */
+.itree{overflow-x:auto;padding-block:6px 4px}
+.heft .itree ul{display:flex;justify-content:center;margin:0;padding:22px 0 0;position:relative;background:none;list-style:none}
+.heft .itree>ul{padding-top:0;min-width:640px}
+.heft .itree li{list-style:none;flex:1 1 0;min-width:0;text-align:center;position:relative;padding:22px 5px 0;margin:0}
+.heft .itree>ul>li{padding-top:0}
+.itree li::before,.itree li::after{content:"";position:absolute;top:0;right:50%;width:50%;height:22px;border-top:2px solid var(--muted)}
+.itree li::after{right:auto;left:50%;border-left:2px solid var(--muted)}
+.itree li:first-child::before,.itree li:last-child::after{border:0 none}
+.itree li:last-child::before{border-right:2px solid var(--muted)}
+.itree>ul>li::before,.itree>ul>li::after{display:none}
+.itree ul ul::before{content:"";position:absolute;top:0;left:50%;height:22px;border-left:2px solid var(--muted)}
+.tn{display:inline-grid;gap:5px;justify-items:center;width:100%;max-width:250px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px;font-size:.84rem;line-height:1.35;color:var(--muted)}
+.tn.root{max-width:280px;border-color:var(--copper)}
+.tn .tname{font-family:var(--font-display);font-size:1.15rem;color:var(--copper);letter-spacing:.04em;text-transform:uppercase}
+.itree .slot{min-width:0;width:100%;min-height:46px}
+.heft .itree li.wide{flex-grow:3}
+.tn.later{border-style:dashed;opacity:.7}
+.tn .tname2{font-family:var(--font-display);font-size:1rem;color:var(--muted);letter-spacing:.04em;text-transform:uppercase;hyphens:manual}
+.tn .later-tag{font-style:normal;font-size:.74rem;font-family:var(--font-mono);color:var(--muted);border-top:1px dashed var(--line);padding-top:4px}
+.itree .chip,#treePool .chip{hyphens:manual;font-weight:700}
+.slot .ph{pointer-events:none}
+.slot:has([data-id]) .ph{display:none}
+.qgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:14px}
+.qitem{display:grid;gap:8px;align-content:start;border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--surface2)}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:6px}
+.pair figure{margin:0;display:grid;justify-items:center;gap:4px}
+.pair figcaption{font-size:.82rem;text-align:center}
+.pair svg.struct{max-width:100%}
+.qgrid .qitem:last-child:nth-child(odd){grid-column:1/-1}
+.pair .op{font-family:var(--font-mono);font-size:1.3rem;color:var(--muted)}
+/* Download-Leiste */
+.dlbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;padding-block:12px;border-bottom:1px solid var(--line);font-size:.9rem;color:var(--muted)}
+a.btn.dl{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--surface)}
+header.hero{padding-block:22px 24px}
+</style>
+
+</head>
+<body>
+<div class="wrap">
+<div class="dlbar">
+  <span>Arbeitsblatt zur Lernseite · 20.11.2026</span>
+  <a class="btn small dl" href="EF_CH_AB_Alkohol_C4H10O_2026-11-20.pdf" download target="_blank" rel="noopener">
+    <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 19h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    Arbeitsblatt als PDF herunterladen</a>
+</div>
+<header class="hero">
+  <div class="efhead">
+    <div class="efkurs">EF CH GK<sub>3</sub>HF</div>
+    <h1 class="eftitle">Unbekannter Alkohol C<sub>4</sub>H<sub>10</sub>O</h1>
+    <img class="eflogo" src="data:image/png;base64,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" width="76" height="65" alt="Schullogo">
+  </div>
+  <div class="mission">
+    <svg width="40" height="56" viewBox="0 0 40 56" aria-hidden="true"><path d="M14 2h12v4h-2v14l12 26a5 5 0 0 1-4.5 7h-23A5 5 0 0 1 4 46l12-26V6h-2z" fill="var(--fehling-soft)" stroke="var(--ink)" stroke-width="2"/><path d="M8 38h24l4 8a5 5 0 0 1-4.5 7h-23A5 5 0 0 1 4 46z" fill="var(--copper)" opacity=".75"/><text x="20" y="49" text-anchor="middle" font-size="9" font-family="monospace" fill="var(--surface)">?</text></svg>
+    <div class="stack" style="gap:6px">
+      <p><b>Dein Auftrag:</b> Du erhältst ein Reagenzglas mit einem Alkohol der Summenformel <span class="f">C₄H₁₀O</span>. Finde heraus, welcher Alkohol es ist.</p>
+      <p class="hint">Arbeite die Stationen der Reihe nach durch. Alles, was du hier eingibst, bleibt nur in deinem Browser.</p>
+    </div>
+  </div>
+</header>
+<nav class="steps" id="nav" aria-label="Stationen">
+  <a href="#s1" data-s="1">1 Isomerie</a><a href="#s2" data-s="2">2 Strukturformeln</a><a href="#s3" data-s="3">3 Algorithmus</a>
+  <a href="#s4" data-s="4">4 Experimentierbox</a><a href="#s5" data-s="5">5 Experiment</a><a href="#s6" data-s="6">6 Beobachtungen</a>
+  <a href="#s7" data-s="7">7 Reaktionsgleichung</a><a href="#s8" data-s="8">8 Fehling</a><a href="#s9" data-s="9">9 Oxidationszahlen</a>
+  <a href="#s10" data-s="10">10 Redox</a><a href="#s11" data-s="11">11 Klausur</a>
+</nav>
+
+<!-- 1 Isomerie -->
+<section class="st" id="s1">
+  <div class="st-head"><div class="st-num">1</div><h2>Isomerie – gleiche Formel, andere Moleküle</h2><p class="task">Ziehe die vier Begriffe in den Stammbaum. Die Beschreibungen unter den Feldern helfen dir. Übertrage den Hefteintrag danach in dein Heft und teste dich an sechs Fragen.</p></div>
+  <div class="heft" id="heft">
+    <span class="tag">Hefteintrag</span>
+    <h3 style="margin-top:8px">Isomerie</h3>
+    <div class="def"><b>Isomere</b> sind Verbindungen mit <b>gleicher Summenformel</b> (gleiche Atome nach Art und Anzahl), aber <b>unterschiedlicher Strukturformel</b>. Sie haben deshalb unterschiedliche Eigenschaften, z. B. Siedetemperatur und Reaktionsverhalten.</div>
+    <p class="hint" style="background:var(--surface)">Ziehe die Karten in die Felder. Auf dem iPad: Karte antippen, dann Feld antippen.</p>
+    <div class="pool" id="treePool" aria-label="Isomeriearten"></div>
+    <div class="itree" id="itree">
+      <ul><li><div class="tn root"><b class="tname">Isomere</b><span>gleiche Atome (Art, Anzahl)</span></div>
+        <ul>
+          <li class="wide"><div class="tn"><div class="slot" data-ok="konst">?</div><span>Atome mit <b>unterschiedlichen</b> Partnern verbunden</span></div>
+            <ul>
+              <li><div class="tn"><div class="slot" data-ok="geruest">?</div><span>unterschiedliches Kohlenstoff&shy;gerüst (unverzweigt oder verzweigt)</span></div></li>
+              <li><div class="tn"><div class="slot" data-ok="stell">?</div><span>gleiche funktionelle Gruppe an unterschiedlichen C-Atomen des Gerüsts</span></div></li>
+              <li><div class="tn"><div class="slot" data-ok="funkt">?</div><span>unterschiedliche funktionelle Gruppen</span></div></li>
+            </ul></li>
+          <li><div class="tn later"><b class="tname2">Stereo&shy;isomere</b><span>Atome mit den <b>gleichen</b> Partnern verbunden, aber andere räumliche Anordnung</span><em class="later-tag">Ausblick Q-Phase, z. B. cis-trans-Isomerie</em></div></li>
+        </ul></li></ul>
+    </div>
+    <div class="row" style="background:var(--surface)"><button class="btn small" id="checkTree">Stammbaum prüfen</button><button class="btn ghost small" id="resetTree">Zurücksetzen</button></div>
+    <div class="fb" id="fbTree"></div>
+    <p style="margin-top:10px;background:var(--surface)"><b>Beispiele mit C₄H₁₀O</b> (Konstitutionsisomere):</p>
+    <ul>
+      <li><b>Gerüstisomere:</b> <span class="f">Butan-1-ol</span> ↔ <span class="f">2-Methylpropan-1-ol</span> (unverzweigt bzw. verzweigt)</li>
+      <li><b>Stellungsisomere:</b> <span class="f">Butan-1-ol</span> ↔ <span class="f">Butan-2-ol</span> (OH-Gruppe an C1 bzw. C2)</li>
+      <li><b>Funktionsisomere:</b> <span class="f">Butan-1-ol</span> (Alkanol, –OH) ↔ <span class="f">Diethylether</span> (Ether, –O–)</li>
+    </ul>
+    <p style="margin-top:10px;background:var(--surface)"><b>Einteilung der Alkanole (Alkohole):</b> Entscheidend ist, an wie viele C-Atome das C-Atom mit der OH-Gruppe gebunden ist: an <b>ein</b> C-Atom → <b>primär</b>, an <b>zwei</b> → <b>sekundär</b>, an <b>drei</b> → <b>tertiär</b>.</p>
+  </div>
+  <div class="row"><button class="btn ghost small" id="copyHeft">Hefteintrag als Text kopieren</button><span class="hint" id="copyMsg"></span></div>
+  <div class="card stack" id="isoQuiz"></div>
+</section>
+
+<!-- 2 Strukturformeln -->
+<section class="st" id="s2">
+  <div class="st-head"><div class="st-num">2</div><h2>Alle Alkohole mit C₄H₁₀O</h2><p class="task">Hier liegen acht Strukturformeln. Nur <b>vier</b> davon sind <b>verschiedene Alkohole</b> mit der Summenformel C₄H₁₀O. Wähle sie aus und lass prüfen. Tipp: Zähle die Atome und schau, ob ein Molekül nur gedreht oder gespiegelt ist.</p></div>
+  <div class="mols" id="mols"></div>
+  <div class="row"><button class="btn" id="checkMols">Auswahl prüfen</button><button class="btn ghost" id="showMols">Lösung zeigen</button></div>
+  <div class="fb" id="fbMols"></div>
+</section>
+
+<!-- 3 Algorithmus -->
+<section class="st" id="s3">
+  <div class="st-head"><div class="st-num">3</div><h2>Versuchsalgorithmus: Wie gehst du vor?</h2><p class="task">Ziehe die Karten in die passenden Felder. Auf dem Handy: Karte antippen, dann Feld antippen. Zwei Karten passen nicht.</p></div>
+  <div class="card stack">
+    <div class="pool" id="algoPool" aria-label="Kartenstapel"></div>
+    <div class="flow">
+      <div class="start">Unbekannter Alkohol C₄H₁₀O</div>
+      <div class="arrow"></div>
+      <div class="slot" data-slot="a1" data-ok="kupfer">1. Versuch</div>
+      <div class="branches">
+        <div class="branch">
+          <div class="elabel pos">positiv: Kupfer wird wieder glänzend</div>
+          <div class="result"><span class="hint" style="font-size:.82rem">Die Verbindung ist …</span><div class="slot" data-slot="a1b" data-ok="primsek">Zwischenergebnis</div></div>
+          <div class="arrow"></div>
+          <div class="slot" data-slot="a2" data-ok="fehling">2. Versuch</div>
+          <div class="branches" style="min-width:0">
+            <div class="branch">
+              <div class="elabel pos">positiv: ziegelrot</div>
+              <div class="result"><div class="slot" data-slot="a3" data-ok="prim">Ergebnis</div><div class="slot" data-slot="a4" data-ok="aldehyd">weil …</div></div>
+            </div>
+            <div class="branch">
+              <div class="elabel neg">negativ: bleibt blau</div>
+              <div class="result"><div class="slot" data-slot="a5" data-ok="sek">Ergebnis</div><div class="slot" data-slot="a6" data-ok="keton">weil …</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="branch">
+          <div class="elabel neg">negativ: Kupfer bleibt schwarz</div>
+          <div class="result"><span class="hint" style="font-size:.82rem">Die Verbindung ist …</span><div class="slot" data-slot="a7" data-ok="tert">Ergebnis</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="row"><button class="btn" id="checkAlgo">Algorithmus prüfen</button><button class="btn ghost" id="resetAlgo">Zurücksetzen</button></div>
+    <div class="fb" id="fbAlgo"></div>
+  </div>
+</section>
+
+<!-- 4 Experimentierbox -->
+<section class="st" id="s4">
+  <div class="st-head"><div class="st-num">4</div><h2>Deine Experimentierbox</h2><p class="task">Du kombinierst zwei Versuche. Stelle für jeden Versuch eine eigene Box zusammen – mit allem, was du brauchst, und nichts Überflüssigem. Das Regal bleibt voll: Material, das du für beide Versuche brauchst, ziehst du in beide Boxen. Zum Entfernen ziehst du ein Teil zurück ins Regal.</p></div>
+  <div class="labbench">
+    <div class="stack"><h3>Regal</h3><div class="shelf" id="shelf"></div></div>
+    <div class="stack">
+      <div class="box" id="box1"><div class="boxlabel">Box 1: Kupferdrahtnetzprobe</div></div>
+      <div class="box fehl" id="box2"><div class="boxlabel">Box 2: Fehling-Probe</div></div>
+    </div>
+  </div>
+  <div class="row"><button class="btn" id="checkBox">Boxen prüfen</button><button class="btn ghost" id="resetBox">Boxen leeren</button></div>
+  <div class="fb" id="fbBox"></div>
+</section>
+
+<!-- 5 Experiment -->
+<section class="st" id="s5">
+  <div class="st-head"><div class="st-num">5</div><h2>Experiment: Wähle deinen Weg</h2><p class="task">Entweder du experimentierst praktisch am Platz oder du arbeitest im virtuellen Labor.</p></div>
+  <div class="paths">
+    <button class="path" id="pathPrak" aria-pressed="false"><b>a) Praktisch</b><span class="muted">Du führst die Versuche mit deiner Experimentierbox durch und protokollierst in Station 6.</span></button>
+    <button class="path" id="pathVirt" aria-pressed="false"><b>b) Theoretisch: virtuelles Labor</b><span class="muted">Du testest drei Proben am Bildschirm und bestimmst die Alkoholklasse.</span></button>
+  </div>
+  <div class="card stack" id="prakBox" hidden>
+    <div class="safety"><span>Schutzbrille aufsetzen</span><span>Haare zusammenbinden</span><span>Alkohol entzündlich: Gefäß vom Brenner fernhalten</span><span>Fehling II ist ätzend</span></div>
+    <h3>Durchführung</h3>
+    <ol class="proc">
+      <li>Gib ca. 2 mL des unbekannten Alkohols in ein Reagenzglas.</li>
+      <li>Halte das Kupferdrahtnetz mit der Tiegelzange in die rauschende Brennerflamme, bis es glüht. Beobachte die Farbe.</li>
+      <li>Tauche das noch heiße Netz sofort in das Reagenzglas (über bzw. knapp in den Alkohol). Beobachte Netz und Geruch (vorsichtig zufächeln!).</li>
+      <li>Wiederhole Schritt 2–3 etwa fünfmal, damit genug Produkt entsteht.</li>
+      <li>Nur wenn das Kupfer wieder glänzt: Mische je 1 mL Fehling I und Fehling II, gib etwas Produktlösung dazu und erhitze im heißen Wasserbad.</li>
+    </ol>
+    <p class="hint">Halte deine Beobachtungen direkt in Station 6 fest.</p>
+  </div>
+  <div class="stack" id="virtBox" hidden>
+    <div class="vlab">
+      <div class="scene" id="scene"></div>
+      <div class="stack">
+        <div><h3>Probe wählen</h3><p class="hint">Jede Probe enthält einen anderen Alkohol.</p></div>
+        <div class="probes" id="probes"></div>
+        <div class="steplist" id="vsteps"></div>
+        <div class="log" id="vlog" aria-live="polite">Wähle eine Probe und starte mit Schritt 1.</div>
+      </div>
+    </div>
+    <div class="card row" id="vresult" hidden>
+      <span>Probe <b id="vprobeName">A</b> enthält einen</span>
+      <select id="vclass"><option value="">… wählen</option><option value="prim">primären Alkohol</option><option value="sek">sekundären Alkohol</option><option value="tert">tertiären Alkohol</option></select>
+      <button class="btn small" id="vcheck">Prüfen</button>
+      <div class="fb" id="fbV" style="flex-basis:100%"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 Beobachtungen -->
+<section class="st" id="s6">
+  <div class="st-head"><div class="st-num">6</div><h2>Beobachtungen festhalten</h2><p class="task" id="obsTask">Klicke an, was du beobachtet hast. Wähle pro Zeile genau ein Bild.</p></div>
+  <div class="card stack" id="obsWrap"></div>
+  <div class="row"><button class="btn" id="obsEval">Beobachtungen auswerten</button><button class="btn ghost" id="obsReset">Zurücksetzen</button></div>
+  <div class="fb" id="fbObs"></div>
+</section>
+
+<!-- 7 Reaktionsgleichung Kupferoxid -->
+<section class="st" id="s7">
+  <div class="st-head"><div class="st-num">7</div><h2>Reaktionsgleichung der Kupferdrahtnetzprobe</h2><p class="task">Das schwarze Kupferoxid (CuO) oxidiert den Alkohol. Baue die Gleichung in drei Schritten.</p></div>
+  <div class="card stack">
+    <div class="rxsteps">
+      <div><span>1</span><p>Klicke im <b>Edukt</b> auf einen Substituenten, der sich verändert.</p></div>
+      <div><span>2</span><p>Wähle aus, <b>wodurch</b> er ersetzt wird.</p></div>
+      <div><span>3</span><p>Das <b>Produkt</b> erscheint. Prüfe am Bindungszähler: Kohlenstoff bildet immer 4 Bindungen.</p></div>
+      <div><span>4</span><p>Ergänze die anorganischen Stoffe und den Namen des Produkts.</p></div>
+    </div>
+    <div class="tabs" id="rxTabs" role="tablist"></div>
+    <div id="rxStage"></div>
+  </div>
+</section>
+
+<!-- 8 Fehling -->
+<section class="st" id="s8">
+  <div class="st-head"><div class="st-num">8</div><h2>Weiter mit der Fehling-Reaktion</h2><p class="task">Nur das Aldehyd aus dem primären Alkohol reagiert mit Fehling-Reagenz. Die Cu²⁺-Ionen (blau) oxidieren Butanal in alkalischer Lösung.</p></div>
+  <div class="card stack" id="fehStage"></div>
+</section>
+
+<!-- 9 Oxidationszahlen -->
+<section class="st" id="s9">
+  <div class="st-head"><div class="st-num">9</div><h2>Oxidationszahlen mit Kringeln bestimmen</h2><p class="task">Klicke auf jede Bindung und entscheide, wem die Bindungselektronen zugesprochen werden. Rechne dann: <b>Valenzelektronen − zugesprochene Elektronen = Oxidationszahl</b>.</p></div>
+  <div class="card stack">
+    <div class="en"><b style="font-family:var(--font-body)">Elektronegativität:</b><span>H 2,2</span><span>C 2,5</span><span>O 3,5</span></div>
+    <details class="help"><summary>So funktioniert die Kringel-Methode</summary>
+      <ol class="proc" style="margin-top:8px">
+        <li>Bindungselektronen bekommt immer der <b>elektronegativere</b> Bindungspartner. Klicke einmal auf eine Bindung: Die Elektronen wandern zum C-Atom. Nochmal klicken: zum Partner. Ein drittes Mal: aufgeteilt.</li>
+        <li>Bei <b>gleichen</b> Atomen (C–C) wird das Elektronenpaar <b>geteilt</b>: jedes Atom erhält 1 Elektron.</li>
+        <li>Der orange Kringel umfasst alle Elektronen, die dem C-Atom zugesprochen werden. Zähle sie.</li>
+        <li>Kohlenstoff hat 4 Valenzelektronen. Rechne 4 − (Elektronen im Kringel).</li>
+      </ol>
+    </details>
+    <div class="tabs" id="ozTabs" role="tablist"></div>
+    <div class="ozwrap">
+      <div><svg class="oz" id="ozSvg" viewBox="0 0 340 300" role="img" aria-label="C-Atom mit Bindungspartnern"></svg><p class="hint" style="text-align:center" id="ozCaption"></p></div>
+      <div class="stack">
+        <div id="ozBonds" class="stack" style="gap:6px"></div>
+        <div class="calc"><span>4</span><span>−</span><input id="ozE" inputmode="numeric" aria-label="zugesprochene Elektronen" placeholder="?"><span>=</span>
+          <select id="ozVal" aria-label="Oxidationszahl"><option value="">OZ</option><option>-IV</option><option>-III</option><option>-II</option><option>-I</option><option>0</option><option>+I</option><option>+II</option><option>+III</option><option>+IV</option></select></div>
+        <div class="row"><button class="btn" id="ozCheck">Prüfen</button><button class="btn ghost small" id="ozReset">Neu</button></div>
+        <div class="fb" id="fbOz"></div>
+      </div>
+    </div>
+    <h3 style="margin-top:8px">Und das Kupfer?</h3>
+    <p class="hint">Bei Ionen und einfachen Verbindungen gilt: Die Oxidationszahl eines Ions ist seine Ladung. Sauerstoff hat in Verbindungen meist −II, ein Element hat immer 0.</p>
+    <div class="scroll"><table class="ozt"><thead><tr><th>Teilchen</th><th>Oxidationszahl von Cu</th></tr></thead><tbody id="cuTable"></tbody></table></div>
+    <div class="row"><button class="btn small" id="cuCheck">Kupfer prüfen</button></div>
+    <div class="fb" id="fbCu"></div>
+    <h3 style="margin-top:8px">Deine Übersicht</h3>
+    <div class="scroll"><table class="ozt"><thead><tr><th>Teilchen</th><th>betrachtetes Atom</th><th>OZ</th></tr></thead><tbody id="ozSummary"></tbody></table></div>
+  </div>
+</section>
+
+<!-- 10 Redox -->
+<section class="st" id="s10">
+  <div class="st-head"><div class="st-num">10</div><h2>Oxidation und Reduktion erkennen</h2><p class="task">Nutze deine Oxidationszahlen aus Station 9. Vervollständige die Sätze über die Auswahlfelder.</p></div>
+  <div class="grid2">
+    <div class="kf"><h3>Oxidation</h3><p>Abgabe von Elektronen.<br>Die Oxidationszahl wird <b>größer</b>.</p></div>
+    <div class="kf blue"><h3>Reduktion</h3><p>Aufnahme von Elektronen.<br>Die Oxidationszahl wird <b>kleiner</b>.</p></div>
+  </div>
+  <div class="card stack">
+    <h3>a) Kupferdrahtnetzprobe mit Butan-1-ol</h3>
+    <p class="f" style="white-space:normal">C₃H₇–CH₂–OH + CuO → C₃H₇–CHO + Cu + H₂O</p>
+    <div class="cloze" id="cloze1"></div>
+    <h3>b) Teilgleichungen</h3>
+    <div class="cloze f" style="white-space:normal" id="cloze2"></div>
+    <h3>c) Fehling-Probe mit Butanal</h3>
+    <div class="cloze" id="cloze3"></div>
+    <div class="row"><button class="btn" id="clozeCheck">Alles prüfen</button></div>
+    <div class="fb" id="fbCloze"></div>
+  </div>
+  <div class="card stack">
+    <h3>d) Erkläre in eigenen Worten</h3>
+    <p>Warum handelt es sich bei der Kupferdrahtnetzprobe um eine Redoxreaktion? Nutze die Begriffe <i>Oxidationszahl</i>, <i>Elektronenabgabe</i>, <i>Elektronenaufnahme</i>, <i>Oxidationsmittel</i> und <i>Reduktionsmittel</i>.</p>
+    <details class="help"><summary>Satzanfänge</summary><p style="margin-top:6px">„Das C-Atom mit der OH-Gruppe … seine Oxidationszahl von … auf …“ · „Gleichzeitig …“ · „Da Oxidation und Reduktion gleichzeitig ablaufen, …“</p></details>
+    <textarea id="explain" placeholder="Deine Erklärung …"></textarea>
+    <div class="row"><button class="btn ghost" id="showExplain">Musterlösung vergleichen</button></div>
+    <div class="fb info" id="fbExplain"></div>
+  </div>
+</section>
+
+<!-- 11 Klausur -->
+<section class="st" id="s11">
+  <div class="st-head"><div class="st-num">11</div><h2>Was ich für die Klausur können und wissen muss</h2><p class="task">Schätze dich ehrlich ein. Bei „üben“ findest du die passende Station daneben.</p></div>
+  <div class="keyfacts">
+    <div class="kf"><h3>Kupferdrahtnetzprobe</h3><p>Schwarzes CuO oxidiert primäre und sekundäre Alkohole. Das Netz wird wieder kupferglänzend (Cu). Tertiäre Alkohole reagieren nicht: Am C-Atom mit OH-Gruppe sitzt kein H-Atom.</p></div>
+    <div class="kf blue"><h3>Fehling-Probe</h3><p>Nachweis für Aldehyde. Cu²⁺ (blau) wird zu Cu₂O (ziegelrot) reduziert, das Aldehyd zur Carbonsäure bzw. zum Carboxylat-Anion oxidiert. Ketone reagieren nicht.</p></div>
+    <div class="kf green"><h3>Oxidationsreihe</h3><p class="f" style="white-space:normal">primär: Alkohol (−I) → Aldehyd (+I) → Carbonsäure (+III)<br>sekundär: Alkohol (0) → Keton (+II)<br>tertiär: keine Oxidation</p></div>
+    <div class="kf red"><h3>Redox</h3><p>Oxidation = Elektronenabgabe, OZ steigt. Reduktion = Elektronenaufnahme, OZ sinkt. Das Oxidationsmittel wird selbst reduziert, das Reduktionsmittel selbst oxidiert.</p></div>
+  </div>
+  <div class="card check" id="checklist"></div>
+  <div class="fb info" id="fbCheck"></div>
+</section>
+
+<footer>Elektronegativitätswerte nach Pauling, gerundet auf Schulbuchniveau. Erstellt für die Einführungsphase (EF).</footer>
+</div>
+<script>
+(function(){
+"use strict";
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const el=(tag,attrs={},html)=>{const e=document.createElement(tag);for(const k in attrs){if(k==="class")e.className=attrs[k];else if(k.startsWith("on"))e.addEventListener(k.slice(2),attrs[k]);else e.setAttribute(k,attrs[k]);}if(html!=null)e.innerHTML=html;return e;};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const fb=(id,cls,html)=>{const f=$("#"+id);f.className="fb "+(cls||"");f.innerHTML=html||"";};
+const LMS=window.LMS&&window.LMS.active?window.LMS:null; // nur im SCORM-Paket vorhanden
+const local={get(k,d){try{const v=localStorage.getItem("c4h10o:"+k);return v==null?d:JSON.parse(v);}catch(e){return d;}},set(k,v){try{localStorage.setItem("c4h10o:"+k,JSON.stringify(v));}catch(e){}}};
+const store={get(k,d){return LMS?LMS.get(k,local.get(k,d)):local.get(k,d);},set(k,v){local.set(k,v);if(LMS)LMS.set(k,v);}};
+const done=new Set(store.get("done",[]));
+const TOTAL=11;
+function markDone(n){done.add(n);store.set("done",[...done]);paintNav();if(LMS)LMS.progress(done.size,TOTAL);}
+if(LMS)LMS.progress(done.size,TOTAL);
+function paintNav(){$$("#nav a").forEach(a=>a.classList.toggle("done",done.has(+a.dataset.s)));}
+paintNav();
+window.C4={$,$$,el,shuffle,fb,store,markDone};
+
+/* ---------- 1 Isomerie ---------- */
+/* ---------- Struktur-Renderer (Textgitter → SVG) ---------- */
+const CW=13,RH=15,PAD=14;
+function structSVG(lines,extraClass){
+  const rows=lines.length,cols=Math.max(...lines.map(l=>l.length));
+  const ch=(r,c)=>(lines[r]||"")[c]||" ";
+  const isAtom=x=>/[A-Z]/.test(x);
+  const X=c=>PAD+c*CW+CW/2, Y=r=>PAD+r*RH+RH/2;
+  let out="";
+  for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){
+    const k=ch(r,c);
+    if(k==="-"||k==="="){
+      const x1=isAtom(ch(r,c-1))?X(c-1)+7:X(c)-CW/2, x2=isAtom(ch(r,c+1))?X(c+1)-7:X(c)+CW/2;
+      if(k==="-")out+=`<line x1="${x1}" y1="${Y(r)}" x2="${x2}" y2="${Y(r)}"/>`;
+      else out+=`<line x1="${x1}" y1="${Y(r)-2.5}" x2="${x2}" y2="${Y(r)-2.5}"/><line x1="${x1}" y1="${Y(r)+2.5}" x2="${x2}" y2="${Y(r)+2.5}"/>`;
+    }else if(k==="|"||k==="‖"){
+      const y1=isAtom(ch(r-1,c))?Y(r-1)+8:Y(r)-RH/2, y2=isAtom(ch(r+1,c))?Y(r+1)-8:Y(r)+RH/2;
+      if(k==="|")out+=`<line x1="${X(c)}" y1="${y1}" x2="${X(c)}" y2="${y2}"/>`;
+      else out+=`<line x1="${X(c)-2.5}" y1="${y1}" x2="${X(c)-2.5}" y2="${y2}"/><line x1="${X(c)+2.5}" y1="${y1}" x2="${X(c)+2.5}" y2="${y2}"/>`;
+    }else if(isAtom(k)){
+      out+=`<text x="${X(c)}" y="${Y(r)}" text-anchor="middle" dominant-baseline="central" class="${k}">${k}</text>`;
+      if(k==="O"){
+        const free={l:ch(r,c-1)===" ",r:ch(r,c+1)===" ",t:ch(r-1,c)===" ",b:ch(r+1,c)===" "};
+        let sides=free.l&&free.r?["l","r"]:free.t&&free.b?["t","b"]:Object.keys(free).filter(s=>free[s]).slice(0,2);
+        sides.forEach(s=>{
+          const d=10,o=3.2,cx=X(c),cy=Y(r);
+          const pts=s==="l"?[[cx-d,cy-o],[cx-d,cy+o]]:s==="r"?[[cx+d,cy-o],[cx+d,cy+o]]:s==="t"?[[cx-o,cy-d],[cx+o,cy-d]]:[[cx-o,cy+d],[cx+o,cy+d]];
+          pts.forEach(p=>out+=`<circle class="lp" cx="${p[0]}" cy="${p[1]}" r="1.6"/>`);
+        });
+      }
+    }
+  }
+  const w=PAD*2+cols*CW,h=PAD*2+rows*RH;
+  return `<svg class="struct ${extraClass||""}" viewBox="0 0 ${w} ${h}" style="width:${Math.round(w*0.85)}px" role="img">${out}</svg>`;
+}
+C4.structSVG=structSVG;
+
+/* ---------- 2 Isomere finden ---------- */
+const M={
+  A:{g:"b1",name:"Butan-1-ol",cls:"prim",lines:["  H H H H","  | | | |","H-C-C-C-C-O-H","  | | | |","  H H H H"]},
+  B:{g:"b2",name:"Butan-2-ol",cls:"sek",lines:["  H H H H","  | | | |","H-C-C-C-C-H","  | | | |","  H O H H","    |","    H"]},
+  C:{g:"mp1",name:"2-Methylpropan-1-ol",cls:"prim",lines:["  H H H","  | | |","H-C-C-C-O-H","  | | |","  H | H","    |","  H-C-H","    |","    H"]},
+  D:{g:"mp2",name:"2-Methylpropan-2-ol",cls:"tert",lines:["    H","    |","    O","  H | H","  | | |","H-C-C-C-H","  | | |","  H | H","    |","  H-C-H","    |","    H"]},
+  E:{g:"b1",name:"Butan-1-ol (gespiegelt gezeichnet)",cls:"prim",lines:["    H H H H","    | | | |","H-O-C-C-C-C-H","    | | | |","    H H H H"]},
+  F:{g:"ether",name:"Diethylether – ein Ether, kein Alkohol",lines:["  H H   H H","  | |   | |","H-C-C-O-C-C-H","  | |   | |","  H H   H H"]},
+  G:{g:"b2",name:"Butan-2-ol (andersherum gezählt)",cls:"sek",lines:["  H H H H","  | | | |","H-C-C-C-C-H","  | | | |","  H H O H","      |","      H"]},
+  H:{g:"wrong",name:"Butanal – C₄H₈O, falsche Summenformel",lines:["  H H H","  | | |","H-C-C-C-C-H","  | | | ‖","  H H H O"]}
+};
+const clsName={prim:"primär",sek:"sekundär",tert:"tertiär"};
+const order=["B","F","A","H","D","E","C","G"];
+const molsEl=$("#mols");
+order.forEach((k,i)=>{
+  const m=M[k];
+  const card=el("button",{class:"mol","data-k":k,"aria-pressed":"false"});
+  card.innerHTML=`<span class="lbl">${i+1}</span>${structSVG(m.lines)}<span class="cap"></span>`;
+  card.addEventListener("click",()=>{card.classList.toggle("sel");card.setAttribute("aria-pressed",card.classList.contains("sel"));$$(".mol").forEach(c=>c.classList.remove("good","badc"));});
+  molsEl.append(card);
+});
+function revealMols(){
+  $$(".mol").forEach(c=>{const m=M[c.dataset.k];c.querySelector(".cap").innerHTML=m.cls?`${m.name}<br><span class="badge b-${m.cls}">${clsName[m.cls]}</span>`:m.name;});
+}
+$("#checkMols").addEventListener("click",()=>{
+  const sel=$$(".mol.sel");const msgs=[];const groups={};
+  sel.forEach(c=>{const m=M[c.dataset.k];const n=order.indexOf(c.dataset.k)+1;
+    if(m.g==="ether"){c.classList.add("badc");msgs.push(`Karte ${n}: Hier gibt es keine OH-Gruppe. Das O-Atom sitzt zwischen zwei C-Atomen – das ist ein Ether.`);}
+    else if(m.g==="wrong"){c.classList.add("badc");msgs.push(`Karte ${n}: Zähle die H-Atome nach. Es sind nur 8 – die Summenformel stimmt nicht.`);}
+    else{(groups[m.g]=groups[m.g]||[]).push(n);c.classList.add("good");}
+  });
+  Object.values(groups).forEach(g=>{if(g.length>1)msgs.push(`Karten ${g.join(" und ")} zeigen dasselbe Molekül, nur anders gezeichnet. Zähle die Kette vom anderen Ende.`);});
+  const found=Object.keys(groups).length;
+  if(!msgs.length&&found===4){fb("fbMols","ok","Stark! Du hast alle vier Alkohole gefunden. Die Namen und Alkoholklassen stehen jetzt unter den Karten.");revealMols();markDone(2);}
+  else fb("fbMols","bad",(msgs.length?msgs.join("<br>")+"<br>":"")+`Du hast ${found} von 4 verschiedenen Alkoholen richtig ausgewählt.`);
+});
+$("#showMols").addEventListener("click",()=>{revealMols();$$(".mol").forEach(c=>{const g=M[c.dataset.k].g;c.classList.toggle("sel",["A","B","C","D"].includes(c.dataset.k));});fb("fbMols","info","Vier Alkohole: Butan-1-ol, Butan-2-ol, 2-Methylpropan-1-ol und 2-Methylpropan-2-ol. Karte 6 und 8 sind doppelt, Karte 2 ist ein Ether, Karte 4 hat die falsche Summenformel.");});
+
+/* ---------- Drag & Drop (Maus, Touch, Antippen) ---------- */
+const picked={};
+function placeInto(item,target){
+  const grp=target.dataset.group;
+  const pool=$(`[data-drop][data-group="${grp}"][data-pool]`);
+  if(pool&&pool.dataset.copy){ // Regal bleibt voll: aus dem Regal wird kopiert
+    const fromPool=item.parentNode===pool;
+    if(target===pool){if(!fromPool)item.remove();}
+    else if([...target.children].some(c=>c!==item&&c.dataset.id===item.dataset.id)){if(!fromPool)item.remove();}
+    else{if(fromPool)item=item.cloneNode(true);target.append(item);}
+    $$(`[data-group="${grp}"] [data-id]`).forEach(x=>x.classList.remove("picked","ok","no","dragging"));
+    picked[grp]=null;$$(".armed").forEach(s=>s.classList.remove("armed"));return;
+  }
+  if(target.dataset.cap==="1"){const occ=[...target.children].find(c=>c.dataset.id&&c!==item);if(occ)$(`[data-drop][data-group="${grp}"][data-pool]`).append(occ);}
+  target.append(item);
+  [item,target].forEach(x=>x.classList.remove("ok","no"));
+  $$(`[data-group="${grp}"].slot`).forEach(s=>s.classList.remove("ok","no"));
+  item.classList.remove("ok","no","picked");picked[grp]=null;$$(".armed").forEach(s=>s.classList.remove("armed"));
+}
+function initDnD(group){
+  const items=()=>$$(`[data-group="${group}"] [data-id]`);
+  const targets=$$(`[data-drop][data-group="${group}"]`);
+  targets.forEach(t=>t.addEventListener("click",e=>{
+    const it=picked[group];if(!it)return;if(e.target.closest("[data-id]")===it)return;
+    placeInto(it,t);
+  }));
+  document.addEventListener("pointerdown",e=>{
+    const it=e.target.closest("[data-id]");if(!it||!it.closest(`[data-group="${group}"]`))return;
+    if(e.button&&e.button!==0)return;
+    const sx=e.clientX,sy=e.clientY;let ghost=null,over=null;
+    const move=ev=>{
+      if(!ghost){if(Math.hypot(ev.clientX-sx,ev.clientY-sy)<6)return;
+        ghost=it.cloneNode(true);ghost.classList.add("ghost");ghost.style.width=it.offsetWidth+"px";document.body.append(ghost);it.classList.add("dragging");}
+      ev.preventDefault();
+      if(ev.clientY>innerHeight-70)scrollBy(0,14);else if(ev.clientY<110)scrollBy(0,-14); // Mitscrollen am Rand (iPad)
+      ghost.style.left=(ev.clientX-ghost.offsetWidth/2)+"px";ghost.style.top=(ev.clientY-ghost.offsetHeight/2)+"px";
+      const t=document.elementFromPoint(ev.clientX,ev.clientY);const tg=t&&t.closest(`[data-drop][data-group="${group}"]`);
+      if(over&&over!==tg)over.classList.remove("over");if(tg)tg.classList.add("over");over=tg;
+    };
+    const up=ev=>{
+      window.removeEventListener("pointermove",move);window.removeEventListener("pointerup",up);window.removeEventListener("pointercancel",up);
+      if(ghost){ghost.remove();it.classList.remove("dragging");if(over){over.classList.remove("over");placeInto(it,over);}}
+      else{ // Antippen = auswählen
+        const was=picked[group]===it;items().forEach(x=>x.classList.remove("picked"));$$(".armed").forEach(s=>s.classList.remove("armed"));
+        picked[group]=was?null:it;if(!was){it.classList.add("picked");targets.forEach(t=>{if(!t.dataset.pool)t.classList.add("armed");});}
+      }
+    };
+    window.addEventListener("pointermove",move,{passive:false});window.addEventListener("pointerup",up);window.addEventListener("pointercancel",up);
+  });
+}
+C4.initDnD=initDnD;
+
+/* ---------- 1a Stammbaum der Isomeriearten (Drag & Drop, KLP EF: Konstitutionsisomerie) ---------- */
+const TREE=[["konst","Konstitutions­isomere"],["geruest","Gerüst­isomere"],["stell","Stellungs­isomere"],["funkt","Funktions­isomere"]];
+const tPool=$("#treePool");tPool.dataset.drop="1";tPool.dataset.group="tree";tPool.dataset.pool="1";
+$$("#itree .slot").forEach(s=>{s.dataset.drop="1";s.dataset.group="tree";s.dataset.cap="1";s.innerHTML='<span class="ph">?</span>';});
+function fillTree(){$$("#itree [data-id], #treePool [data-id]").forEach(c=>c.remove());shuffle(TREE).forEach(([id,t])=>tPool.append(el("div",{class:"chip","data-id":id,tabindex:"0"},t)));}
+fillTree();initDnD("tree");
+let treeOk=false,isoRight=0;
+const ISOQ_N=6;
+function checkS1(){if(treeOk&&isoRight===ISOQ_N)markDone(1);}
+$("#resetTree").addEventListener("click",()=>{fillTree();$$("#itree .slot").forEach(s=>s.classList.remove("ok","no"));fb("fbTree");});
+$("#checkTree").addEventListener("click",()=>{
+  let r=0,e=0;const sl=$$("#itree .slot");
+  sl.forEach(s=>{const c=s.querySelector("[data-id]");s.classList.remove("ok","no");if(!c){e++;return;}
+    const ok=c.dataset.id===s.dataset.ok;s.classList.add(ok?"ok":"no");c.classList.toggle("ok",ok);c.classList.toggle("no",!ok);if(ok)r++;});
+  if(r===sl.length){treeOk=true;fb("fbTree","ok","Richtig! Jetzt kannst du den Hefteintrag übertragen. In der EF geht es um die <b>Konstitutionsisomerie</b>; die Stereoisomerie lernst du in der Q-Phase kennen.");checkS1();}
+  else fb("fbTree","bad",`${r} von ${sl.length} Feldern stimmen.${e?` ${e} Felder sind noch leer.`:""} Tipp: Lies die Beschreibungen unter den Feldern. Achte darauf, ob sich das Kohlenstoffgerüst, die Stellung oder die Art der funktionellen Gruppe unterscheidet.`);
+});
+const HEFT_TEXT=`Isomerie
+Isomere sind Verbindungen mit gleicher Summenformel (gleiche Atome nach Art und Anzahl), aber unterschiedlicher Strukturformel. Sie haben deshalb unterschiedliche Eigenschaften, z. B. Siedetemperatur und Reaktionsverhalten.
+
+Isomere – gleiche Atome (Art, Anzahl)
+├─ Konstitutionsisomere: Atome mit unterschiedlichen Partnern verbunden
+│   ├─ Gerüstisomere: unterschiedliches Kohlenstoffgerüst (unverzweigt oder verzweigt)
+│   ├─ Stellungsisomere: gleiche funktionelle Gruppe an unterschiedlichen C-Atomen des Gerüsts
+│   └─ Funktionsisomere: unterschiedliche funktionelle Gruppen
+└─ Stereoisomere: Atome mit den gleichen Partnern verbunden, aber andere räumliche Anordnung (Ausblick Q-Phase, z. B. cis-trans-Isomerie)
+
+Beispiele mit C₄H₁₀O (Konstitutionsisomere):
+• Gerüstisomere: Butan-1-ol ↔ 2-Methylpropan-1-ol (unverzweigt bzw. verzweigt)
+• Stellungsisomere: Butan-1-ol ↔ Butan-2-ol (OH-Gruppe an C1 bzw. C2)
+• Funktionsisomere: Butan-1-ol (Alkanol, –OH) ↔ Diethylether (Ether, –O–)
+
+Einteilung der Alkanole (Alkohole): Entscheidend ist, an wie viele C-Atome das C-Atom mit der OH-Gruppe gebunden ist: an ein C-Atom → primär, an zwei → sekundär, an drei → tertiär.`;
+$("#copyHeft").addEventListener("click",()=>{
+  const msg=$("#copyMsg");
+  if(!treeOk){msg.textContent="Löse zuerst den Stammbaum.";return;}
+  const sel=()=>{const r=document.createRange();r.selectNodeContents($("#heft"));const s=getSelection();s.removeAllRanges();s.addRange(r);msg.textContent="Text ist markiert – kopiere ihn mit Strg/Cmd + C.";};
+  try{navigator.clipboard.writeText(HEFT_TEXT).then(()=>{msg.textContent="Kopiert.";},sel);}catch(e){sel();}
+});
+
+/* ---------- 1b Abfrage: Gerüst-, Stellungs- oder Funktionsisomere? ---------- */
+M.MP={name:"1-Methoxypropan",lines:["  H   H H H","  |   | | |","H-C-O-C-C-C-H","  |   | | |","  H   H H H"]};
+const NM={A:"Butan-1-ol",B:"Butan-2-ol",C:"2-Methylpropan-1-ol",D:"2-Methylpropan-2-ol",F:"Diethylether",MP:"1-Methoxypropan"};
+const KONST=["Gerüstisomere","Stellungsisomere","Funktionsisomere"];
+const PAIRS=[
+  {a:"A",b:"B",c:1,w:"Das Kohlenstoffgerüst ist bei beiden unverzweigt, und beide haben eine OH-Gruppe. Sie ist nur an ein anderes C-Atom gebunden."},
+  {a:"A",b:"C",c:0,w:"Beide haben die OH-Gruppe am ersten C-Atom. Unterschiedlich ist das Kohlenstoffgerüst: unverzweigt bzw. verzweigt."},
+  {a:"A",b:"F",c:2,w:"Butan-1-ol hat eine OH-Gruppe (Alkanol), Diethylether eine Ethergruppe –O–. Das sind unterschiedliche funktionelle Gruppen."},
+  {a:"C",b:"D",c:1,w:"Beide haben dasselbe verzweigte Gerüst und eine OH-Gruppe. Bei 2-Methylpropan-1-ol ist sie an C1 gebunden, bei 2-Methylpropan-2-ol an C2."},
+  {a:"D",b:"MP",c:2,w:"2-Methylpropan-2-ol ist ein Alkanol (–OH), 1-Methoxypropan ein Ether (–O–). Die funktionellen Gruppen unterscheiden sich."}
+];
+const iq=$("#isoQuiz");
+iq.append(el("h3",{},"Abfrage: Welche Konstitutionsisomerie liegt vor?"),el("p",{class:"hint"},"Alle Paare haben die Summenformel C₄H₁₀O und sind Konstitutionsisomere. Entscheide, ob es Gerüst-, Stellungs- oder Funktionsisomere sind."));
+const qgrid=el("div",{class:"qgrid"});iq.append(qgrid);
+function quizItem(i,head,body,opts,c,w){
+  const box=el("div",{class:"qitem"});box.append(el("p",{},`<b>${i}.</b> ${head}`));if(body)box.append(body);
+  const row=el("div",{class:"row"});const f=el("div",{class:"fb"});
+  opts.forEach((a,j)=>row.append(el("button",{class:"choice",onclick:e=>{
+    if(row.dataset.solved)return;
+    if(j===c){e.currentTarget.classList.add("right");row.dataset.solved=1;f.className="fb ok";f.textContent="Richtig.";isoRight++;checkS1();}
+    else{e.currentTarget.classList.add("wrong");f.className="fb bad";f.textContent=w;}
+  }},a)));
+  box.append(row,f);qgrid.append(box);
+}
+PAIRS.forEach((p,i)=>quizItem(i+1,"Welche Isomerie liegt vor?",
+  el("div",{class:"pair"},`<figure>${structSVG(M[p.a].lines)}<figcaption>${NM[p.a]}</figcaption></figure><span class="op">↔</span><figure>${structSVG(M[p.b].lines)}<figcaption>${NM[p.b]}</figcaption></figure>`),
+  KONST,p.c,p.w));
+quizItem(6,"Was gilt für <b>alle</b> Konstitutionsisomere?",null,
+  ["gleiche Summenformel, aber die Atome sind mit unterschiedlichen Partnern verbunden","gleiche Partner, aber andere räumliche Anordnung","unterschiedliche Summenformel"],0,
+  "Gleiche Partner mit anderer räumlicher Anordnung beschreibt Stereoisomere. Isomere haben immer die gleiche Summenformel.");
+
+/* ---------- 3 Versuchsalgorithmus ---------- */
+const algoCards=[["kupfer","Kupferdrahtnetzprobe"],["primsek","entweder ein primärer oder ein sekundärer Alkohol"],["sektert","entweder ein sekundärer oder ein tertiärer Alkohol"],["fehling","Fehling-Probe"],["prim","primärer Alkohol"],["sek","sekundärer Alkohol"],["tert","tertiärer Alkohol"],["aldehyd","weil im ersten Versuch ein Aldehyd entstanden ist"],["keton","weil im ersten Versuch ein Keton entstanden ist"],["kalk","Kalkwasserprobe"],["cs","weil im ersten Versuch eine Carbonsäure entstanden ist"]];
+const pool=$("#algoPool");pool.dataset.drop="1";pool.dataset.group="algo";pool.dataset.pool="1";
+$("#s3 .card").dataset.group="algo";
+$$("#s3 .slot").forEach(s=>{s.dataset.drop="1";s.dataset.group="algo";s.dataset.cap="1";s.innerHTML=`<span class="ph">${s.textContent}</span>`;});
+function fillAlgo(){pool.innerHTML="";shuffle(algoCards).forEach(([id,t])=>pool.append(el("div",{class:"chip","data-id":id,tabindex:"0"},t)));}
+fillAlgo();initDnD("algo");
+$("#resetAlgo").addEventListener("click",()=>{$$("#s3 .slot").forEach(s=>{s.classList.remove("ok","no");[...s.querySelectorAll("[data-id]")].forEach(c=>c.remove());});fillAlgo();fb("fbAlgo");});
+$("#checkAlgo").addEventListener("click",()=>{
+  let right=0,empty=0;const slots=$$("#s3 .slot");
+  slots.forEach(s=>{const c=s.querySelector("[data-id]");s.classList.remove("ok","no");if(!c){empty++;return;}
+    const ok=c.dataset.id===s.dataset.ok;s.classList.add(ok?"ok":"no");c.classList.toggle("ok",ok);c.classList.toggle("no",!ok);if(ok)right++;});
+  if(right===slots.length){fb("fbAlgo","ok","Perfekt. Mit nur zwei Versuchen kannst du jeden der drei Alkoholtypen eindeutig bestimmen.");markDone(3);}
+  else fb("fbAlgo","bad",`${right} von ${slots.length} Feldern stimmen.${empty?` ${empty} Felder sind noch leer.`:""} Tipp: Tertiäre Alkohole lassen sich nicht oxidieren – sie fallen schon beim ersten Versuch heraus. Die Fehling-Probe weist Aldehyde nach.`);
+});
+
+/* ---------- 4 Experimentierbox ---------- */
+const st='stroke="var(--ink)" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"';
+const bottle=(liq,lab)=>`<path d="M19 6h10v8l5 6v22a3 3 0 0 1-3 3H17a3 3 0 0 1-3-3V20l5-6z" ${st}/><path d="M15 26h18v16a2 2 0 0 1-2 2H17a2 2 0 0 1-2-2z" fill="${liq}" opacity=".85"/><rect x="16" y="20" width="16" height="7" fill="var(--surface)" stroke="var(--ink)" stroke-width="1"/><text x="24" y="25.6" text-anchor="middle" font-size="5.5" font-family="monospace" fill="var(--ink)">${lab}</text>`;
+const ICON={
+  brille:`<path d="M6 22h36" ${st}/><rect x="7" y="18" width="15" height="12" rx="5" fill="var(--fehling-soft)" stroke="var(--ink)" stroke-width="2"/><rect x="26" y="18" width="15" height="12" rx="5" fill="var(--fehling-soft)" stroke="var(--ink)" stroke-width="2"/><path d="M22 24h4" ${st}/>`,
+  brenner:`<path class="flame" d="M24 6c5 6 5 11 0 15-5-4-5-9 0-15z" fill="var(--fehling)" opacity=".8"/><path d="M21 22h6v16h-6z" ${st}/><path d="M12 42h24l-3-4H15z" ${st}/><path d="M27 32h7" ${st}/>`,
+  netz:`<rect x="8" y="12" width="32" height="24" fill="var(--copper)" opacity=".35"/><path d="M8 12h32v24H8zM8 18h32M8 24h32M8 30h32M14 12v24M20 12v24M26 12v24M32 12v24" stroke="var(--copper)" stroke-width="1.6" fill="none"/>`,
+  zange:`<path d="M8 40L32 10M16 40L30 10M32 10l6-4M30 10l2-5" ${st}/><circle cx="22" cy="27" r="2" fill="var(--ink)"/>`,
+  rg:`<path d="M14 6v32a4 4 0 0 0 8 0V6M26 6v32a4 4 0 0 0 8 0V6M12 6h12M24 6h12" ${st}/>`,
+  staender:`<rect x="6" y="20" width="36" height="6" ${st}/><path d="M9 26v16M39 26v16M6 42h36" ${st}/><path d="M14 10v22M20 10v22M28 10v22" ${st}/>`,
+  f1:bottle("var(--fehling)","F I"),
+  f2:bottle("var(--surface2)","F II"),
+  wb:`<path d="M10 10v30a3 3 0 0 0 3 3h22a3 3 0 0 0 3-3V10" ${st}/><path d="M10 24h28v16a3 3 0 0 1-3 3H13a3 3 0 0 1-3-3z" fill="var(--fehling)" opacity=".3"/><path d="M18 18c-2-3 2-5 0-8M26 18c-2-3 2-5 0-8M34 18c-2-3 2-5 0-8" stroke="var(--brick)" stroke-width="1.6" fill="none"/>`,
+  pip:`<path d="M24 8v28l-2 6M24 36l2 6" ${st}/><ellipse cx="24" cy="10" rx="5" ry="6" fill="var(--bad)" opacity=".7"/>`,
+  alk:`<path d="M19 4v34a5 5 0 0 0 10 0V4M17 4h14" ${st}/><path d="M19.5 24h9v14a4.5 4.5 0 0 1-9 0z" fill="var(--copper)" opacity=".4"/><text x="24" y="20" text-anchor="middle" font-size="8" font-family="monospace" fill="var(--ink)">?</text>`,
+  mg:`<path d="M6 32l8-12 8 12 8-12 8 12 6-8" stroke="var(--muted)" stroke-width="3" fill="none" stroke-linejoin="round"/>`,
+  kalk:bottle("var(--surface2)","Ca(OH)₂"),
+  ui:`<rect x="10" y="8" width="10" height="34" ${st}/><rect x="10" y="30" width="10" height="12" fill="var(--ok)" opacity=".6"/><rect x="26" y="20" width="12" height="22" ${st}/><path d="M26 24h12M26 28h12M26 32h12M26 36h12" stroke="var(--brick)" stroke-width="2"/>`,
+  glimm:`<path d="M10 40L36 12" stroke="var(--copper)" stroke-width="4" stroke-linecap="round"/><circle cx="37" cy="11" r="4" fill="var(--brick)"/>`,
+  waage:`<rect x="8" y="30" width="32" height="12" rx="2" ${st}/><path d="M14 26h20" stroke="var(--ink)" stroke-width="3"/><rect x="16" y="34" width="16" height="5" fill="var(--ok-soft)" stroke="var(--ink)" stroke-width="1"/>`,
+  brom:bottle("var(--brick)","Br₂")
+};
+/* [id, Name, Box 1 Kupfer, Box 2 Fehling, Grund]  1 = nötig, 0.5 = erlaubt, 0 = falsch */
+const ITEMS=[
+  ["brille","Schutzbrille",1,1],["brenner","Gasbrenner",1,0.5],["netz","Kupferdrahtnetz",1,0],["zange","Tiegelzange",1,0],
+  ["rg","Reagenzgläser",1,1],["staender","Reagenzglas­ständer",1,1],["f1","Fehling I",0,1],["f2","Fehling II",0,1],
+  ["wb","Becherglas mit heißem Wasser",0,1],["pip","Pipetten",1,1],["alk","Probe: unbekannter Alkohol",1,0.5],
+  ["mg","Magnesium­band",0,0,"Magnesium brauchst du bei keinem der beiden Versuche."],
+  ["kalk","Kalkwasser",0,0,"Kalkwasser weist Kohlenstoffdioxid nach, nicht Aldehyde."],
+  ["ui","Universal­indikator",0,0,"Der pH-Wert spielt hier keine Rolle."],
+  ["glimm","Glimmspan",0,0,"Die Glimmspanprobe weist Sauerstoff nach."],
+  ["waage","Waage",0,0,"Du musst nichts abwiegen."],
+  ["brom","Bromwasser",0,0,"Bromwasser weist C=C-Doppelbindungen nach."]
+];
+const shelf=$("#shelf"),boxes=[$("#box1"),$("#box2")];
+shelf.dataset.drop="1";shelf.dataset.group="box";shelf.dataset.pool="1";shelf.dataset.copy="1";
+boxes.forEach(b=>{b.dataset.drop="1";b.dataset.group="box";});
+$("#s4").dataset.group="box";
+shuffle(ITEMS).forEach(([id,t])=>shelf.append(el("div",{class:"item","data-id":id,tabindex:"0"},`<svg viewBox="0 0 48 48" aria-hidden="true">${ICON[id]}</svg><span>${t}</span>`)));
+initDnD("box");
+$("#resetBox").addEventListener("click",()=>{boxes.forEach(b=>$$("[data-id]",b).forEach(x=>x.remove()));$$("#shelf [data-id]").forEach(x=>x.classList.remove("ok","no","picked"));fb("fbBox");});
+const BOXNAME=["Box 1 (Kupferdrahtnetzprobe)","Box 2 (Fehling-Probe)"];
+const HINT=["Denk an Sicherheit, Erhitzen, Festhalten, Gefäße und die Probe.","Denk an Sicherheit, Gefäße, Dosieren, Erhitzen und beide Fehling-Lösungen."];
+$("#checkBox").addEventListener("click",()=>{
+  const msgs=[];let allOk=true;
+  boxes.forEach((b,bi)=>{
+    const ids=$$("[data-id]",b).map(x=>x.dataset.id);
+    $$("[data-id]",b).forEach(x=>{const it=ITEMS.find(i=>i[0]===x.dataset.id);const need=it[2+bi];x.classList.remove("ok","no");x.classList.add(need?"ok":"no");
+      if(!need){allOk=false;const name=it[1].replace("­","");
+        msgs.push(`<b>${BOXNAME[bi]} – ${name}:</b> `+(it[4]||(bi===0?"gehört zur Fehling-Probe, nicht zur Kupferdrahtnetzprobe.":"gehört zur Kupferdrahtnetzprobe, nicht zur Fehling-Probe.")));}});
+    const missing=ITEMS.filter(i=>i[2+bi]===1&&!ids.includes(i[0]));
+    if(missing.length){allOk=false;msgs.push(`<b>${BOXNAME[bi]}:</b> Es fehlen noch ${missing.length} Dinge. ${HINT[bi]}`);}
+  });
+  if(allOk){fb("fbBox","ok","Beide Boxen sind vollständig. Schutzbrille, Reagenzgläser, Ständer und Pipetten brauchst du bei beiden Versuchen.");markDone(4);}
+  else fb("fbBox","bad",msgs.join("<br>"));
+});
+})();
+</script>
+<script>
+(function(){
+"use strict";
+const {$,$$,el,shuffle,fb,store,markDone}=window.C4;
+
+/* ---------- 5 Experiment: Weg wählen ---------- */
+let mode=null; // "prak" | "virt"
+function setMode(m){
+  mode=m;store.set("mode",m);
+  $("#pathPrak").classList.toggle("on",m==="prak");$("#pathVirt").classList.toggle("on",m==="virt");
+  $("#pathPrak").setAttribute("aria-pressed",m==="prak");$("#pathVirt").setAttribute("aria-pressed",m==="virt");
+  $("#prakBox").hidden=m!=="prak";$("#virtBox").hidden=m!=="virt";
+  updateObsTask();
+}
+$("#pathPrak").addEventListener("click",()=>setMode("prak"));
+$("#pathVirt").addEventListener("click",()=>setMode("virt"));
+
+/* ---------- Virtuelles Labor ---------- */
+const ALC={prim:["Butan-1-ol","2-Methylpropan-1-ol"],sek:["Butan-2-ol"],tert:["2-Methylpropan-2-ol"]};
+const probeCls=shuffle(["prim","sek","tert"]);
+const PROBES=["A","B","C"].map((n,i)=>({n,cls:probeCls[i],alc:ALC[probeCls[i]][Math.floor(Math.random()*ALC[probeCls[i]].length)]}));
+let cur=null,vs={};
+const MESH={cu:"var(--copper)",ox:"var(--oxide)",shiny:"var(--copper)"};
+$("#scene").innerHTML=`<svg viewBox="0 0 360 250" role="img" aria-label="Virtuelles Labor">
+  <rect x="0" y="222" width="360" height="28" fill="var(--line)"/>
+  <g id="burner"><path class="flame" d="M70 92c16 22 16 44 0 58-16-14-16-36 0-58z" fill="var(--fehling)" opacity=".75"/><path class="flame" d="M70 116c7 10 7 22 0 30-7-8-7-20 0-30z" fill="var(--surface)" opacity=".8"/>
+    <rect x="62" y="150" width="16" height="58" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/><path d="M40 222h60l-6-14H46z" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/></g>
+  <g id="sample"><path d="M182 104v96a12 12 0 0 0 24 0v-96" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/><path d="M184 168h20v32a10 10 0 0 1-20 0z" fill="var(--copper)" opacity=".25"/>
+    <text id="sampleLbl" x="194" y="236" text-anchor="middle" font-family="monospace" font-size="12" fill="var(--ink)">Probe ?</text>
+    <g id="smoke" opacity="0"><circle class="smoke" cx="190" cy="92" r="7" fill="var(--muted)" opacity=".5"/><circle class="smoke d2" cx="200" cy="88" r="8" fill="var(--muted)" opacity=".5"/><circle class="smoke d3" cx="194" cy="84" r="6" fill="var(--muted)" opacity=".5"/></g></g>
+  <g id="bath" opacity="0"><path d="M256 130v86a6 6 0 0 0 6 6h68a6 6 0 0 0 6-6v-86" fill="none" stroke="var(--ink)" stroke-width="2"/><path d="M257 160h78v56a6 6 0 0 1-6 6h-66a6 6 0 0 1-6-6z" fill="var(--fehling)" opacity=".15"/>
+    <path d="M276 150c-3-5 3-8 0-13M296 150c-3-5 3-8 0-13M316 150c-3-5 3-8 0-13" stroke="var(--brick)" stroke-width="1.6" fill="none"/></g>
+  <g id="fehTube"><path d="M284 104v96a12 12 0 0 0 24 0v-96" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/>
+    <path id="fehLiq" class="liq" d="M286 150h20v50a10 10 0 0 1-20 0z" fill="var(--surface)"/><path id="fehPpt" class="liq" d="M286 196h20v4a10 10 0 0 1-20 0z" fill="var(--surface)" opacity="0"/>
+    <text x="296" y="236" text-anchor="middle" font-family="monospace" font-size="12" fill="var(--ink)">Fehling</text></g>
+  <g id="meshG" style="transition:transform 1s ease">
+    <path d="M150 40l-40 0" stroke="var(--muted)" stroke-width="4" stroke-linecap="round"/>
+    <rect id="mesh" class="mesh-shape" x="104" y="32" width="12" height="30" fill="var(--copper)"/>
+    <path d="M104 37h12M104 42h12M104 47h12M104 52h12M104 57h12M110 32v30" stroke="var(--surface)" stroke-width=".8" opacity=".6"/>
+    <path id="shine" d="M106 34l4 26" stroke="#fff6e8" stroke-width="2" opacity="0"/></g>
+</svg>`;
+const meshAt={start:"translate(0px,0px)",flame:"translate(-40px,78px)",tube:"translate(80px,100px)"};
+function setMesh(pos,color,shine){const g=$("#meshG");g.style.transform=meshAt[pos];if(color)$("#mesh").setAttribute("fill",color);$("#shine").setAttribute("opacity",shine?".9":"0");}
+const STEPS=[
+  {t:"Kupfernetz in der Brennerflamme glühen",run(){setMesh("flame");setTimeout(()=>{setMesh("flame",MESH.ox);log("Das Kupfernetz glüht und überzieht sich mit einer <b>schwarzen</b> Schicht.");},900);}},
+  {t:"Heißes Netz in die Probe tauchen",need:[0],run(){setMesh("tube");setTimeout(()=>{
+      if(cur.cls==="tert"){log("Das Netz bleibt <b>schwarz</b>. Kein neuer Geruch.");showResult();}
+      else{setMesh("tube",MESH.shiny,true);$("#smoke").setAttribute("opacity","1");log(`Das Netz wird wieder <b>kupferrot glänzend</b>. Es steigen Dämpfe auf, es riecht ${cur.cls==="prim"?"<b>stechend</b>":"<b>fruchtig, nach Lösungsmittel</b>"}.`);}
+    },1000);}},
+  {t:"Fehling I und Fehling II mischen",run(){$("#fehLiq").setAttribute("fill","var(--fehling)");log("Es entsteht eine <b>tiefblaue</b> Lösung.");}},
+  {t:"Produktlösung zugeben und im Wasserbad erhitzen",need:[1,2],run(){
+      if(cur.cls==="tert"){log("Die Kupferprobe war negativ. Es ist kein Oxidationsprodukt entstanden, das du mit Fehling testen könntest.");vs[3]=false;paintSteps();return;}
+      $("#bath").setAttribute("opacity","1");
+      setTimeout(()=>{if(cur.cls==="prim"){$("#fehLiq").setAttribute("fill","var(--brick)");$("#fehPpt").setAttribute("fill","var(--brick)");$("#fehPpt").setAttribute("opacity","1");log("Es bildet sich ein <b>ziegelroter Niederschlag</b>.");}
+        else log("Die Lösung bleibt <b>blau</b>. Kein Niederschlag.");showResult();},1500);}}
+];
+function log(h){$("#vlog").innerHTML=h;}
+function paintSteps(){$$("#vsteps .stepbtn").forEach((b,i)=>{b.classList.toggle("done",!!vs[i]);b.disabled=!cur;});}
+const vstepsEl=$("#vsteps");
+STEPS.forEach((s,i)=>vstepsEl.append(el("button",{class:"stepbtn",onclick:()=>{
+  if(!cur){log("Wähle zuerst eine Probe.");return;}
+  const miss=(s.need||[]).filter(n=>!vs[n]);
+  if(miss.length){log(`Erst Schritt ${miss.map(n=>n+1).join(" und ")} durchführen.`);return;}
+  vs[i]=true;paintSteps();s.run();
+}},`<span class="n">${i+1}</span><span>${s.t}</span>`)));
+function resetScene(){vs={};setMesh("start","var(--copper)",false);$("#smoke").setAttribute("opacity","0");$("#bath").setAttribute("opacity","0");$("#fehLiq").setAttribute("fill","var(--surface)");$("#fehPpt").setAttribute("opacity","0");$("#vresult").hidden=true;fb("fbV");$("#vclass").value="";paintSteps();}
+PROBES.forEach(p=>$("#probes").append(el("button",{class:"probe",onclick:e=>{
+  cur=p;$$(".probe").forEach(b=>b.classList.remove("on"));e.currentTarget.classList.add("on");
+  $("#sampleLbl").textContent="Probe "+p.n;$("#vprobeName").textContent=p.n;resetScene();log(`Probe ${p.n} steht bereit. Starte mit Schritt 1.`);updateObsTask();resetObs();
+}},"Probe "+p.n)));
+function showResult(){$("#vresult").hidden=false;}
+const solvedProbes=new Set();
+$("#vcheck").addEventListener("click",()=>{
+  const v=$("#vclass").value;if(!v){fb("fbV","bad","Wähle eine Alkoholklasse.");return;}
+  if(v===cur.cls){
+    const extra=cur.cls==="prim"?`Bei C₄H₁₀O sind <b>zwei</b> Alkohole primär: Butan-1-ol und 2-Methylpropan-1-ol. Mit diesen beiden Tests kannst du sie nicht unterscheiden. (In Probe ${cur.n} war ${cur.alc}.)`:cur.cls==="sek"?"Bei C₄H₁₀O gibt es nur einen sekundären Alkohol: <b>Butan-2-ol</b>.":"Bei C₄H₁₀O gibt es nur einen tertiären Alkohol: <b>2-Methylpropan-2-ol</b>.";
+    fb("fbV","ok","Richtig! "+extra);solvedProbes.add(cur.n);if(solvedProbes.size===3)markDone(5);
+  }else fb("fbV","bad","Das passt nicht zu deinen Beobachtungen. Nutze deinen Versuchsalgorithmus aus Station 3.");
+});
+
+/* ---------- 6 Beobachtungen ---------- */
+const meshImg=(c,shine)=>`<svg viewBox="0 0 140 90"><rect x="35" y="12" width="70" height="66" rx="3" fill="${c}"/><path d="M35 23h70M35 34h70M35 45h70M35 56h70M35 67h70M47 12v66M59 12v66M71 12v66M83 12v66M95 12v66" stroke="var(--surface)" stroke-width="1" opacity=".35"/>${shine?'<path d="M44 16l40 58M60 16l30 44" stroke="#fff6e8" stroke-width="3" opacity=".8"/>':""}</svg>`;
+const nose=smell=>`<svg viewBox="0 0 140 90"><path d="M30 20c10 10 14 30 6 44 6 6 18 4 22-2" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/>${smell?'<path d="M70 70c-6-8 6-12 0-20s6-12 0-20M90 72c-6-8 6-12 0-20s6-12 0-20M110 70c-6-8 6-12 0-20s6-12 0-20" stroke="var(--muted)" stroke-width="3" fill="none" stroke-linecap="round"/>':'<circle cx="95" cy="45" r="22" fill="none" stroke="var(--muted)" stroke-width="3"/><path d="M80 60l30-30" stroke="var(--muted)" stroke-width="3"/>'}</svg>`;
+const tube=(liq,ppt)=>`<svg viewBox="0 0 140 90"><path d="M58 4v68a12 12 0 0 0 24 0V4" fill="none" stroke="var(--ink)" stroke-width="2.5"/>${liq?`<path d="M60 34h20v38a10 10 0 0 1-20 0z" fill="${liq}"/>`:'<path d="M50 40h40" stroke="var(--muted)" stroke-width="3" stroke-dasharray="6 4"/>'}${ppt?'<path d="M60 64h20v8a10 10 0 0 1-20 0z" fill="var(--brick)"/>':""}</svg>`;
+const OBS=[
+  {k:"g1",q:"Kupfernetz nach dem Glühen in der Flamme",opts:[["black","schwarz",meshImg("var(--oxide)")],["shiny","kupferrot glänzend",meshImg("var(--copper)",1)]]},
+  {k:"g2",q:"Kupfernetz nach dem Eintauchen in den Alkohol",opts:[["black","bleibt schwarz",meshImg("var(--oxide)")],["shiny","wird kupferrot glänzend",meshImg("var(--copper)",1)]]},
+  {k:"g3",q:"Geruch nach dem Eintauchen",opts:[["smell","neuer, stechender oder fruchtiger Geruch (Dämpfe)",nose(1)],["none","kein neuer Geruch",nose(0)]]},
+  {k:"g4",q:"Fehling-Probe nach dem Erhitzen",opts:[["red","ziegelroter Niederschlag",tube("var(--brick)",1)],["blue","bleibt tiefblau",tube("var(--fehling)")],["skip","nicht durchgeführt",tube(null)]]}
+];
+const obsSel={};
+const ow=$("#obsWrap");
+OBS.forEach(g=>{
+  const grp=el("div",{class:"obsgroup"});grp.append(el("h3",{},g.q));
+  const row=el("div",{class:"obs",role:"radiogroup","aria-label":g.q});
+  g.opts.forEach(([v,t,img])=>row.append(el("button",{class:"ocard","data-g":g.k,"data-v":v,"aria-pressed":"false",onclick:e=>{
+    obsSel[g.k]=v;$$(`.ocard[data-g="${g.k}"]`).forEach(c=>{c.classList.toggle("on",c.dataset.v===v);c.setAttribute("aria-pressed",c.dataset.v===v);c.classList.remove("ok","no");});
+  }},img+`<span>${t}</span>`)));
+  grp.append(row);ow.append(grp);
+});
+function resetObs(){for(const k in obsSel)delete obsSel[k];$$(".ocard").forEach(c=>{c.classList.remove("on","ok","no");c.setAttribute("aria-pressed","false");});fb("fbObs");}
+$("#obsReset").addEventListener("click",resetObs);
+function updateObsTask(){
+  const t=$("#obsTask");
+  if(mode==="virt")t.innerHTML=cur?`Halte fest, was du bei <b>Probe ${cur.n}</b> im virtuellen Labor beobachtet hast. Wähle pro Zeile genau ein Bild.`:"Führe zuerst im virtuellen Labor (Station 5) die Versuche mit einer Probe durch.";
+  else t.innerHTML="Klicke an, was du bei deinem Experiment beobachtet hast. Wähle pro Zeile genau ein Bild.";
+}
+const expectFor=c=>({g1:"black",g2:c==="tert"?"black":"shiny",g3:c==="tert"?"none":"smell",g4:c==="prim"?"red":c==="sek"?"blue":"skip"});
+const deutung={
+  prim:"Das Kupferoxid hat den Alkohol oxidiert und ist dabei selbst zu Kupfer reduziert worden. Das entstandene Produkt reagiert mit Fehling: Es ist ein <b>Aldehyd</b>. Dein Alkohol ist also <b>primär</b> (Butan-1-ol oder 2-Methylpropan-1-ol).",
+  sek:"Das Kupferoxid hat den Alkohol oxidiert. Das Produkt reagiert nicht mit Fehling: Es ist ein <b>Keton</b>. Dein Alkohol ist also <b>sekundär</b> (Butan-2-ol).",
+  tert:"Das Kupferoxid reagiert nicht mit dem Alkohol. Dein Alkohol lässt sich nicht oxidieren, er ist <b>tertiär</b> (2-Methylpropan-2-ol)."
+};
+$("#obsEval").addEventListener("click",()=>{
+  const miss=OBS.filter(g=>!obsSel[g.k]);
+  if(miss.length){fb("fbObs","bad","Wähle noch ein Bild bei: "+miss.map(g=>g.q).join(", ")+".");return;}
+  if(mode==="virt"){
+    if(!cur){fb("fbObs","bad","Wähle in Station 5 zuerst eine Probe und führe die Versuche durch.");return;}
+    const ex=expectFor(cur.cls);let wrong=0;
+    $$(".ocard.on").forEach(c=>{const ok=ex[c.dataset.g]===c.dataset.v;c.classList.add(ok?"ok":"no");if(!ok)wrong++;});
+    if(wrong)fb("fbObs","bad",`${wrong} Beobachtung${wrong>1?"en stimmen":" stimmt"} nicht mit dem virtuellen Labor überein. Schau dir die Animation noch einmal an.`);
+    else{fb("fbObs","ok","Genau so war es. <b>Deutung:</b> "+deutung[cur.cls]);markDone(6);}
+    return;
+  }
+  const s=obsSel;
+  if(s.g1!=="black"){fb("fbObs","bad","Beim Glühen reagiert Kupfer mit dem Sauerstoff der Luft zu schwarzem Kupferoxid (CuO). Prüfe deine erste Beobachtung.");return;}
+  if(s.g2==="black"&&s.g3==="smell"){fb("fbObs","bad","Das Netz bleibt schwarz, aber es riecht neu? Das passt nicht zusammen. Wiederhole den Versuch, eventuell war das Netz nicht heiß genug.");return;}
+  if(s.g2==="black"){fb("fbObs","ok",(s.g4!=="skip"?"Die Fehling-Probe ist hier eigentlich nicht nötig. ":"")+"<b>Deutung:</b> "+deutung.tert);markDone(6);return;}
+  if(s.g4==="skip"){fb("fbObs","info","Das Kupfer glänzt wieder: Dein Alkohol ist primär oder sekundär. Führe jetzt die Fehling-Probe durch, um zu entscheiden.");return;}
+  fb("fbObs","ok",(s.g3==="none"?"Der Geruch kann schwach sein, achte beim nächsten Mal darauf. ":"")+"<b>Deutung:</b> "+deutung[s.g4==="red"?"prim":"sek"]);markDone(6);
+});
+
+/* ---------- Reaktions-Baukasten (7 und 8): Substituent anklicken → ersetzen → Produkt erscheint ---------- */
+const BO={H:1,OH:1,dO:2,Om:1,none:0};
+const OPT=[["H","–H","H-Atom"],["OH","–OH","OH-Gruppe"],["dO","=O","O mit Doppel­bindung"],["Om","–O⁻","O-Atom mit Ladung"],["none","∅","fällt weg"]];
+const OPTL=Object.fromEntries(OPT.map(o=>[o[0],o[1]]));
+const ATOMS={H:{H:1},OH:{O:1,H:1},dO:{O:1},Om:{O:1},none:{}};
+const POSN={t:"oben",r:"rechts",b:"unten"};
+const sameBag=(a,b)=>a.length===b.length&&a.slice().sort().join()===b.slice().sort().join();
+
+function molSVG(cfg,state,mode){
+  const cx=cfg.cx,cy=105,pos={t:[cx,34],r:[cx+82,cy],b:[cx,176]};
+  let s=`<svg class="rxmol" viewBox="0 0 330 212" role="img" aria-label="${mode==="e"?"Edukt":"Produkt"}">`;
+  s+=`<line x1="${cx-15}" y1="${cy}" x2="${cx-42}" y2="${cy}"/><text class="grp" x="${cx-46}" y="${cy}" text-anchor="end">${cfg.left}</text>`;
+  ["t","r","b"].forEach(p=>{
+    const fixed=cfg.fixed&&cfg.fixed[p];
+    if(!fixed&&!(p in cfg.subs))return;
+    const kind=fixed?"fix":(mode==="e"?cfg.subs[p]:state[p]);
+    const changed=!fixed&&state[p]!==cfg.subs[p];
+    const [px,py]=pos[p];const dx=px-cx,dy=py-cy,L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L;
+    const cls=fixed?"fixed":mode==="e"?("sub"+(changed?" chg":"")):(changed?"new":"");
+    let g=`<g class="${cls}" data-p="${p}"${mode==="e"?` tabindex="0" role="button" aria-label="${fixed?fixed:OPTL[kind]} ${POSN[p]}${fixed?"":" ersetzen"}"`:""}>`;
+    if(kind==="none"){
+      if(mode==="p")g+=`<circle class="gone" cx="${px}" cy="${py}" r="11"/>`;
+      s+=g+"</g>";return;
+    }
+    const w=kind==="OH"?60:kind==="fix"?(fixed.length*11+16):44, hx=px-22;
+    if(mode==="e"&&!fixed)g+=`<rect class="hit" x="${hx}" y="${py-22}" width="${w}" height="44" rx="10"/>`;
+    if(mode==="p"&&changed)g+=`<rect class="newbg" x="${hx}" y="${py-22}" width="${w}" height="44" rx="10"/>`;
+    const x1=cx+ux*15,y1=cy+uy*15,x2=px-ux*14,y2=py-uy*14;
+    if(kind==="dO"){const nx=-uy*3.2,ny=ux*3.2;g+=`<line x1="${x1+nx}" y1="${y1+ny}" x2="${x2+nx}" y2="${y2+ny}"/><line x1="${x1-nx}" y1="${y1-ny}" x2="${x2-nx}" y2="${y2-ny}"/>`;}
+    else g+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`;
+    if(kind==="fix")g+=`<text class="grp" x="${px-7}" y="${py}" text-anchor="start">${fixed}</text>`;
+    else if(kind==="H")g+=`<text x="${px}" y="${py}" text-anchor="middle">H</text>`;
+    else{
+      g+=`<text class="o" x="${px}" y="${py}" text-anchor="middle">O</text>`;
+      if(kind==="OH")g+=`<line x1="${px+9}" y1="${py}" x2="${px+20}" y2="${py}"/><text x="${px+28}" y="${py}" text-anchor="middle">H</text>`;
+      if(kind==="Om")g+=`<text class="o" x="${px+12}" y="${py-12}" text-anchor="middle" style="font-size:17px;font-weight:700">−</text>`;
+    }
+    s+=g+"</g>";
+  });
+  s+=`<text class="cstar" x="${cx}" y="${cy}" text-anchor="middle">C</text></svg>`;
+  return s.replace(/<text /g,'<text dominant-baseline="central" ');
+}
+
+function buildRx(host,cfg,onSolved){
+  host.innerHTML="";host.classList.add("rxhost");
+  const state=Object.assign({},cfg.subs);
+  let touched=false;
+  const mkSel=(opts,label)=>{const s=el("select",{"aria-label":label});opts.forEach(([v,t])=>s.append(el("option",{value:v},t)));s.addEventListener("change",()=>s.classList.remove("ok","no"));return s;};
+  const eq=el("div",{class:"eq2"});
+  const eCard=el("div",{class:"rxcard"},`<div class="who">Edukt · ${cfg.eduktName}</div><div class="molslot"></div><p class="hint" style="font-size:.85rem">Klicke auf einen Substituenten am orangen C-Atom.</p>`);
+  eq.append(eCard);
+  let leftSel=null;
+  const sideRow=(col,node)=>{const r=el("div",{class:"sp"});r.append(el("span",{class:"op"},"+"),node);col.append(r);};
+  const leftCol=el("div",{class:"side"});
+  if(cfg.leftFixed)cfg.leftFixed.split(" + ").forEach(t=>sideRow(leftCol,el("span",{class:"inorg"},t)));
+  if(cfg.leftOpts){leftSel=mkSel([["","…"],...cfg.leftOpts.map(o=>[o,o])],"Reaktionspartner");sideRow(leftCol,leftSel);}
+  if(leftCol.children.length)eq.append(leftCol);
+  eq.append(el("span",{class:"op arrow2"},"→"));
+  const pCard=el("div",{class:"rxcard prod"},`<div class="who">Produkt</div><div class="molslot"></div><div class="valence"></div><div class="lost hint" style="font-size:.85rem"></div>`);
+  let nameSel=null;
+  if(cfg.names){nameSel=mkSel([["","Name wählen …"],...cfg.names.map(n=>[n,n])],"Name des Produkts");pCard.append(nameSel);}
+  eq.append(pCard);
+  const rightSels=[];
+  const rightCol=el("div",{class:"side"});
+  (cfg.rightSlots||[]).forEach(rs=>{if(rs.fixed)sideRow(rightCol,el("span",{class:"inorg"},rs.fixed));else{const s=mkSel([["","…"],...rs.opts.map(o=>[o,o])],"Nebenprodukt");rightSels.push(s);sideRow(rightCol,s);}});
+  if(rightCol.children.length)eq.append(rightCol);
+  host.append(eq);
+  const pop=el("div",{class:"pop",hidden:"",role:"dialog","aria-label":"Substituent ersetzen"});host.append(pop);
+  const extra=cfg.extra?cfg.extra(host):null;
+  const f=el("div",{class:"fb"});
+  const eSlot=eCard.querySelector(".molslot"),pSlot=pCard.querySelector(".molslot");
+
+  function render(){
+    eSlot.innerHTML=molSVG(cfg,state,"e");
+    if(!touched){pSlot.innerHTML=`<div class="pph">Das Produkt erscheint hier, sobald du im Edukt einen Substituenten ersetzt.</div>`;pCard.querySelector(".valence").innerHTML="";pCard.querySelector(".lost").innerHTML="";return;}
+    pCard.classList.add("shown");
+    pSlot.innerHTML=molSVG(cfg,state,"p");
+    const v=1+["t","r","b"].reduce((a,p)=>a+(cfg.fixed&&cfg.fixed[p]?1:(p in cfg.subs?BO[state[p]]:0)),0);
+    const va=pCard.querySelector(".valence");va.className="valence "+(v===4?"ok":"bad");
+    va.innerHTML=`Bindungen am orangen C-Atom: <b>${v}</b> von 4${v===4?" ✓":v>4?" – zu viele":" – zu wenige"}`;
+    const lost={O:0,H:0},gain={O:0,H:0};
+    Object.keys(cfg.subs).forEach(p=>{["O","H"].forEach(a=>{const d=(ATOMS[cfg.subs[p]][a]||0)-(ATOMS[state[p]][a]||0);if(d>0)lost[a]+=d;else gain[a]-=d;});});
+    const fmt=o=>["O","H"].filter(a=>o[a]).map(a=>`${o[a]} ${a}`).join(" + ");
+    const parts=[];if(fmt(lost))parts.push(`abgespalten: <b>${fmt(lost)}</b>`);if(fmt(gain))parts.push(`neu dazu: <b>${fmt(gain)}</b>`);
+    pCard.querySelector(".lost").innerHTML=parts.join(" · ");
+  }
+  function closePop(){pop.hidden=true;$$(".sub.open",eSlot).forEach(g=>g.classList.remove("open"));}
+  function openPop(g){
+    const p=g.dataset.p;
+    if(g.classList.contains("fixed")){f.className="fb info";f.innerHTML="Das Kohlenstoffgerüst bleibt bei der Oxidation erhalten. Wähle einen anderen Substituenten.";return;}
+    closePop();g.classList.add("open");
+    pop.innerHTML=`<div>Ersetze <b class="f">${OPTL[cfg.subs[p]]}</b> (${POSN[p]}) durch …</div>`;
+    const opts=el("div",{class:"opts"});
+    OPT.forEach(([v,lab,desc])=>{const b=el("button",{class:"opt"+(state[p]===v?" cur":""),type:"button"},`<b>${lab}</b><small>${v===cfg.subs[p]?"wie im Edukt":desc}</small>`);
+      b.addEventListener("click",ev=>{ev.stopPropagation();state[p]=v;touched=true;closePop();render();f.className="fb";f.innerHTML="";
+        const ng=eSlot.querySelector(`[data-p="${p}"]`);if(ng)ng.focus({preventScroll:true});});
+      opts.append(b);});
+    pop.append(opts);pop.hidden=false;
+    const hr=host.getBoundingClientRect(),gr=g.getBoundingClientRect();
+    const left=Math.max(4,Math.min(gr.left-hr.left-20,hr.width-pop.offsetWidth-4));
+    pop.style.left=left+"px";pop.style.top=(gr.bottom-hr.top+8)+"px";
+    const first=pop.querySelector(".opt.cur")||pop.querySelector(".opt");first&&first.focus({preventScroll:true});
+  }
+  eSlot.addEventListener("click",e=>{const g=e.target.closest("[data-p]");if(g){e.stopPropagation();openPop(g);}});
+  eSlot.addEventListener("keydown",e=>{const g=e.target.closest("[data-p]");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();openPop(g);}});
+  document.addEventListener("click",e=>{if(!pop.hidden&&!pop.contains(e.target))closePop();});
+  pop.addEventListener("keydown",e=>{if(e.key==="Escape")closePop();});
+
+  const btnRow=el("div",{class:"row"});
+  if(cfg.noReaction){
+    btnRow.append(el("button",{class:"btn",onclick:()=>{
+      const changed=Object.keys(cfg.subs).some(p=>state[p]!==cfg.subs[p]);
+      if(changed){f.className="fb bad";f.innerHTML="Du hast etwas verändert. Schau auf den Bindungszähler und setze die Änderung zurück.";return;}
+      f.className="fb ok";f.innerHTML=cfg.noReaction;onSolved&&onSolved();
+    }},"Keine Oxidation möglich"));
+  }else{
+    btnRow.append(el("button",{class:"btn",onclick:()=>{
+      if(!touched){f.className="fb bad";f.innerHTML="Ersetze zuerst im Edukt die Substituenten, die sich verändern.";return;}
+      const msgs=cfg.check(state);let ok=!msgs.length;
+      if(nameSel){const nm=cfg.nameFor(state,nameSel.value);nameSel.classList.add(nm===true?"ok":"no");if(nm!==true){ok=false;msgs.push(nm);}}
+      if(leftSel){const lo=leftSel.value===cfg.leftOk;leftSel.classList.add(lo?"ok":"no");if(!lo){ok=false;msgs.push(cfg.leftHint);}}
+      if(rightSels.length){const rv=rightSels.map(s=>s.value);const ro=sameBag(rv,cfg.rightOk);rightSels.forEach(s=>s.classList.add(ro?"ok":"no"));if(!ro){ok=false;msgs.push(cfg.rightHint);}}
+      if(extra){const e=extra();if(e!==true){ok=false;msgs.push(e);}}
+      if(ok){f.className="fb ok";f.innerHTML=cfg.success;onSolved&&onSolved();}else{f.className="fb bad";f.innerHTML=msgs.join("<br>");}
+    }},"Gleichung prüfen"));
+  }
+  btnRow.append(el("button",{class:"btn ghost",onclick:()=>{Object.assign(state,cfg.subs);touched=false;pCard.classList.remove("shown");closePop();render();[leftSel,nameSel,...rightSels].forEach(s=>{if(s){s.value="";s.classList.remove("ok","no");}});f.className="fb";f.innerHTML="";}},"Zurücksetzen"));
+  host.append(btnRow,f);
+  render();
+}
+const ohMsg=v=>v==="OH"?"Die OH-Gruppe verliert ihr H-Atom. Das O-Atom bildet dann eine Doppelbindung zum C-Atom.":v==="none"?"Das O-Atom bleibt im Molekül. Es bildet die C=O-Doppelbindung.":v==="Om"?"Es entsteht ein neutrales Molekül, kein Anion.":"Das O-Atom bleibt im Molekül. Es bildet die C=O-Doppelbindung.";
+const cuRight=[{opts:["Cu","CuO","H₂O","H₂","CO₂"]},{opts:["Cu","CuO","H₂O","H₂","CO₂"]}];
+const RX=[
+  {tab:"primär: Butan-1-ol",eduktName:"Butan-1-ol",cx:190,left:"H₃C–CH₂–CH₂",subs:{t:"H",r:"OH",b:"H"},
+   check(s){const m=[];if(s.r!=="dO")m.push(ohMsg(s.r));
+     if(["t","b"].some(p=>!["H","none"].includes(s[p])))m.push("An den H-Positionen kommt kein Sauerstoff dazu. Das O-Atom im Produkt stammt aus der OH-Gruppe.");
+     const hs=["t","b"].filter(p=>s[p]==="none").length;
+     if(s.r==="dO"&&hs===0&&["t","b"].every(p=>s[p]==="H"))m.push("Das C-Atom hätte jetzt 5 Bindungen. Ein H-Atom am orangen C-Atom muss wegfallen.");
+     if(hs===2)m.push("Es fällt nur <b>ein</b> H-Atom am C-Atom weg. Sonst hätte das C-Atom zu wenige Bindungen.");return m;},
+   names:["Butanal","Butanon","Butansäure","Butan-1-ol"],nameFor:(s,n)=>n==="Butanal"?true:"Das Produkt hat die Gruppe –CHO am Kettenende: ein Aldehyd. Endung: <b>-al</b>.",
+   leftOpts:["CuO","Cu","O₂","H₂O"],leftOk:"CuO",leftHint:"Das schwarze Kupferoxid ist der Reaktionspartner.",
+   rightSlots:cuRight,rightOk:["Cu","H₂O"],rightHint:"Aus CuO wird glänzendes Kupfer. Die zwei abgespaltenen H-Atome bilden mit dem O-Atom aus CuO Wasser.",
+   success:"Richtig: <span class='f' style='white-space:normal'>C₃H₇–CH₂–OH + CuO → C₃H₇–CHO + Cu + H₂O</span>. Butan-1-ol wird zu Butanal oxidiert. Die zwei abgespaltenen H-Atome bilden mit dem O-Atom aus CuO ein Wassermolekül."},
+  {tab:"sekundär: Butan-2-ol",eduktName:"Butan-2-ol",cx:105,left:"H₃C",fixed:{r:"CH₂–CH₃"},subs:{t:"H",b:"OH"},
+   check(s){const m=[];if(s.b!=="dO")m.push(ohMsg(s.b));
+     if(s.t!=="none")m.push(s.t==="H"?(s.b==="dO"?"Das C-Atom hätte jetzt 5 Bindungen. Das H-Atom am orangen C-Atom muss wegfallen.":"Auch das H-Atom am orangen C-Atom wird abgespalten."):"An der H-Position kommt kein Sauerstoff dazu.");return m;},
+   names:["Butanal","Butanon","Butansäure","Butan-2-ol"],nameFor:(s,n)=>n==="Butanon"?true:"Die C=O-Gruppe liegt mitten in der Kette: ein Keton. Endung: <b>-on</b>.",
+   leftOpts:["CuO","Cu","O₂","H₂O"],leftOk:"CuO",leftHint:"Das schwarze Kupferoxid ist der Reaktionspartner.",
+   rightSlots:cuRight,rightOk:["Cu","H₂O"],rightHint:"Aus CuO wird Kupfer, außerdem entsteht Wasser.",
+   success:"Richtig: <span class='f' style='white-space:normal'>CH₃–CH(OH)–C₂H₅ + CuO → CH₃–CO–C₂H₅ + Cu + H₂O</span>. Butan-2-ol wird zu Butanon oxidiert."},
+  {tab:"tertiär: 2-Methylpropan-2-ol",eduktName:"2-Methylpropan-2-ol",cx:120,left:"H₃C",fixed:{t:"CH₃",b:"CH₃"},subs:{r:"OH"},
+   leftFixed:"CuO",
+   noReaction:"Genau. Am orangen C-Atom sitzt <b>kein H-Atom</b>. Für eine C=O-Doppelbindung müsste aber neben dem H-Atom der OH-Gruppe auch ein H-Atom am C-Atom abgespalten werden. Tertiäre Alkohole werden durch CuO deshalb nicht oxidiert – das Netz bleibt schwarz."}
+];
+const rxDone=new Set();
+const tabsEl=$("#rxTabs");
+RX.forEach((cfg,i)=>tabsEl.append(el("button",{class:"tab"+(i?"":" on"),role:"tab",onclick:e=>{$$("#rxTabs .tab").forEach(t=>t.classList.remove("on"));e.currentTarget.classList.add("on");showRx(i);}},cfg.tab)));
+function showRx(i){buildRx($("#rxStage"),RX[i],()=>{rxDone.add(i);if(rxDone.size===3)markDone(7);});}
+showRx(0);
+
+/* ---------- 8 Fehling ---------- */
+const fh=$("#fehStage");
+fh.append(el("ol",{class:"proc"},"<li>Klicke im Butanal auf den Substituenten, der ersetzt wird, und wähle den neuen.</li><li>Wähle den Namen des Produkts.</li><li>Wähle das Kupferprodukt und seine Farbe.</li>"));
+const fhHost=el("div",{class:"stack"});fh.append(fhHost);
+buildRx(fhHost,{
+  eduktName:"Butanal",cx:190,left:"H₃C–CH₂–CH₂",subs:{t:"dO",r:"H"},
+  check(s){const m=[];if(s.t!=="dO")m.push("Die C=O-Doppelbindung bleibt erhalten.");
+    if(!["Om","OH"].includes(s.r))m.push(s.r==="H"?"Das H-Atom der Aldehydgruppe wird ersetzt.":s.r==="none"?"Dann hätte das C-Atom nur 3 Bindungen. Das H-Atom wird durch ein O-Atom ersetzt.":"Mit =O hätte das C-Atom 5 Bindungen.");return m;},
+  names:["Butanoat-Ion","Butansäure","Butanon","Butanal"],
+  nameFor:(s,n)=>{if(s.r==="Om")return n==="Butanoat-Ion"?true:n==="Butansäure"?"Mit –O⁻ hast du das Anion der Säure gebaut. Es heißt <b>Butanoat-Ion</b>.":"Es entsteht das Anion der Butansäure.";
+    if(s.r==="OH")return n==="Butansäure"?true:"Mit –OH hast du die Säure gebaut: <b>Butansäure</b>.";return n==="Butanoat-Ion"||n==="Butansäure"?true:"Aus dem Aldehyd entsteht eine Carbonsäure.";},
+  leftFixed:"2 Cu²⁺ + 5 OH⁻",
+  rightSlots:[{opts:["Cu","Cu₂O","CuO","Cu²⁺"]},{fixed:"3 H₂O"}],rightOk:["Cu₂O"],rightHint:"Die Cu²⁺-Ionen werden nicht ganz zu Kupfer reduziert, sondern zu Kupfer(I)-oxid <b>Cu₂O</b>.",
+  extra(host){
+    const row=el("div",{class:"row"});const s=el("select",{id:"cuColor","aria-label":"Farbe"});[["","Farbe wählen …"],["rot","ziegelrot"],["blau","tiefblau"],["schwarz","schwarz"],["glanz","kupferglänzend"]].forEach(([v,t])=>s.append(el("option",{value:v},t)));
+    s.addEventListener("change",()=>s.classList.remove("ok","no"));
+    row.append(el("span",{},"Das entstandene Cu₂O ist"),s);host.append(row);
+    return()=>{const ok=s.value==="rot";s.classList.add(ok?"ok":"no");return ok||"Der Niederschlag bei positiver Fehling-Probe ist ziegelrot.";};
+  },
+  success:"Richtig: <span class='f' style='white-space:normal'>C₃H₇–CHO + 2 Cu²⁺ + 5 OH⁻ → C₃H₇–COO⁻ + Cu₂O + 3 H₂O</span>. Butanal wird zum Butanoat-Ion oxidiert, die Cu²⁺-Ionen werden zu ziegelrotem Cu₂O reduziert. Hinweis: In der Fehling-Lösung liegen die Cu²⁺-Ionen als Tartrat-Komplex vor; für die Gleichung reicht Cu²⁺."
+},()=>markDone(8));
+
+
+setMode(store.get("mode",null));
+})();
+</script>
+<script>
+(function(){
+"use strict";
+const {$,$$,el,fb,store,markDone}=window.C4;
+const NS="http://www.w3.org/2000/svg";
+const sv=(tag,attrs,txt)=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(txt!=null)e.textContent=txt;return e;};
+
+/* ---------- 9 Oxidationszahlen ---------- */
+const EN={H:2.2,C:2.5,O:3.5};
+const POS={l:[60,150],r:[280,150],t:[170,45],b:[170,255]};
+const posName={l:"links",r:"rechts",t:"oben",b:"unten"};
+const OZ=[
+  {tab:"Butan-1-ol",mol:"Butan-1-ol",atom:"C1 (mit OH-Gruppe)",bonds:[{p:"l",a:"C",lab:"C₃H₇"},{p:"t",a:"H"},{p:"b",a:"H"},{p:"r",a:"O",tail:"–H"}],e:5,oz:"-I"},
+  {tab:"Butanal",mol:"Butanal",atom:"C1 (Aldehydgruppe)",bonds:[{p:"l",a:"C",lab:"C₃H₇"},{p:"t",a:"O",d:2},{p:"r",a:"H"}],e:3,oz:"+I"},
+  {tab:"Butanoat-Ion",mol:"Butanoat-Ion",atom:"C1 (Carboxylatgruppe)",bonds:[{p:"l",a:"C",lab:"C₃H₇"},{p:"t",a:"O",d:2},{p:"r",a:"O",tail:"⁻"}],e:1,oz:"+III"},
+  {tab:"Butan-2-ol",mol:"Butan-2-ol",atom:"C2 (mit OH-Gruppe)",bonds:[{p:"l",a:"C",lab:"CH₃"},{p:"r",a:"C",lab:"C₂H₅"},{p:"t",a:"H"},{p:"b",a:"O",tail:"–H"}],e:4,oz:"0"},
+  {tab:"Butanon",mol:"Butanon",atom:"C2 (Ketogruppe)",bonds:[{p:"l",a:"C",lab:"CH₃"},{p:"r",a:"C",lab:"C₂H₅"},{p:"t",a:"O",d:2}],e:2,oz:"+II"},
+  {tab:"2-Methylpropan-2-ol",mol:"2-Methylpropan-2-ol",atom:"C2 (mit OH-Gruppe)",bonds:[{p:"l",a:"C",lab:"CH₃"},{p:"t",a:"C",lab:"CH₃"},{p:"b",a:"C",lab:"CH₃"},{p:"r",a:"O",tail:"–H"}],e:3,oz:"+I"}
+];
+const want=b=>EN[b.a]>EN.C?"P":EN[b.a]<EN.C?"C":"S";
+const ozSolved=store.get("oz",{});
+let ozi=0,state=[];
+const ozTabs=$("#ozTabs");
+OZ.forEach((t,i)=>ozTabs.append(el("button",{class:"tab"+(i?"":" on"),role:"tab",onclick:e=>{$$("#ozTabs .tab").forEach(x=>x.classList.remove("on"));e.currentTarget.classList.add("on");loadOz(i);}},t.tab)));
+function loadOz(i){ozi=i;state=OZ[i].bonds.map(()=>"N");$("#ozE").value="";$("#ozVal").value="";$("#ozE").className="";fb("fbOz");$("#ozCaption").textContent=`${OZ[i].mol}: ${OZ[i].atom}`;drawOz();listBonds();}
+function cycle(k){const order=["C","P","S"];state[k]=state[k]==="N"?"C":order[(order.indexOf(state[k])+1)%3];drawOz();listBonds();}
+function drawOz(){
+  const svg=$("#ozSvg");svg.innerHTML="";const t=OZ[ozi];const [cx,cy]=[170,150];
+  t.bonds.forEach((b,k)=>{
+    const [px,py]=POS[b.p];const dx=px-cx,dy=py-cy,L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L,nx=-uy,ny=ux;
+    const n=(b.d||1)*2;const st=state[k];
+    // Bindungslinie (dünn) + Klickfläche
+    const off=b.d===2?[-4,4]:[0];
+    off.forEach(o=>svg.append(sv("line",{x1:cx+ux*18+nx*o,y1:cy+uy*18+ny*o,x2:px-ux*18+nx*o,y2:py-uy*18+ny*o,stroke:"var(--line)","stroke-width":"2"})));
+    for(let j=0;j<n;j++){
+      const pair=Math.floor(j/2),side=j%2;const perp=(side?5:-5)+(b.d===2?(pair?14:-14):0);
+      let dist,cls;
+      if(st==="N"){dist=L/2;cls="eN";}
+      else if(st==="C"){dist=28;cls="eC";}
+      else if(st==="P"){dist=L-26;cls="eP";}
+      else{const toC=(j%2===0);dist=toC?28:L-26;cls=toC?"eC":"eP";}
+      svg.append(sv("circle",{cx:cx+ux*dist+nx*perp,cy:cy+uy*dist+ny*perp,r:"4",class:cls}));
+    }
+    if(st==="P"||st==="S")svg.append(sv("circle",{cx:px,cy:py,r:"32",class:"pring"}));
+    const hit=sv("rect",{x:Math.min(cx,px)-(dy?22:0),y:Math.min(cy,py)-(dx?22:0),width:Math.abs(dx)+(dy?44:0),height:Math.abs(dy)+(dx?44:0),class:"bondhit",tabindex:"0",role:"button","aria-label":`Bindung C–${b.a} ${posName[b.p]}`});
+    // nur den Bereich zwischen den Atomen klickbar machen
+    if(dx){hit.setAttribute("x",Math.min(cx,px)+20);hit.setAttribute("width",Math.abs(dx)-40);}else{hit.setAttribute("y",Math.min(cy,py)+20);hit.setAttribute("height",Math.abs(dy)-40);}
+    hit.addEventListener("click",()=>cycle(k));hit.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();cycle(k);}});
+    svg.append(hit);
+    const lab=b.lab||b.a;
+    const isGroup=!!b.lab;
+    svg.append(sv("text",{x:px,y:py,"text-anchor":"middle","dominant-baseline":"central","font-size":isGroup?"17":"22",fill:b.a==="O"?"var(--bad)":"var(--ink)"},lab));
+    if(b.tail)svg.append(sv("text",{x:px+(b.p==="b"?14:13),y:py+(b.tail==="⁻"?-10:0),"text-anchor":"start","dominant-baseline":"central","font-size":"18"},b.tail));
+  });
+  svg.append(sv("circle",{cx,cy,r:"40",class:"ring"}));
+  svg.append(sv("text",{x:cx,y:cy,"text-anchor":"middle","dominant-baseline":"central","font-size":"26",fill:"var(--copper)"},"C"));
+  const cnt=OZ[ozi].bonds.reduce((s,b,k)=>s+(state[k]==="C"?(b.d||1)*2:state[k]==="S"?(b.d||1):0),0);
+  svg.append(sv("text",{x:"336",y:"292","text-anchor":"end","font-size":"12",fill:"var(--muted)"},`im Kringel: ${state.includes("N")?"?":cnt} e⁻`));
+}
+function listBonds(){
+  const host=$("#ozBonds");host.innerHTML="";
+  OZ[ozi].bonds.forEach((b,k)=>{
+    const row=el("div",{class:"row",style:"gap:6px"});
+    row.append(el("span",{style:"min-width:9.5em"},`C${b.d===2?"=":"–"}${b.a} <span class="muted">(${posName[b.p]})</span>`));
+    [["C","zum C"],["P","zum "+b.a],["S","geteilt"]].forEach(([v,t])=>row.append(el("button",{class:"choice"+(state[k]===v?" right":""),style:"padding:3px 9px;font-size:.85rem",onclick:()=>{state[k]=v;drawOz();listBonds();}},t)));
+    host.append(row);
+  });
+}
+$("#ozReset").addEventListener("click",()=>loadOz(ozi));
+$("#ozCheck").addEventListener("click",()=>{
+  const t=OZ[ozi];const msgs=[];
+  t.bonds.forEach((b,k)=>{const w=want(b);if(state[k]===w)return;
+    if(state[k]==="N")msgs.push(`Die Bindung C–${b.a} (${posName[b.p]}) hast du noch nicht verteilt.`);
+    else if(w==="S")msgs.push(`C–C: Gleiche Atome ziehen gleich stark. Die Elektronen werden geteilt.`);
+    else if(w==="P")msgs.push(`C–O: Sauerstoff ist elektronegativer (3,5 > 2,5) und bekommt ${b.d===2?"alle vier":"beide"} Elektronen.`);
+    else msgs.push(`C–H: Kohlenstoff ist elektronegativer als Wasserstoff (2,5 > 2,2) und bekommt beide Elektronen.`);
+  });
+  const uniq=[...new Set(msgs)];
+  const eIn=parseInt($("#ozE").value,10);const eOk=eIn===t.e;$("#ozE").className=$("#ozE").value?(eOk?"ok":"no"):"";
+  if(!uniq.length&&!eOk)uniq.push("Zähle die Elektronen im orangen Kringel und trage die Zahl ein.");
+  const v=$("#ozVal").value;const vOk=v===t.oz;
+  if(!vOk&&eOk)uniq.push(`Rechne 4 − ${t.e}. Oxidationszahlen schreibt man mit römischen Ziffern und Vorzeichen.`);
+  else if(!vOk&&!v)uniq.push("Wähle die Oxidationszahl aus.");
+  if(!uniq.length&&vOk){fb("fbOz","ok",`Richtig: 4 − ${t.e} = ${t.oz.replace("-","−")}. Das ${t.atom.split(" ")[0]}-Atom im ${t.mol} hat die Oxidationszahl <b>${t.oz.replace("-","−")}</b>.`);ozSolved[ozi]=true;store.set("oz",ozSolved);paintSummary();if(Object.keys(ozSolved).length===OZ.length)markDone(9);}
+  else fb("fbOz","bad",uniq.join("<br>"));
+});
+function paintSummary(){
+  const tb=$("#ozSummary");tb.innerHTML="";
+  OZ.forEach((t,i)=>tb.append(el("tr",{},`<td>${t.mol}</td><td>${t.atom}</td><td class="f"><b>${ozSolved[i]?t.oz.replace("-","−"):"?"}</b></td>`)));
+  cuRows.forEach((r,i)=>tb.append(el("tr",{},`<td>${r[0]}</td><td>Cu</td><td class="f"><b>${cuSolved?r[1]:"?"}</b></td>`)));
+}
+const cuRows=[["CuO (schwarz)","+II"],["Cu (glänzend)","0"],["Cu²⁺ (Fehling, blau)","+II"],["Cu₂O (ziegelrot)","+I"]];
+let cuSolved=store.get("cu",false);
+cuRows.forEach((r,i)=>{const s=el("select",{id:"cu"+i,"aria-label":"Oxidationszahl Cu in "+r[0]});["","-I","0","+I","+II","+III"].forEach(o=>s.append(el("option",{value:o},o?o.replace("-","−"):"OZ")));
+  s.addEventListener("change",()=>s.classList.remove("ok","no"));const tr=el("tr");tr.append(el("td",{},r[0]));const td=el("td");td.append(s);tr.append(td);$("#cuTable").append(tr);});
+$("#cuCheck").addEventListener("click",()=>{let ok=0;cuRows.forEach((r,i)=>{const s=$("#cu"+i);const g=s.value===r[1];s.classList.add(g?"ok":"no");if(g)ok++;});
+  if(ok===4){cuSolved=true;store.set("cu",true);paintSummary();fb("fbCu","ok","Alles richtig. CuO: O hat −II, also hat Cu +II. In Cu₂O teilen sich zwei Cu-Atome die −II des Sauerstoffs: je +I.");}
+  else fb("fbCu","bad",`${ok} von 4 richtig. Tipp für Oxide: Sauerstoff hat −II, die Summe aller Oxidationszahlen in einem neutralen Teilchen ist 0.`);});
+loadOz(0);paintSummary();
+
+/* ---------- 10 Redox-Lückentexte ---------- */
+const S=(opts,c)=>({opts,c});
+const CL1=["Das C-Atom mit der OH-Gruppe hat im Butan-1-ol die Oxidationszahl ",S(["−I","0","+I"],0),", im Butanal ",S(["−I","+I","+II"],1),". Die Oxidationszahl wird ",S(["größer","kleiner"],0),". Das C-Atom ",S(["gibt","nimmt"],0)," dabei ",S(["1","2","4"],1)," Elektronen ",S(["ab","auf"],0),". Butan-1-ol wird also ",S(["oxidiert","reduziert"],0),".<br>Kupfer hat in CuO die Oxidationszahl ",S(["0","+I","+II"],2),", im Kupfer ",S(["0","+I","+II"],0),". Es nimmt ",S(["1","2","4"],1)," Elektronen auf und wird ",S(["oxidiert","reduziert"],1),".<br>CuO ist hier das ",S(["Oxidationsmittel","Reduktionsmittel"],0),", Butan-1-ol ist das ",S(["Oxidationsmittel","Reduktionsmittel"],1),". Weil beides gleichzeitig abläuft, ist die Reaktion eine ",S(["Säure-Base-Reaktion","Redoxreaktion","Fällungsreaktion"],1),"."];
+const CL2=[S(["Oxidation","Reduktion"],0),": C₃H₇–CH₂–OH → C₃H₇–CHO + 2 H⁺ + ",S(["1 e⁻","2 e⁻","4 e⁻"],1),"<br>",S(["Oxidation","Reduktion"],1),": CuO + 2 H⁺ + ",S(["1 e⁻","2 e⁻","4 e⁻"],1)," → Cu + H₂O<br>Redoxreaktion: C₃H₇–CH₂–OH + CuO → C₃H₇–CHO + Cu + H₂O"];
+const CL3=["Das C-Atom der Aldehydgruppe hat im Butanal die Oxidationszahl +I, im Butanoat-Ion ",S(["+I","+II","+III"],2),". Butanal wird also ",S(["oxidiert","reduziert"],0)," und gibt ",S(["1","2","3"],1)," Elektronen ab.<br>Jedes Cu²⁺-Ion (+II) wird zu Cu₂O (",S(["0","+I","+II"],1),") und nimmt dabei ",S(["1","2"],0)," Elektron auf. Weil ",S(["ein","zwei"],1)," Cu²⁺-Ionen reagieren, passt die Elektronenbilanz. Die Cu²⁺-Ionen werden ",S(["oxidiert","reduziert"],1),", sie sind das ",S(["Oxidationsmittel","Reduktionsmittel"],0),"."];
+const clozeSels=[];
+function buildCloze(host,parts){parts.forEach(p=>{if(typeof p==="string"){const sp=el("span",{},p);host.append(sp);}else{const s=el("select",{"aria-label":"Lücke"});s.append(el("option",{value:""},"…"));p.opts.forEach((o,i)=>s.append(el("option",{value:i},o)));s.dataset.c=p.c;s.addEventListener("change",()=>s.classList.remove("ok","no"));clozeSels.push(s);host.append(s);}});}
+buildCloze($("#cloze1"),CL1);buildCloze($("#cloze2"),CL2);buildCloze($("#cloze3"),CL3);
+$("#clozeCheck").addEventListener("click",()=>{let ok=0;clozeSels.forEach(s=>{const g=s.value!==""&&+s.value===+s.dataset.c;s.classList.remove("ok","no");s.classList.add(g?"ok":"no");if(g)ok++;});
+  if(ok===clozeSels.length){fb("fbCloze","ok","Alles richtig. Merke: Wer oxidiert wird, ist das Reduktionsmittel – und umgekehrt.");markDone(10);}
+  else fb("fbCloze","bad",`${ok} von ${clozeSels.length} Lücken stimmen. Schau in deine Oxidationszahl-Übersicht in Station 9: Steigt die Oxidationszahl, ist es eine Oxidation.`);});
+const ex=$("#explain");ex.value=store.get("explain","");ex.addEventListener("input",()=>store.set("explain",ex.value));
+$("#showExplain").addEventListener("click",()=>fb("fbExplain","info","<b>Musterlösung:</b> Das C-Atom mit der OH-Gruppe erhöht seine Oxidationszahl von −I (Butan-1-ol) auf +I (Butanal). Es gibt also zwei Elektronen ab und wird oxidiert. Gleichzeitig sinkt die Oxidationszahl des Kupfers von +II (CuO) auf 0 (Cu). Kupfer nimmt die zwei Elektronen auf und wird reduziert. CuO ist das Oxidationsmittel, Butan-1-ol das Reduktionsmittel. Da Elektronenabgabe und Elektronenaufnahme gleichzeitig ablaufen, handelt es sich um eine Redoxreaktion.<br><br>Vergleiche: Hast du alle fünf Fachbegriffe richtig verwendet?"));
+
+/* ---------- 11 Klausur-Checkliste ---------- */
+const CHECK=[
+  ["Ich kann Isomere von Alkanolen darstellen und die Konstitutionsisomerie (Gerüst-, Stellungs- und Funktionsisomerie) erklären.",[1]],
+  ["Ich kann alle Alkohole mit der Summenformel C₄H₁₀O als Strukturformel zeichnen und benennen.",[2]],
+  ["Ich kann Alkohole in primär, sekundär und tertiär einteilen und das begründen.",[1,2]],
+  ["Ich kann einen Versuchsalgorithmus zur Unterscheidung der Alkoholklassen aufstellen.",[3]],
+  ["Ich kann Durchführung, Beobachtung und Deutung der Kupferdrahtnetzprobe beschreiben.",[5,6]],
+  ["Ich kann die Fehling-Probe als Nachweis für Aldehyde beschreiben und deuten.",[6,8]],
+  ["Ich kann die Oxidation primärer und sekundärer Alkohole mit CuO als Reaktionsgleichung in Strukturformeln aufstellen.",[7]],
+  ["Ich kann begründen, warum tertiäre Alkohole nicht oxidiert werden.",[7]],
+  ["Ich kann die Reaktionsgleichung der Fehling-Probe aufstellen.",[8]],
+  ["Ich kann Oxidationszahlen in organischen Molekülen mit der Kringel-Methode bestimmen.",[9]],
+  ["Ich kann Oxidation und Reduktion erkennen und Oxidations- und Reduktionsmittel benennen.",[10]]
+];
+const ratings=store.get("ratings",{});
+const cl=$("#checklist");
+function paintCheck(){
+  const weak=CHECK.map((c,i)=>[c,ratings[i]]).filter(([,r])=>r===0||r===1);
+  const st=[...new Set(weak.flatMap(([c])=>c[1]))].sort((a,b)=>a-b);
+  const n=Object.keys(ratings).length;
+  if(!n)fb("fbCheck");
+  else if(!weak.length&&n===CHECK.length)fb("fbCheck","ok","Du fühlst dich überall sicher. Viel Erfolg in der Klausur!");
+  else fb("fbCheck","info",weak.length?`Wiederhole diese Stationen: ${st.map(s=>`<a href="#s${s}">Station ${s}</a>`).join(", ")}.`:`Noch ${CHECK.length-n} Punkte einschätzen.`);
+}
+CHECK.forEach(([t,s],i)=>{
+  const row=el("div",{class:"ci"});row.append(el("div",{},`${t} <span class="muted" style="font-size:.85rem">→ ${s.map(x=>`<a href="#s${x}">${x}</a>`).join(", ")}</span>`));
+  const r=el("div",{class:"rate",role:"group","aria-label":"Selbsteinschätzung"});
+  [[2,"sicher"],[1,"unsicher"],[0,"üben"]].forEach(([v,lab])=>r.append(el("button",{"data-v":v,class:ratings[i]===v?"on":"",onclick:e=>{ratings[i]=v;store.set("ratings",ratings);$$("button",r).forEach(b=>b.classList.toggle("on",+b.dataset.v===v));paintCheck();}},lab)));
+  row.append(r);cl.append(row);
+});
+paintCheck();
+})();
+</script>
+
+</body>
+</html>
